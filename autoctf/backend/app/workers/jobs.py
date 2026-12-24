@@ -161,3 +161,24 @@ def execute_generation_job(db: Session, job_id: str) -> GenerationJob:
         raise
 
     return job
+
+
+def execute_generation_job_by_id(job_id: str) -> None:
+    """RQ entry point: open a fresh session and run a queued generation job."""
+    from .. import database as _database
+
+    db = _database.SessionLocal()
+    try:
+        execute_generation_job(db, job_id)
+    except Exception as exc:
+        try:
+            db.rollback()
+            job = db.get(GenerationJob, job_id)
+            if job and job.status not in ("completed", "failed"):
+                job.status = "failed"
+                job.error_message = str(exc)
+                db.commit()
+        except Exception:
+            db.rollback()
+    finally:
+        db.close()

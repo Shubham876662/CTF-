@@ -1,7 +1,7 @@
 # AutoCTF — Hybrid Challenge Generation & Isolated Hosting Platform
 
 > Final-Year Computer Engineering Project (Pune)  
-> Separated Backend, Hybrid Challenge Factory, Template Catalogue, and Restricted Docker Runner (`e:\CTF\autoctf\`).
+> Separated Backend, Hybrid Challenge Factory, Template Catalogue, and Restricted Docker Runner (`autoctf/`).
 
 ## What Is Built
 - **Hybrid Challenge Factory (`factory/`)**: `TemplateSelector`, deterministic seeded parameter & `DESIGN` builders (`FallbackDesigner` + `MockLLM` + `OllamaProvider` + `GeminiProvider`), strict JSON Schema & semantic validator with up to 3 LLM repair iterations, leak scanner, deterministic Jinja2 compilers, reference solvers, 5-dimension quality evaluator (hard gates + scored dimensions), and transparent rule-based + optional scikit-learn difficulty estimator.
@@ -16,11 +16,11 @@
 
 ## Quick Start (Local)
 ```powershell
-cd e:\CTF\autoctf
-.\.venv\Scripts\python.exe -m pytest -v
-.\.venv\Scripts\python.exe scripts/catalogue_status.py
-.\.venv\Scripts\python.exe scripts/inspect_templates.py
-.\.venv\Scripts\python.exe scripts/seed_demo.py
+cd autoctf
+python -m pytest -v
+python scripts/catalogue_status.py
+python scripts/inspect_templates.py
+python scripts/seed_demo.py
 ```
 
 ## Security Notes & Honest Limits
@@ -29,4 +29,4 @@ cd e:\CTF\autoctf
 - **Reference solver limit**: Passing `solve.py` proves the intended solution path works; it does not formally prove no easier unintended shortcut exists.
 - **Container boundary**: Containers enforce non-root execution, dropped capabilities, resource limits, and per-team internal networks, but container runtimes are not a perfect security boundary against kernel exploits.
 - **Difficulty estimation**: Uses transparent rules (`rules-v1.0`) until real solve records are collected and trained via `scripts/train_difficulty.py`.
-- **Docker test status**: Web template verification in this environment was executed as local Flask subprocesses because Docker Desktop Linux Engine was not running during the build session; full Docker compose & runner instructions are documented in `BACKEND_AND_CHALLENGE_TESTING_GUIDE.md`.
+- **Docker test status**: Automated template verification runs web challenges as local Flask subprocesses; full Docker compose, runner, and Render/Vercel deployment instructions are documented in `BACKEND_AND_CHALLENGE_TESTING_GUIDE.md` and `docs/DEPLOYMENT.md`.

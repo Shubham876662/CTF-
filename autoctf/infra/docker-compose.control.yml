@@ -21,6 +21,13 @@ services:
       dockerfile: infra/Dockerfile.backend
     env_file:
       - ../.env
+    environment:
+      DATABASE_URL: postgresql://autoctf:${POSTGRES_PASSWORD:-autoctf}@postgres:5432/autoctf
+      REDIS_URL: redis://redis:6379/0
+      GENERATION_QUEUE: rq
+      RUNNER_URL: ${RUNNER_URL:-http://host.docker.internal:9000}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     ports:
       - "8000:8000"
     depends_on:
@@ -34,9 +41,13 @@ services:
     build:
       context: ..
       dockerfile: infra/Dockerfile.backend
-    command: ["rq", "worker", "--url", "${REDIS_URL:-redis://redis:6379/0}"]
+    command: ["rq", "worker", "--url", "redis://redis:6379/0"]
     env_file:
       - ../.env
+    environment:
+      DATABASE_URL: postgresql://autoctf:${POSTGRES_PASSWORD:-autoctf}@postgres:5432/autoctf
+      REDIS_URL: redis://redis:6379/0
+      GENERATION_QUEUE: rq
     depends_on:
       - postgres
       - redis

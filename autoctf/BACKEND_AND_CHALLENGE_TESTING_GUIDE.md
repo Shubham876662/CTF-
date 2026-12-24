@@ -1,13 +1,13 @@
 # AutoCTF — Separated Backend, Challenge Factory & Docker Testing Guide
 
-> **Repository scope:** `e:\CTF\autoctf\` (completely separated from `e:\CTF\frontend\`).  
-> **Runtime environment:** Python 3.12 (`e:\CTF\autoctf\.venv\`), FastAPI + SQLAlchemy + Hybrid LLM/Template Factory + Restricted Docker Runner.
+> **Repository scope:** `autoctf/` (completely separated from `frontend/`).
+> **Runtime environment:** Python 3.12 (local virtual environment), FastAPI + SQLAlchemy + Hybrid LLM/Template Factory + Restricted Docker Runner.
 
 ---
 
 ## 1. What Was Built
 
-AutoCTF implements three separated subsystems under `e:\CTF\autoctf\`:
+AutoCTF implements three separated subsystems under `autoctf/`:
 
 1. **Hybrid Challenge Factory (`factory/`)**:
    - **Rule-based selection (`factory/autoctf_factory/selector.py`)**: Matches admin requirements (`category`, `challenge_type`, `difficulty`, `theme`) to active templates without exposing internal template IDs.
@@ -49,7 +49,7 @@ Declared in `pyproject.toml`:
 | LLM & HTTP Clients | `google-generativeai`, `requests`, `httpx` |
 | Container Hosting & QA | `docker` (Python SDK), `pytest`, `ruff` |
 
-Top-level files & directories in `e:\CTF\autoctf\`:
+Top-level files & directories in `autoctf/`:
 - `backend/` (`app/main.py`, `app/config.py`, `app/database.py`, `app/security.py`, `app/models/db.py`, `app/workers/jobs.py`, `alembic/`, `tests/test_m6_m7_m8_e2e.py`)
 - `factory/` (`autoctf_factory/`, `blocks/`, `schemas/`, `templates/`, `tests/test_m0_m1_m2_m3.py`, `tests/test_m4_m5_m8_templates.py`)
 - `runner/` (`app.py`)
@@ -63,7 +63,7 @@ Top-level files & directories in `e:\CTF\autoctf\`:
 
 ## 3. All 13 Active Templates & Observed Preview Output
 
-Running `.\.venv\Scripts\python.exe scripts/inspect_templates.py` compiles every template with seed `1007`, runs its verification checks + reference solver using a test flag, scores it through the 5-dimension evaluator, and saves inspectable artifacts under `e:\CTF\autoctf\artifacts\preview_samples\challenges\preview_<template_id>\`.
+Running `python scripts/inspect_templates.py` compiles every template with seed `1007`, runs its verification checks + reference solver using a test flag, scores it through the 5-dimension evaluator, and saves inspectable artifacts under `autoctf/artifacts/preview_samples/challenges/preview_<template_id>/`.
 
 Observed output from running `scripts/inspect_templates.py`:
 
@@ -89,43 +89,43 @@ All 13 templates returned `status=pending_review` (hard gates passed and ready f
 
 ## 4. Generating & Testing Challenges Without Docker (Local Verification)
 
-Run all commands from `e:\CTF\autoctf\`:
+Run all commands from `autoctf/`:
 
 ### A. Inspect Every Template & View Generated Files
 ```powershell
-cd e:\CTF\autoctf
-.\.venv\Scripts\python.exe scripts/inspect_templates.py
-.\.venv\Scripts\python.exe scripts/catalogue_status.py
+cd autoctf
+python scripts/inspect_templates.py
+python scripts/catalogue_status.py
 ```
-Then inspect any folder under `e:\CTF\autoctf\artifacts\preview_samples\challenges\preview_<template_id>\` to see the exact generated files (`challenge.txt`, `rsa_params.json`, `badge.png`, `vault_bundle.zip`, `checksum_gate.py`, `app.py`, `Dockerfile`, etc.).
+Then inspect any folder under `autoctf/artifacts/preview_samples/challenges/preview_<template_id>/` to see the exact generated files (`challenge.txt`, `rsa_params.json`, `badge.png`, `vault_bundle.zip`, `checksum_gate.py`, `app.py`, `Dockerfile`, etc.).
 
 ### B. Run the Full Automated Test Suite & Benchmarks
 ```powershell
-cd e:\CTF\autoctf
-.\.venv\Scripts\python.exe -m pytest -v
-.\.venv\Scripts\python.exe scripts/ablation.py
-.\.venv\Scripts\python.exe scripts/loadtest.py 3 1
-.\.venv\Scripts\python.exe scripts/seed_demo.py
-.\.venv\Scripts\python.exe scripts/export_solves.py
-.\.venv\Scripts\python.exe scripts/train_difficulty.py
+cd autoctf
+python -m pytest -v
+python scripts/ablation.py
+python scripts/loadtest.py 3 1
+python scripts/seed_demo.py
+python scripts/export_solves.py
+python scripts/train_difficulty.py
 ```
 To run a multi-seed release sweep for a specific template (writes `reports/release_<template_id>.json`):
 ```powershell
-.\.venv\Scripts\python.exe scripts/release_test.py layered_cipher
+python scripts/release_test.py layered_cipher
 ```
 
 ### C. Run the FastAPI Control Plane Locally (With MockLLM or Gemini)
 > **Security rule:** Never hardcode `GEMINI_API_KEY` or `FLAG_HMAC_SECRET` in tracked files. Set them in your shell session or untracked `.env`.
 
 ```powershell
-cd e:\CTF\autoctf
+cd autoctf
 $env:LLM_PROVIDER="mock"
 # Optional: to use Gemini instead of MockLLM, uncomment and supply your own runtime env var:
 # $env:LLM_PROVIDER="gemini"
 # $env:GEMINI_API_KEY="<your-gemini-api-key>"
 # $env:GEMINI_MODEL="gemini-2.5-flash"
 
-.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
 ```
 Interactive Swagger UI will be served at `http://127.0.0.1:8000/docs`, matching `openapi.yaml`.
 
@@ -133,7 +133,7 @@ Interactive Swagger UI will be served at `http://127.0.0.1:8000/docs`, matching 
 
 ## 5. Observed Verification & Measurement Summary
 
-The following results were directly measured from script and test runs in `e:\CTF\autoctf\`:
+The following results were directly measured from script and test runs in `autoctf/`:
 
 - **Full `pytest -v` Suite**: `38 passed, 11 warnings in 96.63s`
   - `factory/tests/test_m0_m1_m2_m3.py`: M0 schemas, M1 flags/reproducibility, M2 all 12 crypto block roundtrips (200 cases) & crypto 50-seed releases, M3 LLM mock/repair/fallback + RSA helpers.
@@ -158,12 +158,12 @@ Once **Docker Desktop (Linux containers / WSL2 engine)** is running (`docker inf
 ### Step 1 — Build & Test a Single Generated Web Challenge Container (Hardened Profile)
 1. Generate fresh sample artifacts if not already present:
    ```powershell
-   cd e:\CTF\autoctf
-   .\.venv\Scripts\python.exe scripts/inspect_templates.py
+   cd autoctf
+   python scripts/inspect_templates.py
    ```
 2. Build one of the Web challenge images (e.g., `sqli_login` — note `app.py` initializes its SQLite DB inside `/tmp` at runtime so the root filesystem stays read-only):
    ```powershell
-   cd e:\CTF\autoctf\artifacts\preview_samples\challenges\preview_sqli_login
+   cd autoctf\artifacts\preview_samples\challenges\preview_sqli_login
    docker build -t autoctf-sqli-login:test .
    ```
 3. Verify **no flag is baked into image layers or metadata** (`no_flag_in_image` gate):
@@ -201,9 +201,9 @@ Once **Docker Desktop (Linux containers / WSL2 engine)** is running (`docker inf
 Repeat the same workflow for `preview_sqli_union_search`, `preview_idor_notes`, and `preview_jwt_weak_secret`.
 
 ### Step 2 — Run the Local Control Stack (`docker-compose.yml`)
-For local Postgres + Redis + Backend API:
+For local MySQL + Redis + Backend API:
 ```powershell
-cd e:\CTF\autoctf
+cd autoctf
 docker compose up --build -d
 docker compose ps
 ```
@@ -212,7 +212,7 @@ docker compose ps
 1. Copy `.env.example` to `.env` (untracked) and set strong random `SECRET_KEY`, `FLAG_HMAC_SECRET`, and a shared `RUNNER_SERVICE_KEY`. Optionally set `LLM_PROVIDER` (`mock`, `ollama`, or `gemini`) and `GEMINI_API_KEY` inside `.env`.
 2. Start the **Challenge Host** (`registry:2` on `:5000`, `runner` on `:9000` with Docker socket, `traefik:v3.1` on `:8080`):
    ```powershell
-   cd e:\CTF\autoctf
+   cd autoctf
    docker compose -f infra/docker-compose.challenge.yml up --build -d
    ```
 3. Start the **Control Plane** (`postgres`, `redis`, FastAPI `api` on `:8000`, `worker` — isolated on `control_net` with no `/var/run/docker.sock`):

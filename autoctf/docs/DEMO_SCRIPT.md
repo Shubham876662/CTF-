@@ -2,20 +2,20 @@
 
 ## Step 1: Verify Catalogue & Tests
 ```powershell
-cd e:\CTF\autoctf
-.\.venv\Scripts\python.exe scripts/catalogue_status.py
-.\.venv\Scripts\python.exe -m pytest -v
+cd autoctf
+python scripts/catalogue_status.py
+python -m pytest -v
 ```
 
 ## Step 2: Inspect Generated Samples Across All 13 Templates
 ```powershell
-.\.venv\Scripts\python.exe scripts/inspect_templates.py
+python scripts/inspect_templates.py
 ```
 
 ## Step 3: Seed Demo Event & Start Backend API
 ```powershell
-.\.venv\Scripts\python.exe scripts/seed_demo.py
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --port 8000
+python scripts/seed_demo.py
+python -m uvicorn app.main:app --app-dir backend --port 8000
 ```
 
 ## Fallback Plan (Offline / No LLM / No Docker Daemon)

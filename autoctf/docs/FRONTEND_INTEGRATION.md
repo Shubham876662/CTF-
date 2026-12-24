@@ -1,8 +1,8 @@
 # Frontend Integration Contract (`openapi.yaml`)
 
-The React frontend lives separately in `e:\CTF\frontend\` and is not modified here. When integrating it later:
+The React frontend lives separately in `frontend/`. When integrating it:
 
-1. Point `VITE_API_BASE_URL` in `frontend/.env` to `http://localhost:8000`.
+1. Point `VITE_API_BASE_URL` in `frontend/.env` to the backend root, e.g. `http://localhost:8000` (no trailing slash and no `/api/v1`).
 2. Ensure `CORS_ORIGINS` in `autoctf/.env` includes `http://localhost:5173`.
 3. Key workflows:
    - **Auth**: `POST /auth/register`, `POST /auth/login` -> store Bearer JWT -> `GET /me`.

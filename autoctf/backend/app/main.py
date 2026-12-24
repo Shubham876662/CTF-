@@ -7,6 +7,7 @@ import atexit
 import base64
 import io
 import json
+import logging
 import mimetypes
 import os
 import secrets
@@ -42,6 +43,7 @@ from autoctf_factory.selector import discover_templates
 from . import database as _database
 from .config import settings
 from .database import get_db, init_db
+from .demo import seed_public_demo, simulate_demo_target
 from .models import (
     AuditLog,
     Challenge,
@@ -67,14 +69,15 @@ from .security import (
     create_access_token,
     decode_access_token,
     generate_otp,
-    verify_otp,
     hash_password,
     rate_limiter,
     sign_runner_payload,
+    verify_otp,
     verify_password,
 )
-from .workers.jobs import execute_generation_job
+from .workers.jobs import execute_generation_job, execute_generation_job_by_id
 
+logger = logging.getLogger(__name__)
 SCOREBOARD_CACHE: dict[str, tuple[float, list[dict[str, Any]]]] = {}
 DEV_SUBPROCESSES: dict[str, tuple[subprocess.Popen[bytes], int]] = {}
 
@@ -133,7 +136,7 @@ def _runner_request(path: str, payload: dict[str, Any] | None, timeout: float = 
     """
     body = b"{}" if payload is None else json.dumps(payload, separators=(",", ":")).encode("utf-8")
     req = urllib.request.Request(
-        f"{settings.runner_url}{path}",
+        f"{settings.normalized_runner_url}/{path.lstrip('/')}",
         data=body,
         headers={
             "Content-Type": "application/json",
@@ -160,7 +163,7 @@ def _runner_request(path: str, payload: dict[str, Any] | None, timeout: float = 
 
 def _runner_stop_quiet(instance_ref: str, timeout: float = 5.0) -> None:
     """Best-effort runner stop; ignores unknown instances and an offline runner."""
-    if not instance_ref:
+    if not instance_ref or settings.demo_mode or instance_ref.startswith("demo-"):
         return
     try:
         _runner_request("/internal/stop", {"instance_id": instance_ref}, timeout=timeout)
@@ -299,13 +302,27 @@ def _seed_bootstrap_admin() -> None:
         db.close()
 
 
+def _seed_public_demo() -> None:
+    if not (settings.demo_mode and settings.demo_seed_on_start):
+        return
+    db = _database.SessionLocal()
+    try:
+        seed_public_demo(db)
+    except Exception:
+        db.rollback()
+        logger.exception("Unable to seed the public demo event")
+    finally:
+        db.close()
+
+
 def _reap_expired_instances() -> None:
     """Expire overdue instances: stop their runner containers and dev processes."""
     # Ask the runner to stop its own expired containers first (signed, b"{}").
-    try:
-        _runner_request("/internal/reap", None, timeout=10.0)
-    except Exception:
-        pass
+    if not settings.demo_mode:
+        try:
+            _runner_request("/internal/reap", None, timeout=10.0)
+        except Exception:
+            pass
 
     now = datetime.now(timezone.utc)
     db = _database.SessionLocal()
@@ -340,6 +357,7 @@ async def _instance_reaper_loop(interval_seconds: int = 60) -> None:
 async def lifespan(_app: FastAPI):
     init_db()
     _seed_bootstrap_admin()
+    _seed_public_demo()
     reaper_task = asyncio.create_task(_instance_reaper_loop())
     yield
     reaper_task.cancel()
@@ -352,7 +370,7 @@ app = FastAPI(title="AutoCTF Platform API", version="1.0.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[o.strip() for o in settings.cors_origins.split(",") if o.strip()],
+    allow_origins=settings.cors_origin_list,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -481,10 +499,14 @@ class ExtendReq(BaseModel):
     minutes: int = Field(default=15, ge=1, le=120)
 
 
+class DemoTargetReq(BaseModel):
+    payload: dict[str, Any] = Field(default_factory=dict)
+
+
 # --- Endpoints ---
 @app.get("/healthz")
 def healthz():
-    return {"status": "ok"}
+    return {"status": "ok", "demo_mode": settings.demo_mode}
 
 
 @app.post("/auth/register", status_code=201)
@@ -727,6 +749,22 @@ def _run_generation_job_background(job_id: str) -> None:
         db.close()
 
 
+def _enqueue_generation_job_rq(job_id: str) -> None:
+    from redis import Redis
+    from rq import Queue
+
+    connection = Redis.from_url(settings.redis_url)
+    try:
+        Queue(connection=connection).enqueue(
+            execute_generation_job_by_id,
+            job_id,
+            job_timeout=900,
+            result_ttl=3600,
+        )
+    finally:
+        connection.close()
+
+
 @app.post("/admin/generate", status_code=202)
 def admin_generate(
     body: GenerateReq,
@@ -749,7 +787,20 @@ def admin_generate(
     db.refresh(job)
     # Generation runs LLM/CPU-heavy work; never block the request on it.
     # Clients poll GET /admin/jobs/{job_id} for completion.
-    background_tasks.add_task(_run_generation_job_background, job.id)
+    if settings.generation_queue_backend == "rq":
+        try:
+            _enqueue_generation_job_rq(job.id)
+        except Exception:
+            logger.exception("Failed to enqueue generation job %s", job.id)
+            job.status = "failed"
+            job.error_message = "Generation queue unavailable"
+            db.commit()
+            raise HTTPException(
+                status_code=503,
+                detail="Generation queue is unavailable. Check REDIS_URL and the RQ worker.",
+            )
+    else:
+        background_tasks.add_task(_run_generation_job_background, job.id)
     return {"job_id": job.id, "status": job.status, "challenge_ids": job.generated_challenge_ids}
 
 
@@ -1217,12 +1268,18 @@ def start_instance(challenge_id: str, user: User = Depends(get_current_user), db
     nonce = secrets.token_hex(8)
     flag_val = _ensure_team_flag(db, team_id, challenge_id)
     exp = now + timedelta(minutes=settings.default_instance_ttl_minutes)
+    if settings.demo_mode:
+        container_id = f"demo-{nonce[:10]}"
+        access_url = f"demo://challenge/{nonce[:10]}"
+    else:
+        container_id = f"ctr-{nonce[:10]}"
+        access_url = f"http://localhost:9000/inst/{nonce[:10]}"
     inst = ChallengeInstance(
         event_id=ch.event_id,
         challenge_id=ch.id,
         team_id=team_id,
-        container_id=f"ctr-{nonce[:10]}",
-        access_url=f"http://localhost:9000/inst/{nonce[:10]}",
+        container_id=container_id,
+        access_url=access_url,
         instance_nonce=nonce,
         status="running",
         expires_at=exp,
@@ -1232,7 +1289,7 @@ def start_instance(challenge_id: str, user: User = Depends(get_current_user), db
     db.flush()
 
     design_rec = db.get(DesignRecord, ch.design_id)
-    if ch.delivery == "docker":
+    if ch.delivery == "docker" and not settings.demo_mode:
         # Prefer the real restricted runner; only fall back to the local dev
         # subprocess in development. Production never hands out placeholder URLs.
         try:
@@ -1295,6 +1352,47 @@ def _runner_approve_and_start(ch: Challenge, team_id: str, flag_val: str, inst: 
         inst.expires_at = datetime.fromtimestamp(float(expires_epoch), tz=timezone.utc)
 
 
+@app.post("/challenges/{challenge_id}/demo-target")
+def demo_target(
+    challenge_id: str,
+    body: DemoTargetReq,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Safe simulated target endpoint; only available when DEMO_MODE=true."""
+    if not settings.demo_mode:
+        raise HTTPException(status_code=404, detail="Demo mode is not enabled")
+    ch = db.get(Challenge, challenge_id)
+    if not ch or ch.status != "approved":
+        raise HTTPException(status_code=404, detail="Challenge not available")
+    _require_event_registration(db, ch.event_id, user)
+    team_id, _ = _resolve_team_for_user(db, ch.event_id, user.id)
+    if not rate_limiter.check_and_record(
+        f"demo-target:{team_id}:{challenge_id}", max_calls=30, window_seconds=60
+    ):
+        raise HTTPException(status_code=429, detail="Demo target rate limit exceeded")
+    inst = db.scalar(
+        select(ChallengeInstance)
+        .where(
+            ChallengeInstance.challenge_id == ch.id,
+            ChallengeInstance.team_id == team_id,
+            ChallengeInstance.status == "running",
+        )
+        .order_by(ChallengeInstance.expires_at.desc())
+    )
+    if not inst or not inst.access_url.startswith("demo://"):
+        raise HTTPException(status_code=409, detail="Start the demo challenge instance first")
+    if _ensure_utc(inst.expires_at) <= datetime.now(timezone.utc):
+        inst.status = "expired"
+        db.commit()
+        raise HTTPException(status_code=409, detail="Demo instance expired; start it again")
+
+    flag_val = _ensure_team_flag(db, team_id, ch.id, inst.id)
+    db.commit()
+    success, output = simulate_demo_target(ch.template_id, body.payload)
+    return {"success": success, "output": output, "dynamic_flag": flag_val if success else None}
+
+
 def _assert_instance_access(db: Session, inst: ChallengeInstance, user: User) -> None:
     """Allow only admins and the owning team/solo participant of an instance."""
     if user.role == "admin":
@@ -1307,7 +1405,7 @@ def _assert_instance_access(db: Session, inst: ChallengeInstance, user: User) ->
 
 def _runner_extend_quiet(instance_ref: str, minutes: int, timeout: float = 5.0) -> None:
     """Best-effort runner extend; ignores unknown instances and an offline runner."""
-    if not instance_ref:
+    if not instance_ref or settings.demo_mode or instance_ref.startswith("demo-"):
         return
     try:
         _runner_request("/internal/extend", {"instance_id": instance_ref, "minutes": minutes}, timeout=timeout)

@@ -20,6 +20,8 @@ services:
       dockerfile: infra/Dockerfile.backend
     env_file:
       - .env.example
+    environment:
+      DATABASE_URL: mysql+pymysql://autoctf:autoctf@mysql:3306/autoctf
     ports:
       - "8000:8000"
     depends_on:

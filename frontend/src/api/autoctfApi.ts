@@ -1,7 +1,8 @@
 const ENV = (import.meta as unknown as { env?: Record<string, string> }).env ?? {};
 // VITE_API_BASE_URL is the documented name (.env.example); VITE_API_BASE is
 // accepted as a legacy alias. Falls back to the same-origin /api proxy.
-const API_BASE = ENV.VITE_API_BASE_URL || ENV.VITE_API_BASE || '/api';
+const RAW_API_BASE = ENV.VITE_API_BASE_URL || ENV.VITE_API_BASE || '/api';
+const API_BASE = RAW_API_BASE.trim().replace(/\/+$/, '') || '/api';
 const TOKEN_KEY = 'autoctf_backend_token_v1';
 
 export function getBackendToken(): string | null {
@@ -301,6 +302,16 @@ export const autoctfApi = {
     return apiFetch<{ instance_id: string; status: string }>(`/instances/${instanceId}/stop`, {
       method: 'POST',
     });
+  },
+
+  demoTarget(challengeId: string, payload: Record<string, unknown>) {
+    return apiFetch<{ success: boolean; output: string; dynamic_flag?: string | null }>(
+      `/challenges/${challengeId}/demo-target`,
+      {
+        method: 'POST',
+        body: JSON.stringify({ payload }),
+      }
+    );
   },
 
   submitFlag(challengeId: string, flag: string) {

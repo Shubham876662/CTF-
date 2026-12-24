@@ -1,8 +1,8 @@
 # AutoCTF — Complete Project & Engineering Documentation
 
 > **Project**: AutoCTF – Intelligent Multi-Category CTF Generation and Hosting Platform  
-> **Current Phase**: Frontend Application + PostgreSQL Database Schema Complete (Backend FastAPI / Redis+RQ / Docker Runner deferred to next phase)  
-> **Last Updated**: 2026-12-02
+> **Current Phase**: Frontend + FastAPI Backend + Hybrid Challenge Factory + Restricted Docker Runner
+> **Last Updated**: 2026-12-24
 
 ---
 
@@ -15,25 +15,32 @@
    - **Internal Developer Workspace** *(private, excluded from public navigation & `robots.txt`)*: Dedicated `/developer-login` and `/developer/*` console for editing Pricing Plans (`FREE`, `PRO`, `COLLEGE`), system configuration, contact enquiries, and audit logs.
    - **Player Workspace**: Dashboard, Explore Events, My Events, My Team (create/join via invite code), Challenges Board + Interactive Challenge Solver (with simulated isolated Docker Web targets, hints, downloadable artifacts, and rate-limited flag submission), My Submissions, Leaderboard, PDF Certificate downloads (`jsPDF`), and Profile.
 2. **Relational Schema — single authoritative source (`database/schema.sql` + Alembic)**:
-   - The backend SQLAlchemy ORM models (`autoctf/backend/app/models/db.py`) define the schema; the initial Alembic migration (`backend/alembic/versions/`) creates it for SQLite (default dev DB) and PostgreSQL (via `DATABASE_URL` + `alembic upgrade head`).
-   - `database/schema.sql` is generated from that migration and documents the resulting tables. Schema changes go through `alembic revision --autogenerate`, never by hand-editing SQL.
+   - The backend SQLAlchemy ORM models (`autoctf/backend/app/models/db.py`) define the schema; the Alembic migration chain (`backend/alembic/versions/`, head `8cb1fb842b98`) creates it for SQLite (default dev DB) and PostgreSQL (via `DATABASE_URL` + `alembic upgrade head`).
+   - `database/schema.sql` is generated from the migration chain and documents the resulting tables. Schema changes go through `alembic revision --autogenerate`, never by hand-editing SQL.
 3. **Production-Readiness Groundwork**:
    - SPA fallback rewrites (`frontend/public/_redirects`, `frontend/vercel.json`)
    - SEO & crawler rules (`frontend/index.html`, `frontend/public/robots.txt`)
    - React Error Boundary (`ErrorBoundary.tsx`), custom 404 (`NotFoundPage.tsx`), toast feedback (`ToastContainer.tsx`), client-side validation, and `.env.example`.
 
-### What Is Deferred (Next Work)
-- **FastAPI Backend** (`backend/app/...`): Auth (JWT/cookies + bcrypt/argon2), SQLAlchemy + Alembic migrations connected to PostgreSQL, rate limiting, and server-side RBAC.
-- **Background Worker** (`Redis + RQ`): Asynchronous challenge generation pipeline, Ollama/LLM description & hint calls, Scikit-learn difficulty prediction, and image build jobs.
-- **Isolated Docker Runner**: Separate worker holding Docker Engine socket access (never exposed to public API), spawning non-root containers with CPU/memory/PID limits, isolated challenge networks, reverse proxy routing (Nginx/Traefik), and TTL cleanup.
-- **Persistent File Storage**: Local or object storage for generated challenge artifacts and server-generated PDF certificates.
+### Implemented Backend & Deployment Features
+- **FastAPI Backend (`autoctf/backend/app/...`)**: Auth (JWT + bcrypt), Events, Teams, Generation Jobs, Quality Checks, Admin Approval, Artifact Downloads, Instance Lifecycle, Rate-Limited Dynamic Flag Verification, and Cached Scoreboard.
+- **Configurable Generation Queue**: In-process background tasks by default, or Redis + RQ via `GENERATION_QUEUE=rq` and `REDIS_URL` with `app.workers.jobs.execute_generation_job_by_id`.
+- **Isolated Docker Runner (`autoctf/runner/`)**: Separate service holding Docker Engine socket access, signed API requests, approved digest allowlist, non-root containers with resource limits, per-team networks, and TTL cleanup. Deployment steps are in `autoctf/docs/DEPLOYMENT.md`.
+- **Public Demo Mode**: `DEMO_MODE=true` seeds six MockLLM challenges, starts simulated `demo://` instances, and serves `POST /challenges/{challenge_id}/demo-target` without Docker or runner access.
+- **Portable Database Setup**: SQLite for local development and PostgreSQL for production, both driven by the Alembic chain through `python -m alembic -c backend/alembic.ini upgrade head`.
+
+### Remaining Operational Work
+- **OTP Email Delivery**: `dev_code` is hidden in production, but no SMTP/email provider is configured yet; use admin bootstrap credentials until an email provider is added.
+- **Cloud Provisioning**: Render, Vercel, PostgreSQL, and optional Redis resources must be created in the platform dashboards using `autoctf/docs/DEPLOYMENT.md`.
+- **Production Docker Runner Host**: A normal non-demo production deployment requires a reachable runner host; `DEMO_MODE=true` is the supported no-Docker public mode.
+- **Persistent Object Storage**: Generated challenge artifacts currently use local disk (`ARTIFACTS_DIR`); move to object storage for multi-instance deployments.
 
 ---
 
 ## 2. Complete Directory & File Inventory
 
 ```text
-e:\CTF\
+CTF/
 ├── .env.example                                  # Frontend environment variables template
 ├── PROJECT_DOCUMENTATION.md                      # This complete reference document
 ├── README.md                                     # Quick-start & demo credentials guide
@@ -291,14 +298,14 @@ When building the **FastAPI** backend next, replace the local mutations in `fron
 
 ### Local Development
 ```powershell
-cd e:\CTF\frontend
+cd frontend
 
 npm run dev
 ```
 
 ### Type-Check & Production Build
 ```powershell
-cd e:\CTF\frontend
+cd frontend
 npm run build
 ```
 *(Verified passing with `tsc -b && vite build`, exit code `0`.)*

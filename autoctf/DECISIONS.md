@@ -1,7 +1,7 @@
 # AutoCTF Engineering Decisions Log
 
-## D-001: Separate Backend/Factory/Runner Root (`e:\CTF\autoctf\`)
-- **Decision**: Place the entire backend, challenge factory, templates, restricted runner, and infra in `e:\CTF\autoctf\` without touching `e:\CTF\frontend\`.
+## D-001: Separate Backend/Factory/Runner Root (`autoctf/`)
+- **Decision**: Place the entire backend, challenge factory, templates, restricted runner, and infra in `autoctf/` without touching `frontend/`.
 - **Reason**: User explicitly requested strict separation from the existing frontend while preserving clean OpenAPI + CORS contracts for future integration.
 
 ## D-002: Hybrid Design-Compiler-Solver Pattern

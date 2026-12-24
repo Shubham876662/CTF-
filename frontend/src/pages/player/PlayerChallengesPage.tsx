@@ -13,6 +13,7 @@ import {
   Terminal,
   X,
 } from 'lucide-react';
+import { autoctfApi } from '../../api/autoctfApi';
 import { CategoryPill, DifficultyPill, StatusBadge } from '../../components/ui';
 import { useAutoCTF } from '../../store/AutoCTFContext';
 
@@ -154,7 +155,9 @@ export const PlayerChallengeSolvePage: React.FC = () => {
   // Interactive simulated Web target inputs
   const [sqliUser, setSqliUser] = useState('');
   const [sqliPin, setSqliPin] = useState('');
+  const [unionQuery, setUnionQuery] = useState('');
   const [idorId, setIdorId] = useState('1042');
+  const [jwtToken, setJwtToken] = useState('');
   const [labOutput, setLabOutput] = useState<{ success: boolean; output: string; dynamicFlag?: string } | null>(null);
 
   const event = state.events.find((e) => e.id === eventId);
@@ -229,6 +232,36 @@ export const PlayerChallengeSolvePage: React.FC = () => {
     if (res.ok) {
       setLabOutput(null);
       setLabOpen(true);
+    }
+  };
+
+  const templateKey = `${challenge.template_id || ''} ${challenge.module_type || ''}`.toLowerCase();
+  const isSqlLogin = templateKey.includes('sqli_login') || templateKey.includes('sql injection');
+  const isSqlUnion = templateKey.includes('sqli_union');
+  const isIdor = templateKey.includes('idor');
+  const isJwt = templateKey.includes('jwt');
+  const isDemoTarget = activeInstance?.access_url.startsWith('demo://') ?? false;
+
+  const runTargetProbe = async (
+    payload: Record<string, string>,
+    fallback: { success: boolean; output: string; dynamicFlag?: string }
+  ) => {
+    if (!isDemoTarget) {
+      setLabOutput(fallback);
+      return;
+    }
+    try {
+      const res = await autoctfApi.demoTarget(challenge.id, payload);
+      setLabOutput({
+        success: res.success,
+        output: res.output,
+        dynamicFlag: res.dynamic_flag || undefined,
+      });
+    } catch (err: unknown) {
+      setLabOutput({
+        success: false,
+        output: err instanceof Error ? err.message : 'Demo target request failed.',
+      });
     }
   };
 
@@ -543,11 +576,12 @@ export const PlayerChallengeSolvePage: React.FC = () => {
             ) : (
               <div className="p-6 space-y-4">
               <div className="text-xs text-[#5D6B82]">
-                Container <span className="font-mono font-semibold text-[#25334A]">{activeInstance.container_id}</span> •{' '}
-                Non-root isolated Web target
+                {isDemoTarget ? 'Safe simulated target' : 'Container'}{' '}
+                <span className="font-mono font-semibold text-[#25334A]">{activeInstance.container_id}</span> •{' '}
+                {isDemoTarget ? 'No Docker process is started' : 'Non-root isolated Web target'}
               </div>
 
-              {challenge.module_type === 'SQL Injection' ? (
+              {isSqlLogin ? (
                 <div className="space-y-3 rounded-xl border border-[#E5E9F2] bg-[#F4F6FA] p-4">
                   <div className="text-sm font-bold text-[#25334A]">Campus Portal Login</div>
                   <input
@@ -566,7 +600,8 @@ export const PlayerChallengeSolvePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() =>
-                      setLabOutput(
+                      void runTargetProbe(
+                        { username: sqliUser, pin: sqliPin },
                         evaluateSimulatedWebTarget(eventId, challenge.id, {
                           username: sqliUser,
                           pin: sqliPin,
@@ -578,7 +613,29 @@ export const PlayerChallengeSolvePage: React.FC = () => {
                     Sign In
                   </button>
                 </div>
-              ) : challenge.module_type === 'IDOR' ? (
+              ) : isSqlUnion ? (
+                <div className="space-y-3 rounded-xl border border-[#E5E9F2] bg-[#F4F6FA] p-4">
+                  <div className="text-sm font-bold text-[#25334A]">Directory Search</div>
+                  <input
+                    className="input-field bg-white"
+                    placeholder="Search query (try a UNION SELECT payload)"
+                    value={unionQuery}
+                    onChange={(e) => setUnionQuery(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      void runTargetProbe(
+                        { query: unionQuery },
+                        evaluateSimulatedWebTarget(eventId, challenge.id, {})
+                      )
+                    }
+                    className="btn-primary w-full"
+                  >
+                    Search
+                  </button>
+                </div>
+              ) : isIdor ? (
                 <div className="space-y-3 rounded-xl border border-[#E5E9F2] bg-[#F4F6FA] p-4">
                   <div className="text-sm font-bold text-[#25334A]">Receipt Viewer (/api/v1/receipt)</div>
                   <div className="flex gap-2">
@@ -591,7 +648,8 @@ export const PlayerChallengeSolvePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() =>
-                        setLabOutput(
+                        void runTargetProbe(
+                          { invoice_id: idorId },
                           evaluateSimulatedWebTarget(eventId, challenge.id, { invoice_id: idorId })
                         )
                       }
@@ -601,12 +659,39 @@ export const PlayerChallengeSolvePage: React.FC = () => {
                     </button>
                   </div>
                 </div>
+              ) : isJwt ? (
+                <div className="space-y-3 rounded-xl border border-[#E5E9F2] bg-[#F4F6FA] p-4">
+                  <div className="text-sm font-bold text-[#25334A]">Session Token Verifier</div>
+                  <input
+                    className="input-field bg-white font-mono"
+                    placeholder="Token / claims (include role admin)"
+                    value={jwtToken}
+                    onChange={(e) => setJwtToken(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      void runTargetProbe(
+                        { token: jwtToken },
+                        evaluateSimulatedWebTarget(eventId, challenge.id, {})
+                      )
+                    }
+                    className="btn-primary w-full"
+                  >
+                    Verify Token
+                  </button>
+                </div>
               ) : (
                 <div className="space-y-3 rounded-xl border border-[#E5E9F2] bg-[#F4F6FA] p-4">
                   <div className="text-sm font-bold text-[#25334A]">{challenge.title} Endpoint</div>
                   <button
                     type="button"
-                    onClick={() => setLabOutput(evaluateSimulatedWebTarget(eventId, challenge.id, {}))}
+                    onClick={() =>
+                      void runTargetProbe(
+                        { action: 'probe' },
+                        evaluateSimulatedWebTarget(eventId, challenge.id, {})
+                      )
+                    }
                     className="btn-primary w-full"
                   >
                     Execute Target Probe

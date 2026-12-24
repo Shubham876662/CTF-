@@ -1,9 +1,12 @@
-.PHONY: test release demo catalogue ablation loadtest lint
+.PHONY: test migrate release demo catalogue ablation loadtest lint
 
-PYTHON ?= .venv/Scripts/python.exe
+PYTHON ?= python
 
 test:
 	$(PYTHON) -m pytest
+
+migrate:
+	$(PYTHON) -m alembic -c backend/alembic.ini upgrade head
 
 release:
 	$(PYTHON) scripts/release_test.py $(T)
