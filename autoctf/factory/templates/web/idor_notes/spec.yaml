@@ -1,0 +1,18 @@
+id: idor_notes
+version: 1.0.0
+status: active
+category: web
+challenge_type: idor
+delivery: docker
+themes: [hospital, school, bank, library, ecommerce]
+difficulty:
+  easy:   {variant: sequential_id, hint_explicitness: high}
+  medium: {variant: base64_id, hint_explicitness: medium}
+  hard:   {variant: header_id, hint_explicitness: low}
+allowed:
+  identifier_pattern: "^[a-z][a-z0-9_]{2,30}$"
+solver:
+  entrypoint: solve.py
+  timeout_seconds: 30
+checks: [files_present, no_flag_in_source, routes_respond, healthz_ok, shortcut_blocked]
+release_test: {seeds: 50, difficulties: [easy, medium, hard]}

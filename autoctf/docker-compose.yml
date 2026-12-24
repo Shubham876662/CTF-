@@ -1,0 +1,31 @@
+services:
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_USER: autoctf
+      MYSQL_PASSWORD: autoctf
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: autoctf
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  api:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.backend
+    env_file:
+      - .env.example
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mysql
+      - redis
+
+volumes:
+  mysql_data:
+

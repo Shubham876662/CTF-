@@ -1,0 +1,70 @@
+import base64
+import json
+import os
+import jwt
+from flask import Flask, jsonify, render_template_string, request
+from markupsafe import escape
+
+app = Flask(__name__)
+JWT_SECRET = "{{ jwt_secret }}"
+ALLOW_ALG_NONE = {{ allow_alg_none }}
+SITE_NAME = "{{ site_name }}"
+STORY = "{{ story }}"
+
+PAGE = {% raw %}"""<!doctype html>
+<html><head><title>{{ site_name }}</title></head>
+<body style="font-family:sans-serif;max-width:720px;margin:2rem auto;">
+<h2>{{ site_name }}</h2>
+<p>{{ story }}</p>
+<nav><a href="/">Home</a> | <a href="/token">Guest Token</a> | <a href="/admin">Admin Vault</a></nav>
+<hr/><div>{{ body }}</div>
+</body></html>"""{% endraw %}
+
+
+def get_flag() -> str:
+    return os.environ.get("FLAG", "CTF{missing_runtime_flag}")
+
+
+@app.route("/healthz")
+def healthz():
+    return jsonify({"status": "ok"})
+
+
+@app.route("/")
+def index():
+    return render_template_string(PAGE, site_name=SITE_NAME, story=STORY, body=escape("Fetch a guest token at /token, then authenticate to /admin."))
+
+
+@app.route("/token")
+def issue_token():
+    token = jwt.encode({"sub": "guest", "role": "guest"}, JWT_SECRET, algorithm="HS256")
+    return jsonify({"token": token})
+
+
+@app.route("/admin")
+def admin():
+    auth = request.headers.get("Authorization", "")
+    if not auth.startswith("Bearer "):
+        return jsonify({"error": "Missing Bearer token"}), 401
+    token = auth.split(" ", 1)[1].strip()
+    try:
+        header = jwt.get_unverified_header(token)
+        # Designated vulnerability sink (two strictly separated modes)
+        if ALLOW_ALG_NONE and str(header.get("alg", "")).lower() == "none":
+            payload_b64 = token.split(".")[1]
+            payload_b64 += "=" * (-len(payload_b64) % 4)
+            claims = json.loads(base64.urlsafe_b64decode(payload_b64).decode())
+        elif not ALLOW_ALG_NONE:
+            claims = jwt.decode(token, JWT_SECRET, algorithms=["HS256"])
+        else:
+            claims = jwt.decode(token, JWT_SECRET, algorithms=["HS256"])
+    except Exception:
+        return jsonify({"error": "Invalid token"}), 401
+
+    if claims.get("role") != "admin":
+        return jsonify({"error": "Admin role required"}), 403
+    return jsonify({"message": "Admin access granted", "flag": get_flag()})
+
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))

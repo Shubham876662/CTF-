@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TemplateSpec",
+  "type": "object",
+  "required": ["id", "version", "category", "challenge_type", "delivery", "themes", "difficulty", "solver", "checks", "release_test"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{2,50}$" },
+    "version": { "type": "string" },
+    "category": { "type": "string", "enum": ["web", "crypto", "misc", "forensics", "reverse"] },
+    "challenge_type": { "type": "string" },
+    "delivery": { "type": "string", "enum": ["docker", "files"] },
+    "themes": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "difficulty": { "type": "object" },
+    "allowed": { "type": "object" },
+    "solver": {
+      "type": "object",
+      "required": ["entrypoint", "timeout_seconds"],
+      "properties": {
+        "entrypoint": { "type": "string" },
+        "timeout_seconds": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "checks": { "type": "array", "items": { "type": "string" } },
+    "release_test": {
+      "type": "object",
+      "required": ["seeds", "difficulties"],
+      "properties": {
+        "seeds": { "type": "integer", "minimum": 1 },
+        "difficulties": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

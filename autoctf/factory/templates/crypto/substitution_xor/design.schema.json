@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["scenario", "structural_option", "cipher", "clues", "hints", "writeup", "difficulty_claim"],
+  "properties": {
+    "scenario": { "type": "object" },
+    "structural_option": { "type": "string", "enum": ["substitution_hint", "xor_single", "xor_repeating"] },
+    "cipher": { "type": "object" },
+    "clues": { "type": "array" },
+    "hints": { "type": "array", "minItems": 3, "maxItems": 3 },
+    "writeup": { "type": "object" },
+    "difficulty_claim": { "type": "string", "enum": ["easy", "medium"] }
+  }
+}

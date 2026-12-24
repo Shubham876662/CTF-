@@ -1,0 +1,79 @@
+import os, sqlite3
+from flask import Flask, request, session, redirect, render_template_string
+
+app = Flask(__name__)
+app.secret_key = "{{ session_key }}"
+DB = os.environ.get("DB_PATH", "data.db")
+FLAG = os.environ["FLAG"]          # injected at start-up, never in the image
+STYLE = "{{ style }}"
+FILTER = "{{ filter }}"
+BLOCKED = ["or", "and", "="]
+
+def db():
+    return sqlite3.connect(DB)
+
+def init_db():
+    con = db()
+    con.executescript("""
+    DROP TABLE IF EXISTS users; DROP TABLE IF EXISTS notes; DROP TABLE IF EXISTS {{ secret_table }};
+    CREATE TABLE users(id INTEGER PRIMARY KEY, username TEXT, password TEXT);
+    CREATE TABLE notes(id INTEGER PRIMARY KEY, title TEXT, body TEXT);
+    CREATE TABLE {{ secret_table }}(id INTEGER PRIMARY KEY, value TEXT);
+    """)
+    users = {{ users | tojson }}
+    for i, (u, p) in enumerate(users):
+        con.execute("INSERT INTO users(username,password) VALUES(?,?)", (u, p))
+    for t, b in {{ notes | tojson }}:
+        con.execute("INSERT INTO notes(title,body) VALUES(?,?)", (t, b))
+    con.execute("INSERT INTO {{ secret_table }}(value) VALUES(?)", (FLAG,))
+    con.commit(); con.close()
+
+PAGE = """<h2>{{ site_name }}</h2>{% raw %}{{ body|safe }}{% endraw %}"""
+
+@app.route("/")
+def index():
+    return render_template_string(PAGE, body="<p>{{ welcome }}</p><a href='/login'>Staff login</a> | <a href='/search'>Search notices</a>")
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    msg = ""
+    if request.method == "POST":
+        u = request.form.get("username", ""); p = request.form.get("password", "")
+        if STYLE == "login_bypass":
+            if FILTER == "blocks_or_and_equals" and any(w in (u + p).lower() for w in BLOCKED):
+                return render_template_string(PAGE, body="Blocked input.")
+            q = "SELECT username FROM users WHERE username='%s' AND password='%s'" % (u, p)   # vulnerable on purpose
+        else:
+            q = "SELECT username FROM users WHERE username=? AND password=?"
+        try:
+            row = db().execute(q).fetchone() if STYLE == "login_bypass" else db().execute(q, (u, p)).fetchone()
+        except Exception:
+            row = None
+        if row:
+            session["user"] = row[0]
+            return redirect("/admin")
+        msg = "Invalid credentials."
+    return render_template_string(PAGE, body="<form method=post>User <input name=username> Pass <input name=password type=password> <button>Login</button></form>" + msg)
+
+@app.route("/admin")
+def admin():
+    if session.get("user") != "{{ admin_user }}":
+        return render_template_string(PAGE, body="Forbidden."), 403
+    return render_template_string(PAGE, body="Welcome admin. Internal note: " + FLAG)
+
+@app.route("/search")
+def search():
+    q = request.args.get("q", "")
+    if STYLE == "union_search":
+        sql = "SELECT title, body FROM notes WHERE title LIKE '%" + q + "%'"                   # vulnerable on purpose
+        try:
+            rows = db().execute(sql).fetchall()
+        except Exception:
+            rows = []
+    else:
+        rows = db().execute("SELECT title, body FROM notes WHERE title LIKE ?", ("%" + q + "%",)).fetchall()
+    return render_template_string(PAGE, body="<br>".join("%s: %s" % r for r in rows) or "No results.")
+
+if __name__ == "__main__":
+    init_db()
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))

@@ -1,0 +1,12 @@
+easy:
+  - "Check for Base64 or Hex encoding."
+  - "Decode one layer at a time."
+  - "Repeat until CTF{...} appears."
+medium:
+  - "Four encodings are nested."
+  - "Watch out for ROT13 or reversed strings between Base64/Hex."
+  - "Unwrap from the outside in."
+hard:
+  - "Six encoding layers are chained."
+  - "Verify each intermediate stage cleanly."
+  - "Reverse the full chain to obtain the flag."

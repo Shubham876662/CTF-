@@ -1,0 +1,4 @@
+medium:
+  - "Extract vault_bundle.zip to inspect encrypted_bundle.json and wordlist.txt."
+  - "Keystream uses SHA-256 counter mode seeded with the matching password."
+  - "Verify decrypted candidate bytes against the bundle's sha256 digest."

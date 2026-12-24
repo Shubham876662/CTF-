@@ -1,0 +1,12 @@
+easy:
+  - "Look at the login form. What happens if you type a single quote (') in the username?"
+  - "The login builds a database query from your text. Try to make the password check always true."
+  - "Try a username like  admin' --  and any password."
+medium:
+  - "The site blocks some words and symbols. Which part of the query could you still change?"
+  - "In SQL, -- starts a comment and ignores the rest of the line."
+  - "You do not need the password check at all. Try  admin' --"
+hard:
+  - "The login is safe. Look for another page that takes input from you."
+  - "The search page puts your text inside a query. UNION lets you add results from another table."
+  - "SQLite keeps table names in sqlite_master. Use UNION to read them, then read the secret table."

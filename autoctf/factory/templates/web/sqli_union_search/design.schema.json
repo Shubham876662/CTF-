@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["scenario", "structural_option", "entities", "routes", "attack_path", "clues", "hints", "writeup", "difficulty_claim"],
+  "properties": {
+    "scenario": { "type": "object" },
+    "structural_option": { "type": "string", "enum": ["union_random_table", "blind_boolean", "extra_decoys"] },
+    "entities": { "type": "object" },
+    "routes": { "type": "array" },
+    "attack_path": { "type": "array" },
+    "clues": { "type": "array" },
+    "hints": { "type": "array", "minItems": 3, "maxItems": 3 },
+    "writeup": { "type": "object" },
+    "difficulty_claim": { "type": "string", "enum": ["hard"] }
+  }
+}

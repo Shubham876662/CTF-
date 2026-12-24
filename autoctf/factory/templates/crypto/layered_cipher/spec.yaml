@@ -1,0 +1,18 @@
+id: layered_cipher
+version: 1.0.0
+status: active
+category: crypto
+challenge_type: layered
+delivery: files
+themes: [hospital, school, bank, library, ecommerce]
+difficulty:
+  easy:   {min_layers: 1, max_layers: 2, keyed_min: 0, hint_explicitness: high}
+  medium: {min_layers: 2, max_layers: 3, keyed_min: 1, hint_explicitness: medium}
+  hard:   {min_layers: 3, max_layers: 5, keyed_min: 1, hint_explicitness: low}
+allowed:
+  identifier_pattern: "^[a-z][a-z0-9_]{2,30}$"
+solver:
+  entrypoint: solve.py
+  timeout_seconds: 15
+checks: [files_present, no_flag_in_source, solver_recovers_flag]
+release_test: {seeds: 50, difficulties: [easy, medium, hard]}

@@ -1,0 +1,9 @@
+name: sqli_login
+category: web
+delivery: docker
+difficulty_levels:
+  easy:   {style: login_bypass,   filter: none}
+  medium: {style: login_bypass,   filter: blocks_or_and_equals}
+  hard:   {style: union_search,   filter: none}
+parameters: [site_name, users, secret_table, theme]
+checks: [starts, login_route_responds, flag_env_present, no_flag_in_source, shortcut_blocked]

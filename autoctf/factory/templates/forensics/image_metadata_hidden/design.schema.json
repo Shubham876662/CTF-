@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["scenario", "structural_option", "image", "hints", "writeup", "difficulty_claim"],
+  "properties": {
+    "scenario": { "type": "object" },
+    "structural_option": { "type": "string", "enum": ["exif_field", "trailing_bytes", "lsb_data"] },
+    "image": { "type": "object" },
+    "hints": { "type": "array", "minItems": 3, "maxItems": 3 },
+    "writeup": { "type": "object" },
+    "difficulty_claim": { "type": "string", "enum": ["medium", "hard"] }
+  }
+}

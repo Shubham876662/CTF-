@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /player/
+Disallow: /developer/
+Disallow: /developer-login
+

@@ -1,0 +1,51 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: autoctf
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-autoctf}
+      POSTGRES_DB: autoctf
+    volumes:
+      - control_pg:/var/lib/postgresql/data
+    networks:
+      - control_net
+
+  redis:
+    image: redis:7-alpine
+    networks:
+      - control_net
+
+  api:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.backend
+    env_file:
+      - ../.env
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - control_net
+    # Security rule: Control Plane API NEVER mounts /var/run/docker.sock
+
+  worker:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.backend
+    command: ["rq", "worker", "--url", "${REDIS_URL:-redis://redis:6379/0}"]
+    env_file:
+      - ../.env
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - control_net
+
+networks:
+  control_net:
+    driver: bridge
+
+volumes:
+  control_pg:

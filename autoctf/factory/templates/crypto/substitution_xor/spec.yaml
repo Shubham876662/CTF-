@@ -1,0 +1,17 @@
+id: substitution_xor
+version: 1.0.0
+status: active
+category: crypto
+challenge_type: substitution_xor
+delivery: files
+themes: [hospital, school, bank, library, ecommerce]
+difficulty:
+  easy:   {variants: [substitution_hint], hint_explicitness: high}
+  medium: {variants: [xor_single, xor_repeating], hint_explicitness: medium}
+allowed:
+  identifier_pattern: "^[a-z][a-z0-9_]{2,30}$"
+solver:
+  entrypoint: solve.py
+  timeout_seconds: 15
+checks: [files_present, no_flag_in_source, solver_recovers_flag]
+release_test: {seeds: 50, difficulties: [easy, medium]}

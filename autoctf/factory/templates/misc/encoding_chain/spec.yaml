@@ -1,0 +1,16 @@
+id: encoding_chain
+version: 1.0.0
+status: active
+category: misc
+challenge_type: encoding
+delivery: files
+themes: [hospital, school, bank, library, ecommerce]
+difficulty:
+  easy:   {layers: 2, hint_explicitness: high}
+  medium: {layers: 4, hint_explicitness: medium}
+  hard:   {layers: 6, hint_explicitness: low}
+solver:
+  entrypoint: solve.py
+  timeout_seconds: 15
+checks: [files_present, no_flag_in_source]
+release_test: {seeds: 50, difficulties: [easy, medium, hard]}

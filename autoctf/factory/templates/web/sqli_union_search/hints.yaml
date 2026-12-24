@@ -1,0 +1,4 @@
+hard:
+  - "The login route is parameterized; look at /search?q=."
+  - "Use UNION SELECT against sqlite_master to find hidden table names."
+  - "Select the secret column from the discovered table."

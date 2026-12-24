@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QualityReport",
+  "type": "object",
+  "required": [
+    "challenge_id",
+    "template_id",
+    "template_version",
+    "seed",
+    "design_source",
+    "correctness",
+    "solvability",
+    "clarity",
+    "creativity",
+    "writeup",
+    "total_score",
+    "failure_reasons",
+    "evaluated_at",
+    "validation_status"
+  ],
+  "properties": {
+    "challenge_id": { "type": "string" },
+    "template_id": { "type": "string" },
+    "template_version": { "type": "string" },
+    "seed": { "type": "integer" },
+    "design_source": { "type": "string", "enum": ["llm", "llm_repaired", "fallback"] },
+    "correctness": { "type": "object" },
+    "solvability": { "type": "object" },
+    "clarity": { "type": "object" },
+    "creativity": { "type": "object" },
+    "writeup": { "type": "object" },
+    "total_score": { "type": "number", "minimum": 0, "maximum": 100 },
+    "failure_reasons": { "type": "array", "items": { "type": "string" } },
+    "image_digest": { "type": ["string", "null"] },
+    "evaluated_at": { "type": "string" },
+    "validation_status": {
+      "type": "string",
+      "enum": ["generated", "validated", "pending_review", "approved", "rejected"]
+    }
+  }
+}

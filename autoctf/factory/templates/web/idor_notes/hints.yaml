@@ -1,0 +1,12 @@
+easy:
+  - "Inspect /notes?note_id=..."
+  - "Decrement note_id toward lower administrative IDs."
+  - "Read the admin confidential note."
+medium:
+  - "The note_id parameter looks Base64 encoded."
+  - "Decode your note_id, decrement it, and re-encode."
+  - "Submit the encoded admin note ID to /notes."
+hard:
+  - "Numeric note_id query parameters are ignored when X-Account-Ref header is present."
+  - "Inspect request headers and supply X-Account-Ref."
+  - "Iterate down to the administrative account reference."

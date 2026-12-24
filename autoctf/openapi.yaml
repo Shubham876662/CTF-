@@ -1,0 +1,257 @@
+openapi: 3.1.0
+info:
+  title: AutoCTF Platform API
+  version: 1.0.0
+  description: Frozen API contract for AutoCTF Control Plane, Challenge Factory, and Runner integration.
+servers:
+  - url: http://localhost:8000
+paths:
+  /healthz:
+    get:
+      summary: Service health check
+      responses:
+        "200":
+          description: Healthy
+  /auth/register:
+    post:
+      summary: Register a new user
+      responses:
+        "201":
+          description: User registered
+  /auth/login:
+    post:
+      summary: Authenticate user and return access token
+      responses:
+        "200":
+          description: Token returned
+  /me:
+    get:
+      summary: Return current user profile and role
+      responses:
+        "200":
+          description: Current user
+  /events:
+    get:
+      summary: List events
+      responses:
+        "200":
+          description: Event list
+    post:
+      summary: Create an event (admin)
+      responses:
+        "201":
+          description: Event created
+  /events/{event_id}:
+    get:
+      summary: Get event details
+      parameters:
+        - name: event_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Event details
+  /events/{event_id}/register:
+    post:
+      summary: Register player for an event
+      parameters:
+        - name: event_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Registered
+  /admin/generate:
+    post:
+      summary: Queue a hybrid challenge generation job
+      responses:
+        "202":
+          description: Job queued
+  /admin/jobs/{job_id}:
+    get:
+      summary: Poll challenge generation job progress
+      parameters:
+        - name: job_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Job status
+  /admin/checks/{challenge_id}:
+    get:
+      summary: Retrieve 5-dimension QualityReport for a challenge
+      parameters:
+        - name: challenge_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: QualityReport
+  /admin/publish/{challenge_id}:
+    post:
+      summary: Approve and publish a challenge (requires hard gates green)
+      parameters:
+        - name: challenge_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Published
+  /admin/reject/{challenge_id}:
+    post:
+      summary: Reject a challenge
+      parameters:
+        - name: challenge_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Rejected
+  /admin/challenges/{challenge_id}/disable:
+    post:
+      summary: Disable a published challenge
+      parameters:
+        - name: challenge_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Disabled
+  /teams:
+    post:
+      summary: Create a team for an event
+      responses:
+        "201":
+          description: Team created
+  /teams/{team_id}/join:
+    post:
+      summary: Join a team using invite code
+      parameters:
+        - name: team_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Joined
+  /events/{event_id}/challenges:
+    get:
+      summary: List published challenges for an event
+      parameters:
+        - name: event_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Challenge list
+  /challenges/{challenge_id}:
+    get:
+      summary: Get challenge details (no flags)
+      parameters:
+        - name: challenge_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Challenge detail
+  /challenges/{challenge_id}/hints/{level}:
+    post:
+      summary: Unlock hint level 1..3
+      parameters:
+        - name: challenge_id
+          in: path
+          required: true
+          schema: { type: string }
+        - name: level
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Hint unlocked
+  /challenges/{challenge_id}/start:
+    post:
+      summary: Start per-team challenge instance via restricted runner
+      parameters:
+        - name: challenge_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Instance started
+  /instances/{instance_id}/stop:
+    post:
+      summary: Stop instance
+      parameters:
+        - name: instance_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Stopped
+  /instances/{instance_id}/extend:
+    post:
+      summary: Extend instance TTL
+      parameters:
+        - name: instance_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Extended
+  /instances/{instance_id}/reset:
+    post:
+      summary: Reset instance
+      parameters:
+        - name: instance_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Reset
+  /challenges/{challenge_id}/file:
+    get:
+      summary: Download per-team challenge artifact zip/file
+      parameters:
+        - name: challenge_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: File download
+  /challenges/{challenge_id}/submit:
+    post:
+      summary: Submit dynamic flag (rate-limited, transactional scoring)
+      parameters:
+        - name: challenge_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Submission result
+  /scoreboard/{event_id}:
+    get:
+      summary: Event scoreboard (short cache)
+      parameters:
+        - name: event_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Scoreboard entries

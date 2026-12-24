@@ -1,0 +1,8 @@
+medium:
+  - "Inspect PNG text chunks or bytes after the IEND marker."
+  - "Check for Base64-encoded strings inside metadata."
+  - "Decode the Base64 value to recover the flag."
+hard:
+  - "Metadata and trailing bytes appear clean; inspect pixel color channels."
+  - "Extract the least significant bit (LSB) across R, G, B channels."
+  - "First 16 bits encode byte length; read that many bytes afterwards."

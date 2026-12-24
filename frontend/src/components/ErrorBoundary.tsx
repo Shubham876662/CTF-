@@ -1,0 +1,40 @@
+import React from 'react';
+import { AlertTriangle, RotateCcw } from 'lucide-react';
+
+interface State {
+  hasError: boolean;
+  errorMessage: string;
+}
+
+export class ErrorBoundary extends React.Component<{ children: React.ReactNode }, State> {
+  state: State = { hasError: false, errorMessage: '' };
+
+  static getDerivedStateFromError(error: Error): State {
+    return { hasError: true, errorMessage: error.message || 'Unexpected application error' };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-screen bg-[#F4F6FA] flex items-center justify-center p-6">
+          <div className="card-surface max-w-md w-full p-8 text-center">
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-rose-50 text-rose-600">
+              <AlertTriangle className="h-6 w-6" />
+            </div>
+            <h1 className="text-xl font-bold text-[#25334A]">Something went wrong</h1>
+            <p className="mt-2 text-sm text-[#5D6B82]">{this.state.errorMessage}</p>
+            <button
+              type="button"
+              onClick={() => window.location.assign('/')}
+              className="btn-primary mt-6 w-full"
+            >
+              <RotateCcw className="h-4 w-4" />
+              Return to Home
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}

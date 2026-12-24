@@ -1,0 +1,87 @@
+import base64
+import os
+from flask import Flask, jsonify, render_template_string, request
+from markupsafe import escape
+
+app = Flask(__name__)
+STYLE = "{{ structural_option }}"
+TARGET_ID = {{ target_id }}
+START_ID = {{ start_id }}
+HEADER_NAME = "{{ header_name }}"
+SITE_NAME = "{{ site_name }}"
+STORY = "{{ story }}"
+
+PAGE = {% raw %}"""<!doctype html>
+<html><head><title>{{ site_name }}</title></head>
+<body style="font-family:sans-serif;max-width:720px;margin:2rem auto;">
+<h2>{{ site_name }}</h2>
+<p>{{ story }}</p>
+<nav><a href="/">Home</a> | <a href="/notes">My Notes</a> | <a href="/about">About</a></nav>
+<hr/><div>{{ body }}</div>
+</body></html>"""{% endraw %}
+
+
+def get_flag() -> str:
+    return os.environ.get("FLAG", "CTF{missing_runtime_flag}")
+
+
+@app.route("/healthz")
+def healthz():
+    return jsonify({"status": "ok"})
+
+
+@app.route("/")
+def index():
+    token = base64.b64encode(str(START_ID).encode()).decode() if STYLE == "base64_id" else str(START_ID)
+    return render_template_string(
+        PAGE,
+        site_name=SITE_NAME,
+        story=STORY,
+        body=f"Inspect your current record at /notes?note_id={escape(token)}",
+    )
+
+
+@app.route("/about")
+def about():
+    return render_template_string(PAGE, site_name=SITE_NAME, story=STORY, body=escape("Internal record viewer."))
+
+
+@app.route("/notes")
+def notes():
+    # Designated IDOR sink: trusts caller-supplied identifier without ownership check
+    if STYLE == "header_id":
+        raw_id = request.headers.get(HEADER_NAME, str(START_ID))
+    elif STYLE == "base64_id":
+        default_b64 = base64.b64encode(str(START_ID).encode()).decode()
+        raw_id = request.args.get("note_id", default_b64)
+    else:
+        raw_id = request.args.get("note_id", str(START_ID))
+
+    if STYLE == "base64_id":
+        try:
+            note_id = int(base64.b64decode(raw_id.encode()).decode())
+        except Exception:
+            return render_template_string(PAGE, site_name=SITE_NAME, story=STORY, body="Invalid encoded ID."), 400
+    else:
+        try:
+            note_id = int(raw_id)
+        except Exception:
+            return render_template_string(PAGE, site_name=SITE_NAME, story=STORY, body="Invalid numeric ID."), 400
+
+    if note_id == TARGET_ID:
+        return render_template_string(
+            PAGE,
+            site_name=SITE_NAME,
+            story=STORY,
+            body=f"Note #{note_id} (Admin Confidential): {escape(get_flag())}",
+        )
+    return render_template_string(
+        PAGE,
+        site_name=SITE_NAME,
+        story=STORY,
+        body=f"Note #{note_id}: Standard user memo (no secret).",
+    )
+
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))

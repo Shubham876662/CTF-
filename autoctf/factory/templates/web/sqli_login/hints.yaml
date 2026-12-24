@@ -1,0 +1,8 @@
+easy:
+  - "Inspect the /login form."
+  - "Test how single quotes affect the SQL WHERE clause."
+  - "Use '-- ' after the admin username to bypass the password check."
+medium:
+  - "Common words like OR, AND, and '=' are filtered."
+  - "You do not need OR or = if you comment out the password check."
+  - "Submit <admin_user>' --  with any password."

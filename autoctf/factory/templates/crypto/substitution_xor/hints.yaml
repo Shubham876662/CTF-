@@ -1,0 +1,8 @@
+easy:
+  - "Inspect ciphertext.txt for preserved brace structure."
+  - "Read the clue in README_player.md for the substitution alphabet."
+  - "Map each ciphertext letter back to its original letter."
+medium:
+  - "Check if ciphertext.txt is a hexadecimal XOR stream."
+  - "Use the known CTF{ header or department clue key."
+  - "XOR the decoded bytes with the recovered key."

@@ -1,0 +1,8 @@
+easy:
+  - "Inspect TARGET, ADD_OFFSET, and XOR_MASK inside keycheck.py."
+  - "Invert XOR first, then subtract ADD_OFFSET."
+  - "Convert each resulting integer with chr()."
+medium:
+  - "Notice the per-index mask offset (i % 7) in verify()."
+  - "XOR is self-inverse: apply TARGET[i] ^ (MASK + (i % 7))."
+  - "Join all characters to recover the flag."

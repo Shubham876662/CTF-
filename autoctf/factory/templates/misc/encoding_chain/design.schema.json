@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["scenario", "layers", "hints", "writeup", "difficulty_claim"],
+  "properties": {
+    "scenario": { "type": "object" },
+    "layers": { "type": "array", "minItems": 2, "maxItems": 6 },
+    "hints": { "type": "array", "minItems": 3, "maxItems": 3 },
+    "writeup": { "type": "object" },
+    "difficulty_claim": { "type": "string", "enum": ["easy", "medium", "hard"] }
+  }
+}

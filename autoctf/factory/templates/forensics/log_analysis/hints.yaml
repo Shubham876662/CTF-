@@ -1,0 +1,12 @@
+easy:
+  - "Filter out standard /health and /static lines."
+  - "Look for /export?token=... with a 200 status."
+  - "Decode the Base64 token value."
+medium:
+  - "Look for an IP producing a burst of 401 responses on /login."
+  - "Inspect the subsequent 200 request from that same IP."
+  - "Base64-decode the extracted query token."
+hard:
+  - "Inspect POST /telemetry?blob=... entries."
+  - "Convert the hex blob to UTF-8 text."
+  - "Reverse the decoded string to recover CTF{...}."

@@ -1,0 +1,44 @@
+services:
+  registry:
+    image: registry:2
+    ports:
+      - "5000:5000"
+    volumes:
+      - registry_data:/var/lib/registry
+    networks:
+      - challenge_mgmt
+
+  runner:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.runner
+    environment:
+      RUNNER_SERVICE_KEY: ${RUNNER_SERVICE_KEY:-dev-runner-service-key}
+      CHALLENGE_HOST_BASE_URL: ${CHALLENGE_HOST_BASE_URL:-http://localhost}
+    ports:
+      - "9000:9000"
+    volumes:
+      # Only the restricted runner on the Challenge Host accesses Docker Engine
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - challenge_mgmt
+
+  proxy:
+    image: traefik:v3.1
+    command:
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--entrypoints.web.address=:80"
+    ports:
+      - "8080:80"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - challenge_mgmt
+
+networks:
+  challenge_mgmt:
+    driver: bridge
+
+volumes:
+  registry_data:

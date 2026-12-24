@@ -1,0 +1,7 @@
+challenge_id,template_id,actual_difficulty,solve_count,layer_count,keyed_layers,attack_path_len,decoy_count,has_filter_or_advanced
+chl-0279172e23,sqli_login,easy,0,0.0,0.0,3.0,1.0,0.0
+chl-0c9ab4cb28,idor_notes,medium,0,0.0,0.0,3.0,1.0,0.0
+chl-086905d115,layered_cipher,easy,0,2.0,0.0,0.0,0.0,0.0
+chl-9d61767650,weak_rsa,medium,0,0.0,0.0,0.0,0.0,0.0
+chl-e8601894e3,encoding_chain,easy,0,2.0,0.0,0.0,0.0,0.0
+chl-d8f1399d49,log_analysis,medium,0,0.0,0.0,0.0,0.0,0.0

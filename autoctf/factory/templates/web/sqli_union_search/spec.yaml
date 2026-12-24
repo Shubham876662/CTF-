@@ -1,0 +1,16 @@
+id: sqli_union_search
+version: 1.0.0
+status: active
+category: web
+challenge_type: sqli_union
+delivery: docker
+themes: [hospital, school, bank, library, ecommerce]
+difficulty:
+  hard: {steps: 4, variants: [union_random_table, blind_boolean, extra_decoys], hint_explicitness: low}
+allowed:
+  identifier_pattern: "^[a-z][a-z0-9_]{2,30}$"
+solver:
+  entrypoint: solve.py
+  timeout_seconds: 30
+checks: [files_present, no_flag_in_source, routes_respond, healthz_ok, shortcut_blocked]
+release_test: {seeds: 50, difficulties: [hard]}

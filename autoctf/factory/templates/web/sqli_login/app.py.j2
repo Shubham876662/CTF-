@@ -1,0 +1,126 @@
+import os
+import re
+import sqlite3
+from flask import Flask, jsonify, redirect, render_template_string, request, session
+from markupsafe import escape
+
+app = Flask(__name__)
+app.secret_key = "{{ session_key }}"
+DB = os.environ.get("DB_PATH", "/tmp/sqli_login.db")
+STYLE = "{{ structural_option }}"
+ADMIN_USER = "{{ admin_user }}"
+USERS_TABLE = "{{ users_table }}"
+NOTES_TABLE = "{{ notes_table }}"
+SECRET_TABLE = "{{ secret_table }}"
+SITE_NAME = "{{ site_name }}"
+STORY = "{{ story }}"
+BLOCKED = ["or", "and", "="]
+
+PAGE = {% raw %}"""<!doctype html>
+<html><head><title>{{ site_name }}</title></head>
+<body style="font-family:sans-serif;max-width:720px;margin:2rem auto;">
+<h2>{{ site_name }}</h2>
+<p>{{ story }}</p>
+<nav><a href="/">Home</a> | <a href="/notices">Notices</a> | <a href="/login">Staff Login</a></nav>
+<hr/>
+<div>{{ body }}</div>
+</body></html>"""{% endraw %}
+
+
+def get_flag() -> str:
+    return os.environ.get("FLAG", "CTF{missing_runtime_flag}")
+
+
+def db() -> sqlite3.Connection:
+    return sqlite3.connect(DB)
+
+
+def init_db() -> None:
+    con = db()
+    con.executescript(f"""
+        DROP TABLE IF EXISTS {USERS_TABLE};
+        DROP TABLE IF EXISTS {NOTES_TABLE};
+        DROP TABLE IF EXISTS {SECRET_TABLE};
+        CREATE TABLE {USERS_TABLE}(id INTEGER PRIMARY KEY, username TEXT, password TEXT);
+        CREATE TABLE {NOTES_TABLE}(id INTEGER PRIMARY KEY, title TEXT, body TEXT);
+        CREATE TABLE {SECRET_TABLE}(id INTEGER PRIMARY KEY, value TEXT);
+    """)
+    for username, pw in {{ users_json | safe }}:
+        con.execute(f"INSERT INTO {USERS_TABLE}(username, password) VALUES (?, ?)", (username, pw))
+    for title, body in {{ notes_json | safe }}:
+        con.execute(f"INSERT INTO {NOTES_TABLE}(title, body) VALUES (?, ?)", (title, body))
+    con.execute(f"INSERT INTO {SECRET_TABLE}(value) VALUES (?)", (get_flag(),))
+    con.commit()
+    con.close()
+
+
+@app.route("/healthz")
+def healthz():
+    return jsonify({"status": "ok"})
+
+
+@app.route("/")
+def index():
+    body = escape("Welcome to the internal staff portal. Proceed to Staff Login to manage records.")
+    return render_template_string(PAGE, site_name=SITE_NAME, story=STORY, body=body)
+
+
+@app.route("/notices")
+def notices():
+    con = db()
+    rows = con.execute(f"SELECT title, body FROM {NOTES_TABLE}").fetchall()
+    con.close()
+    items = "".join(f"<li><b>{escape(r[0])}</b>: {escape(r[1])}</li>" for r in rows)
+    return render_template_string(PAGE, site_name=SITE_NAME, story=STORY, body=f"<ul>{items}</ul>")
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    msg = ""
+    if request.method == "POST":
+        u = request.form.get("username", "")
+        p = request.form.get("password", "")
+        if STYLE in ("keyword_filter", "comment_only") and (
+            re.search(r"\b(?:or|and)\b", u + p, re.IGNORECASE) or "=" in (u + p)
+        ):
+            msg = "<p style='color:red'>Blocked keyword detected.</p>"
+        else:
+            # Designated intentional SQL injection sink
+            q = f"SELECT username FROM {USERS_TABLE} WHERE username='{u}' AND password='{p}'"
+            try:
+                con = db()
+                row = con.execute(q).fetchone()
+                con.close()
+            except Exception:
+                row = None
+            if row:
+                session["user"] = row[0]
+                return redirect("/admin")
+            msg = "<p style='color:red'>Invalid credentials.</p>"
+    form = (
+        f"<form method='post'>User: <input name='username'/> "
+        f"Pass: <input name='password' type='password'/> "
+        f"<button type='submit'>Login</button></form>{msg}"
+    )
+    return render_template_string(PAGE, site_name=SITE_NAME, story=STORY, body=form)
+
+
+@app.route("/admin")
+def admin():
+    if session.get("user") != ADMIN_USER:
+        return render_template_string(PAGE, site_name=SITE_NAME, story=STORY, body="Forbidden."), 403
+    con = db()
+    val = con.execute(f"SELECT value FROM {SECRET_TABLE} LIMIT 1").fetchone()[0]
+    con.close()
+    return render_template_string(
+        PAGE,
+        site_name=SITE_NAME,
+        story=STORY,
+        body=f"Welcome {escape(ADMIN_USER)}. Confidential token: {escape(val)}",
+    )
+
+
+init_db()
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))

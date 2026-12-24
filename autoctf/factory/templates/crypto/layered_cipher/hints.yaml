@@ -1,0 +1,12 @@
+easy:
+  - "Inspect the character set of challenge.txt."
+  - "Reverse each transformation in opposite order."
+  - "Check for Base64, Hex, or simple Caesar rotation."
+medium:
+  - "Multiple transforms were stacked in sequence."
+  - "Read README_player.md for clues revealing keyed cipher keys."
+  - "Undo outer encodings first, then apply the keyed cipher."
+hard:
+  - "Up to five transforms may be chained."
+  - "Verify intermediate outputs at each decoding step."
+  - "Use the exact clue keys to invert Vigenere or XOR layers."

@@ -1,0 +1,15 @@
+id: reverse_keycheck
+version: 1.0.0
+status: active
+category: reverse
+challenge_type: keycheck
+delivery: files
+themes: [hospital, school, bank, library, ecommerce]
+difficulty:
+  easy:   {variant: transformed_key, hint_explicitness: high}
+  medium: {variant: xor_table, hint_explicitness: medium}
+solver:
+  entrypoint: solve.py
+  timeout_seconds: 15
+checks: [files_present, no_flag_in_source]
+release_test: {seeds: 50, difficulties: [easy, medium]}

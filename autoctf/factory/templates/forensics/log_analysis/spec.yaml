@@ -1,0 +1,16 @@
+id: log_analysis
+version: 1.0.0
+status: active
+category: forensics
+challenge_type: logs
+delivery: files
+themes: [hospital, school, bank, library, ecommerce]
+difficulty:
+  easy:   {variant: access_anomaly, hint_explicitness: high}
+  medium: {variant: failed_login_burst, hint_explicitness: medium}
+  hard:   {variant: encoded_exfil, hint_explicitness: low}
+solver:
+  entrypoint: solve.py
+  timeout_seconds: 15
+checks: [files_present, no_flag_in_source]
+release_test: {seeds: 50, difficulties: [easy, medium, hard]}

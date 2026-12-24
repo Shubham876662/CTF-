@@ -1,0 +1,8 @@
+medium:
+  - "Obtain a guest JWT from /token."
+  - "Test common campus/portal secrets against the HS256 signature."
+  - "Sign a forged token with role=admin and send it to /admin."
+hard:
+  - "Inspect the JWT header algorithm field."
+  - "Check if the server accepts unsigned tokens with alg='none'."
+  - "Forge an unsigned token with role=admin and empty signature."

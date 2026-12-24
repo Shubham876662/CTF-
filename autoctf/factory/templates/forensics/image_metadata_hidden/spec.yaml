@@ -1,0 +1,15 @@
+id: image_metadata_hidden
+version: 1.0.0
+status: active
+category: forensics
+challenge_type: image
+delivery: files
+themes: [hospital, school, bank, library, ecommerce]
+difficulty:
+  medium: {variants: [exif_field, trailing_bytes], hint_explicitness: medium}
+  hard:   {variants: [lsb_data], hint_explicitness: low}
+solver:
+  entrypoint: solve.py
+  timeout_seconds: 15
+checks: [files_present, no_flag_in_source]
+release_test: {seeds: 50, difficulties: [medium, hard]}

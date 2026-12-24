@@ -1,0 +1,8 @@
+medium:
+  - "Inspect the running accumulator update in checksum_gate.py."
+  - "Each TRACE[i] depends directly on TRACE[i-1] and ord(c)."
+  - "Solve ord(c) = (TRACE[i] - prev - 2*i) mod 65521."
+hard:
+  - "Notice the multiplier 3 in the accumulator step."
+  - "Recover ord(c) = (TRACE[i] - 3*prev - i) mod 65521."
+  - "Assemble all characters sequentially."

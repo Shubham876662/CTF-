@@ -1,0 +1,118 @@
+import os
+import sqlite3
+from flask import Flask, jsonify, render_template_string, request
+from markupsafe import escape
+
+app = Flask(__name__)
+app.secret_key = "{{ session_key }}"
+DB = os.environ.get("DB_PATH", "/tmp/sqli_union.db")
+CONTENT_TABLE = "{{ content_table }}"
+SECRET_TABLE = "{{ secret_table }}"
+SECRET_COL = "{{ secret_col }}"
+USERS_TABLE = "{{ users_table }}"
+DECOY_TABLES = {{ decoy_tables_json | safe }}
+SITE_NAME = "{{ site_name }}"
+STORY = "{{ story }}"
+
+PAGE = {% raw %}"""<!doctype html>
+<html><head><title>{{ site_name }}</title></head>
+<body style="font-family:sans-serif;max-width:720px;margin:2rem auto;">
+<h2>{{ site_name }}</h2>
+<p>{{ story }}</p>
+<nav><a href="/">Home</a> | <a href="/notices">Notices</a> | <a href="/search">Search</a> | <a href="/staff/login">Login</a></nav>
+<hr/>
+<div>{{ body }}</div>
+</body></html>"""{% endraw %}
+
+
+def get_flag() -> str:
+    return os.environ.get("FLAG", "CTF{missing_runtime_flag}")
+
+
+def db() -> sqlite3.Connection:
+    return sqlite3.connect(DB)
+
+
+def init_db() -> None:
+    con = db()
+    con.executescript(f"""
+        DROP TABLE IF EXISTS {USERS_TABLE};
+        DROP TABLE IF EXISTS {CONTENT_TABLE};
+        DROP TABLE IF EXISTS {SECRET_TABLE};
+        CREATE TABLE {USERS_TABLE}(id INTEGER PRIMARY KEY, username TEXT, password TEXT);
+        CREATE TABLE {CONTENT_TABLE}(id INTEGER PRIMARY KEY, title TEXT, body TEXT);
+        CREATE TABLE {SECRET_TABLE}(id INTEGER PRIMARY KEY, {SECRET_COL} TEXT);
+    """)
+    for dt in DECOY_TABLES:
+        con.execute(f"DROP TABLE IF EXISTS {dt}")
+        con.execute(f"CREATE TABLE {dt}(id INTEGER PRIMARY KEY, note TEXT)")
+        con.execute(f"INSERT INTO {dt}(note) VALUES (?)", ("Routine archive entry",))
+    for title, body in {{ notes_json | safe }}:
+        con.execute(f"INSERT INTO {CONTENT_TABLE}(title, body) VALUES (?, ?)", (title, body))
+    con.execute(f"INSERT INTO {SECRET_TABLE}({SECRET_COL}) VALUES (?)", (get_flag(),))
+    con.commit()
+    con.close()
+
+
+@app.route("/healthz")
+def healthz():
+    return jsonify({"status": "ok"})
+
+
+@app.route("/")
+def index():
+    return render_template_string(PAGE, site_name=SITE_NAME, story=STORY, body=escape("Portal home. Browse notices or use search."))
+
+
+@app.route("/notices")
+def notices():
+    con = db()
+    rows = con.execute(f"SELECT title, body FROM {CONTENT_TABLE}").fetchall()
+    con.close()
+    items = "".join(f"<li><b>{escape(r[0])}</b>: {escape(r[1])}</li>" for r in rows)
+    return render_template_string(PAGE, site_name=SITE_NAME, story=STORY, body=f"<ul>{items}</ul>")
+
+
+@app.route("/staff/login", methods=["GET", "POST"])
+def staff_login():
+    msg = ""
+    if request.method == "POST":
+        u = request.form.get("username", "")
+        p = request.form.get("password", "")
+        con = db()
+        # Parameterized safe login
+        row = con.execute(f"SELECT id FROM {USERS_TABLE} WHERE username=? AND password=?", (u, p)).fetchone()
+        con.close()
+        msg = "Authenticated" if row else "Invalid credentials"
+    return render_template_string(
+        PAGE,
+        site_name=SITE_NAME,
+        story=STORY,
+        body=f"<form method='post'>User <input name='username'/> Pass <input name='password' type='password'/><button>Login</button></form><p>{escape(msg)}</p>",
+    )
+
+
+@app.route("/search")
+def search():
+    q = request.args.get("q", "")
+    # Designated intentional SQL injection sink
+    sql = f"SELECT title, body FROM {CONTENT_TABLE} WHERE title LIKE '%{q}%'"
+    try:
+        con = db()
+        rows = con.execute(sql).fetchall()
+        con.close()
+    except Exception:
+        rows = []
+    out = "<br/>".join(f"{escape(r[0])}: {escape(r[1])}" for r in rows) if rows else "No results."
+    return render_template_string(
+        PAGE,
+        site_name=SITE_NAME,
+        story=STORY,
+        body=f"<form><input name='q' value='{escape(q)}'/><button>Search</button></form><div>{out}</div>",
+    )
+
+
+init_db()
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))

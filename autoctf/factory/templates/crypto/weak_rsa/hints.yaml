@@ -1,0 +1,8 @@
+medium:
+  - "Inspect n and e in rsa_params.json."
+  - "Look for small prime factors or tiny public exponent e=3."
+  - "Compute phi(n) or integer cube root to recover plaintext."
+hard:
+  - "Inspect the size of n and check if p and q are close."
+  - "Fermat factorization works rapidly when |p - q| is small."
+  - "Recover p, q, compute d = pow(e, -1, (p-1)*(q-1)), and decrypt c."
