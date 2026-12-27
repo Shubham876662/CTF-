@@ -209,21 +209,21 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#25334A]">Create Event &amp; Challenge Generator</h1>
-          <p className="mt-1 text-sm text-[#5D6B82]">
+          <h1 className="text-2xl font-bold text-ink">Create Event &amp; Challenge Generator</h1>
+          <p className="mt-1 text-sm text-ink-muted">
             Configure a new CTF competition and generate multi-category challenges in one unified workflow.
           </p>
         </div>
 
         {/* Unified Switcher */}
-        <div className="inline-flex rounded-xl border border-[#E5E9F2] bg-white p-1 shadow-card">
+        <div className="inline-flex rounded-xl border border-line bg-surface p-1 shadow-card">
           <button
             type="button"
             onClick={() => switchTab('create')}
             className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
               activeTab === 'create'
-                ? 'bg-[#6554C0] text-white'
-                : 'text-[#5D6B82] hover:text-[#25334A]'
+                ? 'bg-brand text-white'
+                : 'text-ink-muted hover:text-ink'
             }`}
           >
             <CalendarPlus className="h-4 w-4" />
@@ -234,8 +234,8 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
             onClick={() => switchTab('generate')}
             className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
               activeTab === 'generate'
-                ? 'bg-[#6554C0] text-white'
-                : 'text-[#5D6B82] hover:text-[#25334A]'
+                ? 'bg-brand text-white'
+                : 'text-ink-muted hover:text-ink'
             }`}
           >
             <Wand2 className="h-4 w-4" />
@@ -254,7 +254,7 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-[#25334A] mb-1.5">Event Name *</label>
+              <label className="block text-sm font-medium text-ink mb-1.5">Event Name *</label>
               <input
                 type="text"
                 required
@@ -275,7 +275,7 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#25334A] mb-1.5">Event Slug *</label>
+              <label className="block text-sm font-medium text-ink mb-1.5">Event Slug *</label>
               <input
                 type="text"
                 required
@@ -288,7 +288,7 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#25334A] mb-1.5">Short Description *</label>
+            <label className="block text-sm font-medium text-ink mb-1.5">Short Description *</label>
             <input
               type="text"
               required
@@ -300,7 +300,7 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#25334A] mb-1.5">Full Description *</label>
+            <label className="block text-sm font-medium text-ink mb-1.5">Full Description *</label>
             <textarea
               rows={4}
               required
@@ -313,21 +313,21 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-sm font-medium text-[#25334A] mb-1.5">Start Date &amp; Time *</label>
+              <label className="block text-sm font-medium text-ink mb-1.5">Start Date &amp; Time *</label>
               <input type="datetime-local" required value={startAt} onChange={(e) => setStartAt(e.target.value)} className="input-field" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#25334A] mb-1.5">End Date &amp; Time *</label>
+              <label className="block text-sm font-medium text-ink mb-1.5">End Date &amp; Time *</label>
               <input type="datetime-local" required value={endAt} onChange={(e) => setEndAt(e.target.value)} className="input-field" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#25334A] mb-1.5">Registration Deadline *</label>
+              <label className="block text-sm font-medium text-ink mb-1.5">Registration Deadline *</label>
               <input type="datetime-local" required value={regDeadline} onChange={(e) => setRegDeadline(e.target.value)} className="input-field" />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#25334A] mb-2">Categories</label>
+            <label className="block text-sm font-medium text-ink mb-2">Categories</label>
             <div className="flex flex-wrap gap-2.5">
               {state.categories.map((cat) => {
                 const active = eventCategories.includes(cat.slug);
@@ -338,8 +338,8 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
                     onClick={() => toggleEventCat(cat.slug)}
                     className={`rounded-lg border px-3.5 py-2 text-sm font-medium transition-colors ${
                       active
-                        ? 'border-[#6554C0] bg-[#F0EEFC] text-[#6554C0]'
-                        : 'border-[#D8DFEB] bg-white text-[#5D6B82]'
+                        ? 'border-brand bg-brand-soft text-brand-ink'
+                        : 'border-line-strong bg-surface text-ink-muted'
                     }`}
                   >
                     {cat.name}
@@ -351,7 +351,7 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
             <div>
-              <label className="block text-sm font-medium text-[#25334A] mb-1.5">Participation</label>
+              <label className="block text-sm font-medium text-ink mb-1.5">Participation</label>
               <select
                 value={participationType}
                 onChange={(e) => setParticipationType(e.target.value as ParticipationType)}
@@ -363,37 +363,37 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#25334A] mb-1.5">Min Team Size</label>
+              <label className="block text-sm font-medium text-ink mb-1.5">Min Team Size</label>
               <input type="number" min={1} value={minTeam} onChange={(e) => setMinTeam(Number(e.target.value))} className="input-field" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#25334A] mb-1.5">Max Team Size</label>
+              <label className="block text-sm font-medium text-ink mb-1.5">Max Team Size</label>
               <input type="number" min={1} value={maxTeam} onChange={(e) => setMaxTeam(Number(e.target.value))} className="input-field" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#25334A] mb-1.5">Max Participants</label>
+              <label className="block text-sm font-medium text-ink mb-1.5">Max Participants</label>
               <input type="number" min={10} value={maxParticipants} onChange={(e) => setMaxParticipants(Number(e.target.value))} className="input-field" />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-sm font-medium text-[#25334A] mb-1.5">Easy Points</label>
+              <label className="block text-sm font-medium text-ink mb-1.5">Easy Points</label>
               <input type="number" value={easyPts} onChange={(e) => setEasyPts(Number(e.target.value))} className="input-field" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#25334A] mb-1.5">Medium Points</label>
+              <label className="block text-sm font-medium text-ink mb-1.5">Medium Points</label>
               <input type="number" value={medPts} onChange={(e) => setMedPts(Number(e.target.value))} className="input-field" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#25334A] mb-1.5">Hard Points</label>
+              <label className="block text-sm font-medium text-ink mb-1.5">Hard Points</label>
               <input type="number" value={hardPts} onChange={(e) => setHardPts(Number(e.target.value))} className="input-field" />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-sm font-medium text-[#25334A] mb-1.5">Banner Theme</label>
+              <label className="block text-sm font-medium text-ink mb-1.5">Banner Theme</label>
               <select
                 value={bannerTheme}
                 onChange={(e) => setBannerTheme(e.target.value as 'cyber' | 'web' | 'forensics' | 'crypto')}
@@ -406,7 +406,7 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#25334A] mb-1.5">Visibility</label>
+              <label className="block text-sm font-medium text-ink mb-1.5">Visibility</label>
               <select value={visibility} onChange={(e) => setVisibility(e.target.value as VisibilityType)} className="input-field">
                 <option value="public">Public</option>
                 <option value="private">Private</option>
@@ -414,7 +414,7 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#25334A] mb-1.5">Initial Status</label>
+              <label className="block text-sm font-medium text-ink mb-1.5">Initial Status</label>
               <select value={status} onChange={(e) => setStatus(e.target.value as EventStatus)} className="input-field">
                 <option value="draft">Draft</option>
                 <option value="upcoming">Upcoming</option>
@@ -425,16 +425,16 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-[#25334A] mb-1.5">Event Rules</label>
+              <label className="block text-sm font-medium text-ink mb-1.5">Event Rules</label>
               <textarea rows={3} value={rules} onChange={(e) => setRules(e.target.value)} className="input-field" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#25334A] mb-1.5">Prizes (Optional)</label>
+              <label className="block text-sm font-medium text-ink mb-1.5">Prizes (Optional)</label>
               <textarea rows={3} value={prizes} onChange={(e) => setPrizes(e.target.value)} className="input-field" />
             </div>
           </div>
 
-          <div className="flex flex-wrap justify-end gap-3 pt-2 border-t border-[#E5E9F2]">
+          <div className="flex flex-wrap justify-end gap-3 pt-2 border-t border-line">
             <button type="button" onClick={() => navigate('/admin/events')} className="btn-secondary">
               Cancel
             </button>
@@ -458,7 +458,7 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
           {/* Generator Config Form */}
           <form onSubmit={handleGenerate} className="card-surface lg:col-span-7 p-6 space-y-5">
             <div>
-              <label className="block text-sm font-medium text-[#25334A] mb-1.5">Event *</label>
+              <label className="block text-sm font-medium text-ink mb-1.5">Event *</label>
               <select
                 value={genEventId}
                 onChange={(e) => setGenEventId(e.target.value)}
@@ -474,7 +474,7 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[#25334A] mb-1.5">Total Challenges *</label>
+              <label className="block text-sm font-medium text-ink mb-1.5">Total Challenges *</label>
               <input
                 type="number"
                 min={1}
@@ -486,7 +486,7 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[#25334A] mb-2">Categories *</label>
+              <label className="block text-sm font-medium text-ink mb-2">Categories *</label>
               <div className="flex flex-wrap gap-3">
                 {state.categories.map((cat) => {
                   const checked = selectedCategories.includes(cat.slug);
@@ -495,15 +495,15 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
                       key={cat.id}
                       className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm cursor-pointer transition-colors ${
                         checked
-                          ? 'border-[#6554C0] bg-[#F0EEFC] text-[#6554C0] font-medium'
-                          : 'border-[#D8DFEB] bg-white text-[#5D6B82]'
+                          ? 'border-brand bg-brand-soft text-brand-ink font-medium'
+                          : 'border-line-strong bg-surface text-ink-muted'
                       }`}
                     >
                       <input
                         type="checkbox"
                         checked={checked}
                         onChange={() => toggleGenCategory(cat.slug)}
-                        className="accent-[#6554C0]"
+                        className="accent-brand"
                       />
                       {cat.name}
                     </label>
@@ -513,7 +513,7 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[#25334A] mb-2">Template Modules</label>
+              <label className="block text-sm font-medium text-ink mb-2">Template Modules</label>
               <div className="flex flex-wrap gap-2">
                 {availableModules.map((mod) => {
                   const active = selectedModules.includes(mod);
@@ -524,8 +524,8 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
                       onClick={() => toggleModule(mod)}
                       className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
                         active
-                          ? 'border-[#6554C0] bg-[#6554C0] text-white'
-                          : 'border-[#D8DFEB] bg-white text-[#5D6B82]'
+                          ? 'border-brand bg-brand text-white'
+                          : 'border-line-strong bg-surface text-ink-muted'
                       }`}
                     >
                       {mod}
@@ -537,10 +537,10 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
 
             <div>
               <div className="flex items-center justify-between mb-2">
-                <label className="text-sm font-medium text-[#25334A]">Difficulty Distribution</label>
+                <label className="text-sm font-medium text-ink">Difficulty Distribution</label>
                 <span
                   className={`text-xs font-semibold ${
-                    distributionSum === totalCount ? 'text-emerald-600' : 'text-rose-600'
+                    distributionSum === totalCount ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
                   }`}
                 >
                   Total: {distributionSum} / {totalCount}
@@ -548,7 +548,7 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
               </div>
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <span className="block text-xs text-[#5D6B82] mb-1">Easy</span>
+                  <span className="block text-xs text-ink-muted mb-1">Easy</span>
                   <input
                     type="number"
                     min={0}
@@ -558,7 +558,7 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <span className="block text-xs text-[#5D6B82] mb-1">Medium</span>
+                  <span className="block text-xs text-ink-muted mb-1">Medium</span>
                   <input
                     type="number"
                     min={0}
@@ -568,7 +568,7 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <span className="block text-xs text-[#5D6B82] mb-1">Hard</span>
+                  <span className="block text-xs text-ink-muted mb-1">Hard</span>
                   <input
                     type="number"
                     min={0}
@@ -579,7 +579,7 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
                 </div>
               </div>
               {distributionSum !== totalCount && (
-                <p className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-600">
+                <p className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-600 dark:text-rose-400">
                   <AlertCircle className="h-3.5 w-3.5" />
                   Easy + Medium + Hard must equal Total Challenges ({totalCount}).
                 </p>
@@ -587,47 +587,47 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[#25334A] mb-2">Points Distribution</label>
+              <label className="block text-sm font-medium text-ink mb-2">Points Distribution</label>
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <span className="block text-xs text-[#5D6B82] mb-1">Easy Pts</span>
+                  <span className="block text-xs text-ink-muted mb-1">Easy Pts</span>
                   <input type="number" min={50} value={genEasyPts} onChange={(e) => setGenEasyPts(Number(e.target.value))} className="input-field" />
                 </div>
                 <div>
-                  <span className="block text-xs text-[#5D6B82] mb-1">Medium Pts</span>
+                  <span className="block text-xs text-ink-muted mb-1">Medium Pts</span>
                   <input type="number" min={50} value={genMedPts} onChange={(e) => setGenMedPts(Number(e.target.value))} className="input-field" />
                 </div>
                 <div>
-                  <span className="block text-xs text-[#5D6B82] mb-1">Hard Pts</span>
+                  <span className="block text-xs text-ink-muted mb-1">Hard Pts</span>
                   <input type="number" min={50} value={genHardPts} onChange={(e) => setGenHardPts(Number(e.target.value))} className="input-field" />
                 </div>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-              <label className="flex items-center justify-between rounded-xl border border-[#E5E9F2] px-3.5 py-2.5 cursor-pointer">
-                <span className="text-sm font-medium text-[#25334A]">Enable Hints</span>
+              <label className="flex items-center justify-between rounded-xl border border-line px-3.5 py-2.5 cursor-pointer">
+                <span className="text-sm font-medium text-ink">Enable Hints</span>
                 <input
                   type="checkbox"
                   checked={enableHints}
                   onChange={(e) => setEnableHints(e.target.checked)}
-                  className="h-4 w-4 accent-[#6554C0]"
+                  className="h-4 w-4 accent-brand"
                 />
               </label>
-              <label className="flex items-center justify-between rounded-xl border border-[#E5E9F2] px-3.5 py-2.5 cursor-pointer">
-                <span className="text-sm font-medium text-[#25334A]">Seed-based Randomization</span>
+              <label className="flex items-center justify-between rounded-xl border border-line px-3.5 py-2.5 cursor-pointer">
+                <span className="text-sm font-medium text-ink">Seed-based Randomization</span>
                 <input
                   type="checkbox"
                   checked={useSeed}
                   onChange={(e) => setUseSeed(e.target.checked)}
-                  className="h-4 w-4 accent-[#6554C0]"
+                  className="h-4 w-4 accent-brand"
                 />
               </label>
             </div>
 
             {useSeed && (
               <div>
-                <label className="block text-xs font-medium text-[#5D6B82] mb-1">Randomization Seed</label>
+                <label className="block text-xs font-medium text-ink-muted mb-1">Randomization Seed</label>
                 <input
                   type="text"
                   value={randomSeed}
@@ -639,8 +639,8 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-medium text-[#5D6B82] mb-1">Scenario Theme</label>
-                <select value={theme} onChange={(e) => setTheme(e.target.value)} className="input-field bg-white">
+                <label className="block text-xs font-medium text-ink-muted mb-1">Scenario Theme</label>
+                <select value={theme} onChange={(e) => setTheme(e.target.value)} className="input-field bg-surface">
                   <option value="hospital">Hospital / Healthcare</option>
                   <option value="school">University / School</option>
                   <option value="bank">Bank / FinTech</option>
@@ -650,13 +650,13 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#5D6B82] mb-1">
+                <label className="block text-xs font-medium text-ink-muted mb-1">
                   LLM Designer ({backendConnected ? `${backendTemplates.length || 13} Factory Templates Online` : 'Offline Simulator'})
                 </label>
                 <select
                   value={llmProvider}
                   onChange={(e) => setLlmProvider(e.target.value as 'mock' | 'gemini' | 'ollama')}
-                  className="input-field bg-white"
+                  className="input-field bg-surface"
                 >
                   <option value="mock">MockLLM (Fast Deterministic Offline)</option>
                   <option value="gemini">Gemini API (Uses Server GEMINI_API_KEY)</option>
@@ -678,8 +678,8 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
           {/* Right Pipeline Stepper Card */}
           <div className="card-surface lg:col-span-5 p-6 space-y-5">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-[#25334A]">Generation Pipeline</h2>
-              <Sparkles className="h-4 w-4 text-[#6554C0]" />
+              <h2 className="text-base font-bold text-ink">Generation Pipeline</h2>
+              <Sparkles className="h-4 w-4 text-brand-ink" />
             </div>
 
             <div className="space-y-3">
@@ -692,40 +692,40 @@ export const AdminEventAndGeneratorPage: React.FC = () => {
                       <span
                         className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold border ${
                           done
-                            ? 'border-[#6554C0] bg-[#6554C0] text-white'
+                            ? 'border-brand bg-brand text-white'
                             : current
-                            ? 'border-[#6554C0] bg-[#F0EEFC] text-[#6554C0]'
-                            : 'border-[#D8DFEB] bg-white text-[#8A94A6]'
+                            ? 'border-brand bg-brand-soft text-brand-ink'
+                            : 'border-line-strong bg-surface text-ink-subtle'
                         }`}
                       >
                         {item.step}
                       </span>
                       <span
                         className={`text-sm ${
-                          done || current ? 'font-semibold text-[#25334A]' : 'text-[#5D6B82]'
+                          done || current ? 'font-semibold text-ink' : 'text-ink-muted'
                         }`}
                       >
                         {item.label}
                       </span>
                     </div>
-                    {done && <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />}
+                    {done && <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />}
                     {current && (
-                      <span className="text-xs font-medium text-[#6554C0] animate-pulse">Running</span>
+                      <span className="text-xs font-medium text-brand-ink animate-pulse">Running</span>
                     )}
                   </div>
                 );
               })}
             </div>
 
-            <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 text-xs text-amber-900 flex items-start gap-2.5">
-              <Info className="h-4 w-4 shrink-0 mt-0.5 text-amber-700" />
+            <div className="rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50/70 dark:bg-amber-500/10 p-3.5 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
+              <Info className="h-4 w-4 shrink-0 mt-0.5 text-amber-700 dark:text-amber-300" />
               <span>
                 Automated checks validate schema, flag placeholders, and container builds only. Challenges are sent as <strong>Draft</strong> for Admin review—not marked fully verified automatically.
               </span>
             </div>
 
             {completedJobId && (
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800 space-y-2">
+              <div className="rounded-xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 p-4 text-sm text-emerald-800 dark:text-emerald-300 space-y-2">
                 <div className="font-semibold">Generation complete!</div>
                 <p className="text-xs">
                   Challenges saved to the library for organizer review and approval.

@@ -12,12 +12,12 @@ export const AutoCTFLogo: React.FC<{ darkText?: boolean; size?: 'sm' | 'md' | 'l
   return (
     <div className="inline-flex items-center gap-2.5 select-none">
       <div
-        className={`flex ${iconBox} items-center justify-center bg-[#6554C0] text-white shadow-sm`}
+        className={`flex ${iconBox} items-center justify-center bg-brand text-white shadow-sm`}
       >
         <Shield className={size === 'lg' ? 'h-5 w-5' : 'h-4 w-4'} strokeWidth={2.3} />
       </div>
-      <span className={`${textSize} font-bold tracking-tight ${darkText ? 'text-[#25334A]' : 'text-white'}`}>
-        Auto<span className={darkText ? 'text-[#6554C0]' : 'text-indigo-300'}>CTF</span>
+      <span className={`${textSize} font-bold tracking-tight ${darkText ? 'text-ink' : 'text-white'}`}>
+        Auto<span className={darkText ? 'text-brand-ink' : 'text-indigo-300'}>CTF</span>
       </span>
     </div>
   );

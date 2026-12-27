@@ -12,10 +12,10 @@ export const ToastContainer: React.FC = () => {
         const Icon = t.type === 'success' ? CheckCircle2 : t.type === 'error' ? AlertCircle : Info;
         const style =
           t.type === 'success'
-            ? 'border-emerald-200 bg-white text-emerald-800'
+            ? 'border-emerald-200 dark:border-emerald-500/30 bg-surface text-emerald-800 dark:text-emerald-300'
             : t.type === 'error'
-            ? 'border-rose-200 bg-white text-rose-800'
-            : 'border-indigo-200 bg-white text-[#25334A]';
+            ? 'border-rose-200 dark:border-rose-500/30 bg-surface text-rose-800 dark:text-rose-300'
+            : 'border-indigo-200 dark:border-indigo-500/30 bg-surface text-ink';
         return (
           <div
             key={t.id}
@@ -28,7 +28,7 @@ export const ToastContainer: React.FC = () => {
               type="button"
               onClick={() => dismissToast(t.id)}
               aria-label="Dismiss notification"
-              className="text-slate-400 hover:text-slate-600"
+              className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300"
             >
               <X className="h-4 w-4" />
             </button>

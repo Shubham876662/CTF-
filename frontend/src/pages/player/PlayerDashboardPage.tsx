@@ -48,8 +48,8 @@ export const PlayerDashboardPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#25334A]">Player Dashboard</h1>
-          <p className="mt-1 text-sm text-[#5D6B82]">
+          <h1 className="text-2xl font-bold text-ink">Player Dashboard</h1>
+          <p className="mt-1 text-sm text-ink-muted">
             Welcome back, {currentUser?.full_name}! Here&apos;s your CTF activity.
           </p>
         </div>
@@ -73,15 +73,15 @@ export const PlayerDashboardPage: React.FC = () => {
         {/* My Events List */}
         <div className="card-surface lg:col-span-7 p-5">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-bold text-[#25334A]">My Events</h2>
-            <Link to="/player/explore" className="text-xs font-semibold text-[#6554C0] hover:underline">
+            <h2 className="text-base font-bold text-ink">My Events</h2>
+            <Link to="/player/explore" className="text-xs font-semibold text-brand-ink hover:underline">
               Explore more
             </Link>
           </div>
           {myEvents.length === 0 ? (
-            <div className="rounded-xl bg-[#F4F6FA] p-6 text-center text-sm text-[#5D6B82]">
+            <div className="rounded-xl bg-canvas p-6 text-center text-sm text-ink-muted">
               You haven&apos;t joined any events yet.{' '}
-              <Link to="/player/explore" className="font-semibold text-[#6554C0] hover:underline">
+              <Link to="/player/explore" className="font-semibold text-brand-ink hover:underline">
                 Browse events
               </Link>
             </div>
@@ -90,30 +90,30 @@ export const PlayerDashboardPage: React.FC = () => {
               {myEvents.map((ev) => (
                 <div
                   key={ev.id}
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E5E9F2] bg-[#F4F6FA]/50 px-4 py-3"
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-canvas/50 px-4 py-3"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="font-semibold text-sm text-[#25334A]">{ev.name}</span>
+                    <span className="font-semibold text-sm text-ink">{ev.name}</span>
                     <StatusBadge status={ev.status} />
                   </div>
                   {ev.status === 'live' ? (
                     <Link
                       to={`/player/events/${ev.id}?tab=challenges`}
-                      className="text-sm font-semibold text-[#6554C0] hover:underline"
+                      className="text-sm font-semibold text-brand-ink hover:underline"
                     >
                       Continue &rarr;
                     </Link>
                   ) : ev.status === 'completed' ? (
                     <Link
                       to={`/player/events/${ev.id}?tab=leaderboard`}
-                      className="text-sm font-medium text-[#5D6B82] hover:text-[#25334A]"
+                      className="text-sm font-medium text-ink-muted hover:text-ink"
                     >
                       View Results &rarr;
                     </Link>
                   ) : (
                     <Link
                       to={`/player/events/${ev.id}?tab=team`}
-                      className="text-sm font-medium text-[#5D6B82] hover:text-[#25334A]"
+                      className="text-sm font-medium text-ink-muted hover:text-ink"
                     >
                       Manage Team &rarr;
                     </Link>
@@ -124,15 +124,15 @@ export const PlayerDashboardPage: React.FC = () => {
           )}
 
           {upcomingEvents.length > 0 && (
-            <div className="mt-6 border-t border-[#E5E9F2] pt-4">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#8A94A6] mb-3">
+            <div className="mt-6 border-t border-line pt-4">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-subtle mb-3">
                 Upcoming Events Open for Registration
               </h3>
               <div className="space-y-2">
                 {upcomingEvents.slice(0, 2).map((ev) => (
                   <div key={ev.id} className="flex items-center justify-between text-sm">
-                    <span className="font-medium text-[#25334A]">{ev.name}</span>
-                    <Link to={`/events/${ev.slug}`} className="text-xs font-semibold text-[#6554C0] hover:underline">
+                    <span className="font-medium text-ink">{ev.name}</span>
+                    <Link to={`/events/${ev.slug}`} className="text-xs font-semibold text-brand-ink hover:underline">
                       Register
                     </Link>
                   </div>
@@ -145,16 +145,16 @@ export const PlayerDashboardPage: React.FC = () => {
         {/* Recent Submissions */}
         <div className="card-surface lg:col-span-5 p-5">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-bold text-[#25334A]">Recent Submissions</h2>
+            <h2 className="text-base font-bold text-ink">Recent Submissions</h2>
             <Link
               to={primaryEvent ? `/player/events/${primaryEvent.id}?tab=submissions` : '/player/events'}
-              className="text-xs font-semibold text-[#6554C0] hover:underline"
+              className="text-xs font-semibold text-brand-ink hover:underline"
             >
               Full history
             </Link>
           </div>
           {recentSubs.length === 0 ? (
-            <p className="text-sm text-[#8A94A6] py-6 text-center">No flag submissions yet.</p>
+            <p className="text-sm text-ink-subtle py-6 text-center">No flag submissions yet.</p>
           ) : (
             <div className="space-y-3">
               {recentSubs.map((sub) => {
@@ -162,11 +162,11 @@ export const PlayerDashboardPage: React.FC = () => {
                 return (
                   <div
                     key={sub.id}
-                    className="flex items-center justify-between gap-2 rounded-xl border border-[#E5E9F2] px-3.5 py-2.5 text-xs"
+                    className="flex items-center justify-between gap-2 rounded-xl border border-line px-3.5 py-2.5 text-xs"
                   >
                     <div>
-                      <div className="font-semibold text-[#25334A]">{ch?.title}</div>
-                      <div className="text-[#8A94A6]">{formatDateShort(sub.submitted_at)}</div>
+                      <div className="font-semibold text-ink">{ch?.title}</div>
+                      <div className="text-ink-subtle">{formatDateShort(sub.submitted_at)}</div>
                     </div>
                     <StatusBadge status={sub.is_correct ? 'Correct' : 'Incorrect'} />
                   </div>

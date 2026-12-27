@@ -30,8 +30,8 @@ export const EventDetailsPage: React.FC = () => {
     return (
       <div className="mx-auto max-w-4xl px-4 py-16 text-center">
         <div className="card-surface p-10">
-          <h1 className="text-xl font-bold text-[#25334A]">Event not found</h1>
-          <p className="mt-2 text-sm text-[#5D6B82]">The requested competition could not be found.</p>
+          <h1 className="text-xl font-bold text-ink">Event not found</h1>
+          <p className="mt-2 text-sm text-ink-muted">The requested competition could not be found.</p>
           <Link to="/events" className="btn-primary mt-5">
             Back to Events
           </Link>
@@ -84,7 +84,7 @@ export const EventDetailsPage: React.FC = () => {
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       <Link
         to="/events"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#5D6B82] hover:text-[#25334A]"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-muted hover:text-ink"
       >
         <ArrowLeft className="h-4 w-4" /> Back to Events
       </Link>
@@ -96,17 +96,17 @@ export const EventDetailsPage: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="flex flex-wrap items-center gap-3">
-                <h1 className="text-2xl sm:text-3xl font-bold text-[#25334A]">{event.name}</h1>
+                <h1 className="text-2xl sm:text-3xl font-bold text-ink">{event.name}</h1>
                 <StatusBadge status={event.status} />
               </div>
-              <p className="mt-1.5 text-sm text-[#5D6B82]">
-                Organized by <span className="font-semibold text-[#25334A]">{event.organizer_name}</span>
+              <p className="mt-1.5 text-sm text-ink-muted">
+                Organized by <span className="font-semibold text-ink">{event.organizer_name}</span>
               </p>
             </div>
 
             {userReg ? (
               <div className="flex items-center gap-3">
-                <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 border border-emerald-200 px-3.5 py-2 text-sm font-medium text-emerald-700">
+                <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 px-3.5 py-2 text-sm font-medium text-emerald-700 dark:text-emerald-300">
                   <CheckCircle2 className="h-4 w-4" /> Registered
                 </span>
                 <Link to={`/player/events/${event.id}`} className="btn-primary">
@@ -127,40 +127,40 @@ export const EventDetailsPage: React.FC = () => {
 
           {/* 4 Info Boxes matching reference layout */}
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            <div className="rounded-xl border border-[#E5E9F2] bg-[#F4F6FA]/60 p-3.5 flex items-center gap-3">
-              <Calendar className="h-5 w-5 text-[#6554C0] shrink-0" />
+            <div className="rounded-xl border border-line bg-canvas/60 p-3.5 flex items-center gap-3">
+              <Calendar className="h-5 w-5 text-brand-ink shrink-0" />
               <div>
-                <div className="text-xs text-[#8A94A6]">Start</div>
-                <div className="text-sm font-semibold text-[#25334A]">{formatDateShort(event.start_at)}</div>
+                <div className="text-xs text-ink-subtle">Start</div>
+                <div className="text-sm font-semibold text-ink">{formatDateShort(event.start_at)}</div>
               </div>
             </div>
-            <div className="rounded-xl border border-[#E5E9F2] bg-[#F4F6FA]/60 p-3.5 flex items-center gap-3">
-              <Clock className="h-5 w-5 text-[#6554C0] shrink-0" />
+            <div className="rounded-xl border border-line bg-canvas/60 p-3.5 flex items-center gap-3">
+              <Clock className="h-5 w-5 text-brand-ink shrink-0" />
               <div>
-                <div className="text-xs text-[#8A94A6]">End</div>
-                <div className="text-sm font-semibold text-[#25334A]">{formatDateShort(event.end_at)}</div>
+                <div className="text-xs text-ink-subtle">End</div>
+                <div className="text-sm font-semibold text-ink">{formatDateShort(event.end_at)}</div>
               </div>
             </div>
-            <div className="rounded-xl border border-[#E5E9F2] bg-[#F4F6FA]/60 p-3.5 flex items-center gap-3">
-              <Users className="h-5 w-5 text-[#6554C0] shrink-0" />
+            <div className="rounded-xl border border-line bg-canvas/60 p-3.5 flex items-center gap-3">
+              <Users className="h-5 w-5 text-brand-ink shrink-0" />
               <div>
-                <div className="text-xs text-[#8A94A6]">Registered</div>
-                <div className="text-sm font-semibold text-[#25334A]">
+                <div className="text-xs text-ink-subtle">Registered</div>
+                <div className="text-sm font-semibold text-ink">
                   {regCount} / {event.max_participants}
                 </div>
               </div>
             </div>
-            <div className="rounded-xl border border-[#E5E9F2] bg-[#F4F6FA]/60 p-3.5 flex items-center gap-3">
-              <Trophy className="h-5 w-5 text-[#6554C0] shrink-0" />
+            <div className="rounded-xl border border-line bg-canvas/60 p-3.5 flex items-center gap-3">
+              <Trophy className="h-5 w-5 text-brand-ink shrink-0" />
               <div>
-                <div className="text-xs text-[#8A94A6]">Participation</div>
-                <div className="text-sm font-semibold text-[#25334A]">{participationLabel}</div>
+                <div className="text-xs text-ink-subtle">Participation</div>
+                <div className="text-sm font-semibold text-ink">{participationLabel}</div>
               </div>
             </div>
           </div>
 
           {/* Tabs */}
-          <div className="mt-7 border-b border-[#E5E9F2] flex flex-wrap gap-6">
+          <div className="mt-7 border-b border-line flex flex-wrap gap-6">
             {(
               [
                 { id: 'overview', label: 'Overview' },
@@ -175,8 +175,8 @@ export const EventDetailsPage: React.FC = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`pb-3 text-sm font-semibold transition-colors ${
                   activeTab === tab.id
-                    ? 'border-b-2 border-[#6554C0] text-[#6554C0]'
-                    : 'text-[#5D6B82] hover:text-[#25334A]'
+                    ? 'border-b-2 border-brand text-brand-ink'
+                    : 'text-ink-muted hover:text-ink'
                 }`}
               >
                 {tab.label}
@@ -188,12 +188,12 @@ export const EventDetailsPage: React.FC = () => {
             <div className="lg:col-span-2">
               {activeTab === 'overview' && (
                 <div>
-                  <h2 className="text-lg font-bold text-[#25334A]">About the Event</h2>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#5D6B82] whitespace-pre-line">
+                  <h2 className="text-lg font-bold text-ink">About the Event</h2>
+                  <p className="mt-2.5 text-sm leading-relaxed text-ink-muted whitespace-pre-line">
                     {event.full_description}
                   </p>
-                  <div className="mt-5 rounded-xl border border-[#E5E9F2] bg-[#F4F6FA]/70 p-4 text-sm text-[#5D6B82]">
-                    <span className="font-semibold text-[#25334A]">Registration Deadline: </span>
+                  <div className="mt-5 rounded-xl border border-line bg-canvas/70 p-4 text-sm text-ink-muted">
+                    <span className="font-semibold text-ink">Registration Deadline: </span>
                     {formatDateShort(event.registration_deadline)}
                   </div>
                 </div>
@@ -201,8 +201,8 @@ export const EventDetailsPage: React.FC = () => {
 
               {activeTab === 'rules' && (
                 <div>
-                  <h2 className="text-lg font-bold text-[#25334A]">Competition Rules</h2>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#5D6B82] whitespace-pre-line">
+                  <h2 className="text-lg font-bold text-ink">Competition Rules</h2>
+                  <p className="mt-2.5 text-sm leading-relaxed text-ink-muted whitespace-pre-line">
                     {event.rules}
                   </p>
                 </div>
@@ -210,14 +210,14 @@ export const EventDetailsPage: React.FC = () => {
 
               {activeTab === 'categories' && (
                 <div>
-                  <h2 className="text-lg font-bold text-[#25334A]">Included Categories</h2>
+                  <h2 className="text-lg font-bold text-ink">Included Categories</h2>
                   <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {event.categories.map((slugItem) => {
                       const cat = state.categories.find((c) => c.slug === slugItem);
                       return (
-                        <div key={slugItem} className="rounded-xl border border-[#E5E9F2] p-4">
+                        <div key={slugItem} className="rounded-xl border border-line p-4">
                           <CategoryPill category={slugItem} />
-                          <p className="mt-2 text-xs text-[#5D6B82]">{cat?.description}</p>
+                          <p className="mt-2 text-xs text-ink-muted">{cat?.description}</p>
                         </div>
                       );
                     })}
@@ -227,8 +227,8 @@ export const EventDetailsPage: React.FC = () => {
 
               {activeTab === 'prizes' && (
                 <div>
-                  <h2 className="text-lg font-bold text-[#25334A]">Prizes & Recognition</h2>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#5D6B82] whitespace-pre-line">
+                  <h2 className="text-lg font-bold text-ink">Prizes & Recognition</h2>
+                  <p className="mt-2.5 text-sm leading-relaxed text-ink-muted whitespace-pre-line">
                     {event.prizes || 'Verified digital certificates are issued to eligible participants.'}
                   </p>
                 </div>
@@ -236,31 +236,31 @@ export const EventDetailsPage: React.FC = () => {
             </div>
 
             {/* Right Sidebar Info Card */}
-            <div className="rounded-xl border border-[#E5E9F2] bg-[#F4F6FA]/60 p-5 h-fit space-y-4">
+            <div className="rounded-xl border border-line bg-canvas/60 p-5 h-fit space-y-4">
               <div>
-                <h3 className="text-sm font-bold text-[#25334A]">Categories</h3>
+                <h3 className="text-sm font-bold text-ink">Categories</h3>
                 <div className="mt-2.5 flex flex-wrap gap-2">
                   {event.categories.map((cat) => (
                     <CategoryPill key={cat} category={cat} />
                   ))}
                 </div>
               </div>
-              <div className="border-t border-[#E5E9F2] pt-4 text-xs text-[#5D6B82] space-y-2">
+              <div className="border-t border-line pt-4 text-xs text-ink-muted space-y-2">
                 <div className="flex items-center justify-between">
                   <span>Easy Challenge</span>
-                  <span className="font-semibold text-[#25334A]">{event.points_config.easy} pts</span>
+                  <span className="font-semibold text-ink">{event.points_config.easy} pts</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span>Medium Challenge</span>
-                  <span className="font-semibold text-[#25334A]">{event.points_config.medium} pts</span>
+                  <span className="font-semibold text-ink">{event.points_config.medium} pts</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span>Hard Challenge</span>
-                  <span className="font-semibold text-[#25334A]">{event.points_config.hard} pts</span>
+                  <span className="font-semibold text-ink">{event.points_config.hard} pts</span>
                 </div>
               </div>
-              <div className="border-t border-[#E5E9F2] pt-3 flex items-center gap-2 text-xs text-[#5D6B82]">
-                <Shield className="h-4 w-4 text-[#6554C0] shrink-0" />
+              <div className="border-t border-line pt-3 flex items-center gap-2 text-xs text-ink-muted">
+                <Shield className="h-4 w-4 text-brand-ink shrink-0" />
                 <span>Dynamic per-registration flags enabled</span>
               </div>
             </div>
@@ -273,18 +273,18 @@ export const EventDetailsPage: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
           <div className="card-surface w-full max-w-md p-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-[#25334A]">Register for {event.name}</h2>
+              <h2 className="text-lg font-bold text-ink">Register for {event.name}</h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
+                className="rounded-lg p-1 text-slate-400 hover:bg-surface-hover"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             {formError && (
-              <div className="mt-3 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
+              <div className="mt-3 rounded-lg border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 px-3 py-2 text-xs text-rose-700 dark:text-rose-300">
                 {formError}
               </div>
             )}
@@ -292,7 +292,7 @@ export const EventDetailsPage: React.FC = () => {
             <form onSubmit={handleConfirmRegister} className="mt-4 space-y-4">
               {event.participation_type === 'both' && (
                 <div>
-                  <label className="block text-sm font-medium text-[#25334A] mb-1.5">
+                  <label className="block text-sm font-medium text-ink mb-1.5">
                     Participation Mode
                   </label>
                   <div className="grid grid-cols-2 gap-2.5">
@@ -303,8 +303,8 @@ export const EventDetailsPage: React.FC = () => {
                         onClick={() => setRegMode(m)}
                         className={`rounded-lg border px-3 py-2 text-sm font-medium capitalize ${
                           regMode === m
-                            ? 'border-[#6554C0] bg-[#F0EEFC] text-[#6554C0]'
-                            : 'border-[#D8DFEB] bg-white text-[#5D6B82]'
+                            ? 'border-brand bg-brand-soft text-brand-ink'
+                            : 'border-line-strong bg-surface text-ink-muted'
                         }`}
                       >
                         {m}
@@ -316,7 +316,7 @@ export const EventDetailsPage: React.FC = () => {
 
               {regMode === 'team' && (
                 <div>
-                  <label className="block text-sm font-medium text-[#25334A] mb-1.5">
+                  <label className="block text-sm font-medium text-ink mb-1.5">
                     New Team Name
                   </label>
                   <input
@@ -327,7 +327,7 @@ export const EventDetailsPage: React.FC = () => {
                     placeholder="e.g. Cyber Hawks"
                     className="input-field"
                   />
-                  <p className="mt-1 text-xs text-[#8A94A6]">
+                  <p className="mt-1 text-xs text-ink-subtle">
                     Want to join an existing team instead? Register individually first or enter an invite code in Player &rarr; My Team.
                   </p>
                 </div>

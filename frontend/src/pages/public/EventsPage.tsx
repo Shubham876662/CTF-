@@ -43,8 +43,8 @@ export const EventsPage: React.FC = () => {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
       <div>
-        <h1 className="text-3xl font-bold text-[#25334A]">Explore CTF Events</h1>
-        <p className="mt-1.5 text-sm text-[#5D6B82]">
+        <h1 className="text-3xl font-bold text-ink">Explore CTF Events</h1>
+        <p className="mt-1.5 text-sm text-ink-muted">
           Discover live, upcoming and past competitions across all five security categories.
         </p>
       </div>
@@ -52,13 +52,13 @@ export const EventsPage: React.FC = () => {
       {/* Search & Filters Bar */}
       <div className="mt-6 space-y-4">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#8A94A6]" />
+          <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-ink-subtle" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search events by title, organizer or topic..."
-            className="input-field pl-10 py-2.5 bg-white"
+            className="input-field pl-10 py-2.5 bg-surface"
           />
         </div>
 
@@ -78,8 +78,8 @@ export const EventsPage: React.FC = () => {
                 onClick={() => setStatusFilter(tab.id)}
                 className={`rounded-lg px-4 py-1.5 text-sm font-medium transition-colors ${
                   statusFilter === tab.id
-                    ? 'bg-[#6554C0] text-white shadow-sm'
-                    : 'bg-white border border-[#E5E9F2] text-[#5D6B82] hover:text-[#25334A]'
+                    ? 'bg-brand text-white shadow-sm'
+                    : 'bg-surface border border-line text-ink-muted hover:text-ink'
                 }`}
               >
                 {tab.label}
@@ -91,7 +91,7 @@ export const EventsPage: React.FC = () => {
             aria-label="Filter by category"
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value as 'all' | CategorySlug)}
-            className="input-field w-full sm:w-48 bg-white"
+            className="input-field w-full sm:w-48 bg-surface"
           >
             <option value="all">All Categories</option>
             {state.categories.map((cat) => (
@@ -107,8 +107,8 @@ export const EventsPage: React.FC = () => {
       <div className="mt-6 space-y-4">
         {filteredEvents.length === 0 ? (
           <div className="card-surface p-10 text-center">
-            <p className="text-base font-semibold text-[#25334A]">No events match your filters</p>
-            <p className="mt-1 text-sm text-[#5D6B82]">Try clearing your search query or switching filters.</p>
+            <p className="text-base font-semibold text-ink">No events match your filters</p>
+            <p className="mt-1 text-sm text-ink-muted">Try clearing your search query or switching filters.</p>
           </div>
         ) : (
           filteredEvents.map((ev) => {
@@ -126,11 +126,11 @@ export const EventsPage: React.FC = () => {
 
                 <div className="flex-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <h2 className="text-lg font-bold text-[#25334A]">{ev.name}</h2>
+                    <h2 className="text-lg font-bold text-ink">{ev.name}</h2>
                     <StatusBadge status={ev.status} />
                   </div>
-                  <p className="mt-1 text-sm text-[#5D6B82]">{ev.short_description}</p>
-                  <p className="mt-1 text-xs text-[#8A94A6]">Organized by {ev.organizer_name}</p>
+                  <p className="mt-1 text-sm text-ink-muted">{ev.short_description}</p>
+                  <p className="mt-1 text-xs text-ink-subtle">Organized by {ev.organizer_name}</p>
 
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {ev.categories.map((cat) => (
@@ -138,15 +138,15 @@ export const EventsPage: React.FC = () => {
                     ))}
                   </div>
 
-                  <div className="mt-3 flex items-center gap-2 text-xs text-[#5D6B82]">
-                    <Calendar className="h-3.5 w-3.5 text-[#8A94A6]" />
+                  <div className="mt-3 flex items-center gap-2 text-xs text-ink-muted">
+                    <Calendar className="h-3.5 w-3.5 text-ink-subtle" />
                     <span>{formatDateRange(ev.start_at, ev.end_at)}</span>
                   </div>
                 </div>
 
-                <div className="flex md:flex-col items-center md:items-end justify-between gap-3 shrink-0 md:border-l md:border-[#E5E9F2] md:pl-5">
-                  <div className="inline-flex items-center gap-1.5 text-sm font-medium text-[#5D6B82]">
-                    <Users className="h-4 w-4 text-[#8A94A6]" />
+                <div className="flex md:flex-col items-center md:items-end justify-between gap-3 shrink-0 md:border-l md:border-line md:pl-5">
+                  <div className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-muted">
+                    <Users className="h-4 w-4 text-ink-subtle" />
                     <span>
                       {regCount} / {ev.max_participants}
                     </span>

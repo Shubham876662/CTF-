@@ -1,10 +1,24 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        canvas: '#F4F6FA',
+        canvas: 'rgb(var(--c-canvas) / <alpha-value>)',
+        surface: {
+          DEFAULT: 'rgb(var(--c-surface) / <alpha-value>)',
+          hover: 'rgb(var(--c-surface-hover) / <alpha-value>)',
+        },
+        ink: {
+          DEFAULT: 'rgb(var(--c-ink) / <alpha-value>)',
+          muted: 'rgb(var(--c-ink-muted) / <alpha-value>)',
+          subtle: 'rgb(var(--c-ink-subtle) / <alpha-value>)',
+        },
+        line: {
+          DEFAULT: 'rgb(var(--c-line) / <alpha-value>)',
+          strong: 'rgb(var(--c-line-strong) / <alpha-value>)',
+        },
         navy: {
           DEFAULT: '#25334A',
           deep: '#1B1A43',
@@ -14,7 +28,10 @@ export default {
         brand: {
           DEFAULT: '#6554C0',
           hover: '#5343AD',
-          light: '#F0EEFC',
+          light: 'rgb(var(--c-brand-soft) / <alpha-value>)',
+          ink: 'rgb(var(--c-brand-ink) / <alpha-value>)',
+          soft: 'rgb(var(--c-brand-soft) / <alpha-value>)',
+          outline: 'rgb(var(--c-brand-outline) / <alpha-value>)',
           blue: '#3B82F6',
         },
       },
@@ -22,8 +39,8 @@ export default {
         sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
       },
       boxShadow: {
-        card: '0 1px 3px rgba(37, 51, 74, 0.06), 0 1px 2px rgba(37, 51, 74, 0.04)',
-        elevated: '0 10px 25px -5px rgba(37, 51, 74, 0.08), 0 4px 10px -4px rgba(37, 51, 74, 0.04)',
+        card: 'var(--shadow-card)',
+        elevated: 'var(--shadow-elevated)',
       },
     },
   },

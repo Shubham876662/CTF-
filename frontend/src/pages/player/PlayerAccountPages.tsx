@@ -17,12 +17,12 @@ export const PlayerSubmissionsPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[#25334A]">My Submissions</h1>
-        <p className="mt-1 text-sm text-[#5D6B82]">Your flag submission history and verification results.</p>
+        <h1 className="text-2xl font-bold text-ink">My Submissions</h1>
+        <p className="mt-1 text-sm text-ink-muted">Your flag submission history and verification results.</p>
       </div>
       <div className="card-surface overflow-x-auto">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-[#E5E9F2] bg-[#F4F6FA] text-xs font-semibold uppercase text-[#5D6B82]">
+          <thead className="border-b border-line bg-canvas text-xs font-semibold uppercase text-ink-muted">
             <tr>
               <th className="px-4 py-3">Event</th>
               <th className="px-4 py-3">Challenge</th>
@@ -32,10 +32,10 @@ export const PlayerSubmissionsPage: React.FC = () => {
               <th className="px-4 py-3">Result</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#E5E9F2]">
+          <tbody className="divide-y divide-line">
             {subs.length === 0 ? (
               <tr>
-                <td colSpan={6} className="px-4 py-10 text-center text-sm text-[#8A94A6]">
+                <td colSpan={6} className="px-4 py-10 text-center text-sm text-ink-subtle">
                   You have not submitted any flags yet.
                 </td>
               </tr>
@@ -44,12 +44,12 @@ export const PlayerSubmissionsPage: React.FC = () => {
                 const ev = state.events.find((e) => e.id === sub.event_id);
                 const ch = state.challenges.find((c) => c.id === sub.challenge_id);
                 return (
-                  <tr key={sub.id} className="hover:bg-[#F4F6FA]/40">
-                    <td className="px-4 py-3 text-xs text-[#5D6B82]">{ev?.name}</td>
-                    <td className="px-4 py-3 font-semibold text-[#25334A]">{ch?.title}</td>
-                    <td className="px-4 py-3 font-mono text-xs text-[#5D6B82]">{sub.submitted_preview}</td>
-                    <td className="px-4 py-3 font-semibold text-[#25334A]">{sub.points_awarded}</td>
-                    <td className="px-4 py-3 text-xs text-[#8A94A6]">{formatDateShort(sub.submitted_at)}</td>
+                  <tr key={sub.id} className="hover:bg-canvas/40">
+                    <td className="px-4 py-3 text-xs text-ink-muted">{ev?.name}</td>
+                    <td className="px-4 py-3 font-semibold text-ink">{ch?.title}</td>
+                    <td className="px-4 py-3 font-mono text-xs text-ink-muted">{sub.submitted_preview}</td>
+                    <td className="px-4 py-3 font-semibold text-ink">{sub.points_awarded}</td>
+                    <td className="px-4 py-3 text-xs text-ink-subtle">{formatDateShort(sub.submitted_at)}</td>
                     <td className="px-4 py-3">
                       <StatusBadge status={sub.is_correct ? 'Correct' : 'Incorrect'} />
                     </td>
@@ -73,12 +73,12 @@ export const PlayerCertificatesPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[#25334A]">Certificates</h1>
-        <p className="mt-1 text-sm text-[#5D6B82]">Download your verified PDF achievement certificates.</p>
+        <h1 className="text-2xl font-bold text-ink">Certificates</h1>
+        <p className="mt-1 text-sm text-ink-muted">Download your verified PDF achievement certificates.</p>
       </div>
 
       {myCerts.length === 0 ? (
-        <div className="card-surface p-10 text-center text-sm text-[#8A94A6]">
+        <div className="card-surface p-10 text-center text-sm text-ink-subtle">
           No certificates have been issued to your account yet.
         </div>
       ) : (
@@ -92,15 +92,15 @@ export const PlayerCertificatesPage: React.FC = () => {
                 className="card-surface p-5 flex flex-wrap items-center justify-between gap-4"
               >
                 <div className="flex items-center gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F0EEFC] text-[#6554C0]">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-soft text-brand-ink">
                     <Award className="h-6 w-6" />
                   </div>
                   <div>
-                    <h2 className="text-base font-bold text-[#25334A]">{ev?.name || 'CTF Event'}</h2>
-                    <p className="text-xs text-[#5D6B82] mt-0.5">
+                    <h2 className="text-base font-bold text-ink">{ev?.name || 'CTF Event'}</h2>
+                    <p className="text-xs text-ink-muted mt-0.5">
                       {cert.achievement} • {cert.rank_label}
                     </p>
-                    <p className="text-[11px] text-[#8A94A6] mt-0.5">
+                    <p className="text-[11px] text-ink-subtle mt-0.5">
                       Issued on {new Date(cert.issued_at).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })} • ID:{' '}
                       <span className="font-mono">{cert.certificate_code}</span>
                     </p>
@@ -113,7 +113,7 @@ export const PlayerCertificatesPage: React.FC = () => {
                   }
                   className="btn-secondary"
                 >
-                  <Download className="h-4 w-4 text-[#6554C0]" /> Download
+                  <Download className="h-4 w-4 text-brand-ink" /> Download
                 </button>
               </div>
             );
@@ -144,13 +144,13 @@ export const PlayerProfilePage: React.FC = () => {
   return (
     <div className="max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[#25334A]">Profile</h1>
-        <p className="mt-1 text-sm text-[#5D6B82]">Manage your participant details displayed on certificates and teams.</p>
+        <h1 className="text-2xl font-bold text-ink">Profile</h1>
+        <p className="mt-1 text-sm text-ink-muted">Manage your participant details displayed on certificates and teams.</p>
       </div>
 
       <form onSubmit={handleSave} className="card-surface p-6 space-y-4">
         <div>
-          <label className="block text-sm font-medium text-[#25334A] mb-1.5">Full Name</label>
+          <label className="block text-sm font-medium text-ink mb-1.5">Full Name</label>
           <input
             required
             value={fullName}
@@ -159,15 +159,15 @@ export const PlayerProfilePage: React.FC = () => {
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-[#25334A] mb-1.5">Email Address</label>
+          <label className="block text-sm font-medium text-ink mb-1.5">Email Address</label>
           <input
             disabled
             value={currentUser?.email || ''}
-            className="input-field bg-[#F4F6FA] text-[#8A94A6] cursor-not-allowed"
+            className="input-field bg-canvas text-ink-subtle cursor-not-allowed"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-[#25334A] mb-1.5">College / Organization</label>
+          <label className="block text-sm font-medium text-ink mb-1.5">College / Organization</label>
           <input
             required
             value={organization}
@@ -176,7 +176,7 @@ export const PlayerProfilePage: React.FC = () => {
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-[#25334A] mb-1.5">Phone Number (Optional)</label>
+          <label className="block text-sm font-medium text-ink mb-1.5">Phone Number (Optional)</label>
           <input
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
@@ -185,7 +185,7 @@ export const PlayerProfilePage: React.FC = () => {
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-[#25334A] mb-1.5">Profile Image URL (Optional)</label>
+          <label className="block text-sm font-medium text-ink mb-1.5">Profile Image URL (Optional)</label>
           <input
             value={avatarUrl}
             onChange={(e) => setAvatarUrl(e.target.value)}

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { AutoCTFLogo } from '../components/Logo';
+import { ThemeToggle } from '../components/ThemeToggle';
 import { useAutoCTF } from '../store/AutoCTFContext';
 
 const navLinks = [
@@ -25,8 +26,8 @@ export const PublicLayout: React.FC = () => {
       : '/player';
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F6FA] text-[#25334A]">
-      <header className="sticky top-0 z-40 border-b border-[#E5E9F2] bg-white/95 backdrop-blur">
+    <div className="min-h-screen flex flex-col bg-canvas text-ink">
+      <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link to="/" className="shrink-0">
             <AutoCTFLogo />
@@ -41,8 +42,8 @@ export const PublicLayout: React.FC = () => {
                 className={({ isActive }) =>
                   `text-sm font-medium transition-colors pb-0.5 ${
                     isActive
-                      ? 'text-[#6554C0] border-b-2 border-[#6554C0]'
-                      : 'text-[#5D6B82] hover:text-[#25334A]'
+                      ? 'text-brand-ink border-b-2 border-brand'
+                      : 'text-ink-muted hover:text-ink'
                   }`
                 }
               >
@@ -52,6 +53,7 @@ export const PublicLayout: React.FC = () => {
           </nav>
 
           <div className="hidden md:flex items-center gap-3">
+            <ThemeToggle />
             {currentUser ? (
               <>
                 <button
@@ -81,18 +83,21 @@ export const PublicLayout: React.FC = () => {
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={() => setMobileOpen((v) => !v)}
-            aria-label="Toggle navigation menu"
-            className="md:hidden rounded-lg p-2 text-[#5D6B82] hover:bg-slate-100"
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          <div className="flex items-center gap-2 md:hidden">
+            <ThemeToggle />
+            <button
+              type="button"
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-label="Toggle navigation menu"
+              className="rounded-lg p-2 text-ink-muted hover:bg-surface-hover"
+            >
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
 
         {mobileOpen && (
-          <div className="md:hidden border-t border-[#E5E9F2] bg-white px-4 py-4 space-y-2">
+          <div className="md:hidden border-t border-line bg-surface px-4 py-4 space-y-2">
             {navLinks.map((item) => (
               <NavLink
                 key={item.to}
@@ -101,14 +106,14 @@ export const PublicLayout: React.FC = () => {
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
                   `block rounded-lg px-3 py-2 text-sm font-medium ${
-                    isActive ? 'bg-[#F0EEFC] text-[#6554C0]' : 'text-[#5D6B82] hover:bg-slate-50'
+                    isActive ? 'bg-brand-soft text-brand-ink' : 'text-ink-muted hover:bg-surface-hover'
                   }`
                 }
               >
                 {item.label}
               </NavLink>
             ))}
-            <div className="pt-2 flex flex-col gap-2 border-t border-[#E5E9F2]">
+            <div className="pt-2 flex flex-col gap-2 border-t border-line">
               {currentUser ? (
                 <>
                   <Link
@@ -148,34 +153,34 @@ export const PublicLayout: React.FC = () => {
         <Outlet />
       </main>
 
-      <footer className="border-t border-[#E5E9F2] bg-white mt-16">
+      <footer className="border-t border-line bg-surface mt-16">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
             <div className="md:col-span-2">
               <AutoCTFLogo />
-              <p className="mt-3 max-w-md text-sm text-[#5D6B82]">
+              <p className="mt-3 max-w-md text-sm text-ink-muted">
                 AutoCTF is an intelligent multi-category Capture The Flag generation and hosting platform built for colleges, cybersecurity clubs, and academic competitions.
               </p>
             </div>
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#25334A]">Platform</h3>
-              <ul className="mt-3 space-y-2 text-sm text-[#5D6B82]">
-                <li><Link to="/events" className="hover:text-[#6554C0]">Explore Events</Link></li>
-                <li><Link to="/pricing" className="hover:text-[#6554C0]">Pricing Plans</Link></li>
-                <li><Link to="/about" className="hover:text-[#6554C0]">How It Works</Link></li>
-                <li><Link to="/contact" className="hover:text-[#6554C0]">Contact Us</Link></li>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-ink">Platform</h3>
+              <ul className="mt-3 space-y-2 text-sm text-ink-muted">
+                <li><Link to="/events" className="hover:text-brand-ink">Explore Events</Link></li>
+                <li><Link to="/pricing" className="hover:text-brand-ink">Pricing Plans</Link></li>
+                <li><Link to="/about" className="hover:text-brand-ink">How It Works</Link></li>
+                <li><Link to="/contact" className="hover:text-brand-ink">Contact Us</Link></li>
               </ul>
             </div>
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#25334A]">Workspaces</h3>
-              <ul className="mt-3 space-y-2 text-sm text-[#5D6B82]">
-                <li><Link to="/login" className="hover:text-[#6554C0]">Organizer / Admin Portal</Link></li>
-                <li><Link to="/login" className="hover:text-[#6554C0]">Player Arena</Link></li>
-                <li><Link to="/register" className="hover:text-[#6554C0]">Create Account</Link></li>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-ink">Workspaces</h3>
+              <ul className="mt-3 space-y-2 text-sm text-ink-muted">
+                <li><Link to="/login" className="hover:text-brand-ink">Organizer / Admin Portal</Link></li>
+                <li><Link to="/login" className="hover:text-brand-ink">Player Arena</Link></li>
+                <li><Link to="/register" className="hover:text-brand-ink">Create Account</Link></li>
               </ul>
             </div>
           </div>
-          <div className="mt-8 border-t border-[#E5E9F2] pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#8A94A6]">
+          <div className="mt-8 border-t border-line pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink-subtle">
             <span>© {new Date().getFullYear()} AutoCTF Platform. College Cybersecurity Competition Suite.</span>
             <span>PostgreSQL Schema Ready • React + Vite + Tailwind Prototype</span>
           </div>

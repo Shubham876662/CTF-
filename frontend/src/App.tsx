@@ -39,6 +39,7 @@ import { EventsPage } from './pages/public/EventsPage';
 import { HomePage } from './pages/public/HomePage';
 import { PricingPage } from './pages/public/PricingPage';
 import { AutoCTFProvider, useAutoCTF } from './store/AutoCTFContext';
+import { ThemeProvider } from './store/ThemeContext';
 import { UserRoleType } from './types/database';
 
 const RequireRole: React.FC<{
@@ -61,8 +62,9 @@ const RequireRole: React.FC<{
 export const App: React.FC = () => {
   return (
     <ErrorBoundary>
-      <AutoCTFProvider>
-        <BrowserRouter>
+      <ThemeProvider>
+        <AutoCTFProvider>
+          <BrowserRouter>
           <Routes>
             {/* Public Website */}
             <Route element={<PublicLayout />}>
@@ -147,10 +149,11 @@ export const App: React.FC = () => {
               <Route path="certificates" element={<PlayerCertificatesPage />} />
               <Route path="profile" element={<PlayerProfilePage />} />
             </Route>
-          </Routes>
-          <ToastContainer />
-        </BrowserRouter>
-      </AutoCTFProvider>
+            </Routes>
+            <ToastContainer />
+          </BrowserRouter>
+        </AutoCTFProvider>
+      </ThemeProvider>
     </ErrorBoundary>
   );
 };

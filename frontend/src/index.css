@@ -3,32 +3,68 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --c-canvas: 244 246 250;
+    --c-surface: 255 255 255;
+    --c-surface-hover: 241 245 249;
+    --c-ink: 37 51 74;
+    --c-ink-muted: 93 107 130;
+    --c-ink-subtle: 138 148 166;
+    --c-line: 229 233 242;
+    --c-line-strong: 216 223 235;
+    --c-brand-ink: 101 84 192;
+    --c-brand-soft: 240 238 252;
+    --c-brand-outline: 217 212 245;
+    --shadow-card: 0 1px 3px rgba(37, 51, 74, 0.06), 0 1px 2px rgba(37, 51, 74, 0.04);
+    --shadow-elevated: 0 10px 25px -5px rgba(37, 51, 74, 0.08), 0 4px 10px -4px rgba(37, 51, 74, 0.04);
+    color-scheme: light;
+  }
+
+  html.dark {
+    --c-canvas: 11 17 32;
+    --c-surface: 17 26 45;
+    --c-surface-hover: 26 39 64;
+    --c-ink: 233 238 248;
+    --c-ink-muted: 160 174 196;
+    --c-ink-subtle: 117 132 158;
+    --c-line: 31 44 70;
+    --c-line-strong: 51 66 95;
+    --c-brand-ink: 167 155 243;
+    --c-brand-soft: 33 29 74;
+    --c-brand-outline: 75 64 160;
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-elevated: 0 14px 34px -8px rgba(0, 0, 0, 0.6), 0 4px 12px -4px rgba(0, 0, 0, 0.4);
+    color-scheme: dark;
+  }
+
   html {
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    color: #25334A;
-    background-color: #F4F6FA;
+    color: rgb(var(--c-ink));
+    background-color: rgb(var(--c-canvas));
   }
 
   body {
     margin: 0;
     overflow-x: hidden;
+    color: rgb(var(--c-ink));
+    background-color: rgb(var(--c-canvas));
   }
 }
 
 @layer components {
   .card-surface {
-    @apply bg-white rounded-xl border border-[#E5E9F2] shadow-card;
+    @apply bg-surface rounded-xl border border-line shadow-card;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#6554C0] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#5343AD] focus:outline-none focus:ring-2 focus:ring-[#6554C0]/30 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-brand/30 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#D8DFEB] bg-white px-4 py-2.5 text-sm font-medium text-[#25334A] transition-colors hover:bg-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#6554C0]/20 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line-strong bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface-hover focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .input-field {
-    @apply w-full rounded-lg border border-[#D8DFEB] bg-white px-3.5 py-2.5 text-sm text-[#25334A] placeholder-[#8A94A6] transition-colors focus:border-[#6554C0] focus:outline-none focus:ring-2 focus:ring-[#6554C0]/15;
+    @apply w-full rounded-lg border border-line-strong bg-surface px-3.5 py-2.5 text-sm text-ink placeholder-ink-subtle transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15;
   }
 }

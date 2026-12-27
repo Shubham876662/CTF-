@@ -16,13 +16,13 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#F4F6FA] flex items-center justify-center p-6">
+        <div className="min-h-screen bg-canvas flex items-center justify-center p-6">
           <div className="card-surface max-w-md w-full p-8 text-center">
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-rose-50 text-rose-600">
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400">
               <AlertTriangle className="h-6 w-6" />
             </div>
-            <h1 className="text-xl font-bold text-[#25334A]">Something went wrong</h1>
-            <p className="mt-2 text-sm text-[#5D6B82]">{this.state.errorMessage}</p>
+            <h1 className="text-xl font-bold text-ink">Something went wrong</h1>
+            <p className="mt-2 text-sm text-ink-muted">{this.state.errorMessage}</p>
             <button
               type="button"
               onClick={() => window.location.assign('/')}

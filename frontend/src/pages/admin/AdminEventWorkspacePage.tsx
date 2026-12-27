@@ -154,7 +154,7 @@ export const AdminEventWorkspacePage: React.FC = () => {
   if (!event) {
     return (
       <div className="card-surface p-10 text-center">
-        <h1 className="text-xl font-bold text-[#25334A]">Event not found</h1>
+        <h1 className="text-xl font-bold text-ink">Event not found</h1>
         <Link to="/admin/events" className="btn-primary mt-4">
           Back to My Events
         </Link>
@@ -180,7 +180,7 @@ export const AdminEventWorkspacePage: React.FC = () => {
     <div className="space-y-6">
       <Link
         to="/admin/events"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#5D6B82] hover:text-[#25334A]"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-muted hover:text-ink"
       >
         <ArrowLeft className="h-4 w-4" /> Back to My Events
       </Link>
@@ -190,14 +190,14 @@ export const AdminEventWorkspacePage: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-2xl font-bold text-[#25334A]">{event.name}</h1>
+              <h1 className="text-2xl font-bold text-ink">{event.name}</h1>
               <StatusBadge status={event.status} />
-              <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-[#5D6B82] capitalize">
+              <span className="rounded-md bg-surface-hover px-2 py-0.5 text-xs font-medium text-ink-muted capitalize">
                 {event.visibility}
               </span>
             </div>
-            <p className="mt-1 text-sm text-[#5D6B82]">{event.short_description}</p>
-            <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-[#8A94A6]">
+            <p className="mt-1 text-sm text-ink-muted">{event.short_description}</p>
+            <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-ink-subtle">
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="h-3.5 w-3.5" /> {formatDateRange(event.start_at, event.end_at)}
               </span>
@@ -251,7 +251,7 @@ export const AdminEventWorkspacePage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => transitionEventStatus(event.id, 'cancelled')}
-                className="btn-secondary px-3 py-1.5 text-xs text-rose-600 hover:bg-rose-50"
+                className="btn-secondary px-3 py-1.5 text-xs text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10"
               >
                 <XCircle className="h-3.5 w-3.5" /> Cancel
               </button>
@@ -260,17 +260,17 @@ export const AdminEventWorkspacePage: React.FC = () => {
         </div>
 
         {/* 3-Stage Event Timeline Bar */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-[#E5E9F2]">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-line">
           <div
             className={`rounded-xl border p-3 text-xs ${
               isBeforeStart
-                ? 'border-[#6554C0] bg-[#F0EEFC]/70 text-[#25334A]'
-                : 'border-[#E5E9F2] bg-[#F4F6FA]/60 text-[#5D6B82]'
+                ? 'border-brand bg-brand-soft/70 text-ink'
+                : 'border-line bg-canvas/60 text-ink-muted'
             }`}
           >
             <div className="font-bold flex items-center justify-between">
               <span>1. Setup &amp; Challenge Review</span>
-              {!isBeforeStart && <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />}
+              {!isBeforeStart && <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />}
             </div>
             <div className="mt-0.5 text-[11px]">Before {formatDateShort(event.start_at)}</div>
           </div>
@@ -278,13 +278,13 @@ export const AdminEventWorkspacePage: React.FC = () => {
           <div
             className={`rounded-xl border p-3 text-xs ${
               isLive || isPaused
-                ? 'border-[#6554C0] bg-[#F0EEFC]/70 text-[#25334A]'
-                : 'border-[#E5E9F2] bg-[#F4F6FA]/60 text-[#5D6B82]'
+                ? 'border-brand bg-brand-soft/70 text-ink'
+                : 'border-line bg-canvas/60 text-ink-muted'
             }`}
           >
             <div className="font-bold flex items-center justify-between">
               <span>2. Live Execution &amp; Scoring</span>
-              {isEnded && <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />}
+              {isEnded && <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />}
             </div>
             <div className="mt-0.5 text-[11px]">
               {isLive
@@ -300,8 +300,8 @@ export const AdminEventWorkspacePage: React.FC = () => {
           <div
             className={`rounded-xl border p-3 text-xs ${
               isEnded
-                ? 'border-[#6554C0] bg-[#F0EEFC]/70 text-[#25334A]'
-                : 'border-[#E5E9F2] bg-[#F4F6FA]/60 text-[#5D6B82]'
+                ? 'border-brand bg-brand-soft/70 text-ink'
+                : 'border-line bg-canvas/60 text-ink-muted'
             }`}
           >
             <div className="font-bold">3. Final Results &amp; Certificates</div>
@@ -310,7 +310,7 @@ export const AdminEventWorkspacePage: React.FC = () => {
         </div>
 
         {/* Event Workspace Tabs */}
-        <div className="border-b border-[#E5E9F2] flex flex-wrap gap-2 sm:gap-5 pt-1">
+        <div className="border-b border-line flex flex-wrap gap-2 sm:gap-5 pt-1">
           {tabs.map((t) => (
             <button
               key={t.id}
@@ -318,13 +318,13 @@ export const AdminEventWorkspacePage: React.FC = () => {
               onClick={() => setTab(t.id)}
               className={`inline-flex items-center gap-1.5 pb-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors ${
                 activeTab === t.id
-                  ? 'border-[#6554C0] text-[#6554C0]'
-                  : 'border-transparent text-[#5D6B82] hover:text-[#25334A]'
+                  ? 'border-brand text-brand-ink'
+                  : 'border-transparent text-ink-muted hover:text-ink'
               }`}
             >
               {t.icon}
               <span>{t.label}</span>
-              {t.locked && <Lock className="h-3.5 w-3.5 text-[#8A94A6]" />}
+              {t.locked && <Lock className="h-3.5 w-3.5 text-ink-subtle" />}
             </button>
           ))}
         </div>
@@ -337,7 +337,7 @@ export const AdminEventWorkspacePage: React.FC = () => {
             <select
               value={catFilter}
               onChange={(e) => setCatFilter(e.target.value)}
-              className="input-field w-44 bg-white"
+              className="input-field w-44 bg-surface"
             >
               <option value="all">All Categories</option>
               {state.categories.map((c) => (
@@ -353,7 +353,7 @@ export const AdminEventWorkspacePage: React.FC = () => {
 
           <div className="card-surface overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-[#E5E9F2] bg-[#F4F6FA] text-xs font-semibold uppercase text-[#5D6B82]">
+              <thead className="border-b border-line bg-canvas text-xs font-semibold uppercase text-ink-muted">
                 <tr>
                   <th className="px-4 py-3">Title</th>
                   <th className="px-4 py-3">Category</th>
@@ -365,17 +365,17 @@ export const AdminEventWorkspacePage: React.FC = () => {
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5E9F2]">
+              <tbody className="divide-y divide-line">
                 {eventChallenges.length === 0 ? (
                   <tr>
-                    <td colSpan={8} className="px-4 py-10 text-center text-sm text-[#8A94A6]">
+                    <td colSpan={8} className="px-4 py-10 text-center text-sm text-ink-subtle">
                       No challenges linked to this event yet. Use Generate Challenges to create some.
                     </td>
                   </tr>
                 ) : (
                   eventChallenges.map((ch) => (
-                    <tr key={ch.id} className="hover:bg-[#F4F6FA]/40">
-                      <td className="px-4 py-3 font-semibold text-[#25334A]">{ch.title}</td>
+                    <tr key={ch.id} className="hover:bg-canvas/40">
+                      <td className="px-4 py-3 font-semibold text-ink">{ch.title}</td>
                       <td className="px-4 py-3">
                         <CategoryPill category={ch.category_slug} />
                       </td>
@@ -383,7 +383,7 @@ export const AdminEventWorkspacePage: React.FC = () => {
                         <DifficultyPill difficulty={ch.difficulty} />
                       </td>
                       <td className="px-4 py-3 font-medium">{ch.points}</td>
-                      <td className="px-4 py-3 text-xs text-[#5D6B82]">{ch.module_type}</td>
+                      <td className="px-4 py-3 text-xs text-ink-muted">{ch.module_type}</td>
                       <td className="px-4 py-3">
                         <StatusBadge status={ch.quality_status} />
                       </td>
@@ -396,7 +396,7 @@ export const AdminEventWorkspacePage: React.FC = () => {
                             type="button"
                             title="View Details"
                             onClick={() => setViewingChallenge(ch)}
-                            className="rounded-md p-1.5 text-[#5D6B82] hover:bg-slate-100"
+                            className="rounded-md p-1.5 text-ink-muted hover:bg-surface-hover"
                           >
                             <Eye className="h-4 w-4" />
                           </button>
@@ -404,7 +404,7 @@ export const AdminEventWorkspacePage: React.FC = () => {
                             type="button"
                             title="Edit"
                             onClick={() => setEditingChallenge(ch)}
-                            className="rounded-md p-1.5 text-[#5D6B82] hover:bg-slate-100"
+                            className="rounded-md p-1.5 text-ink-muted hover:bg-surface-hover"
                           >
                             <Edit2 className="h-4 w-4" />
                           </button>
@@ -412,7 +412,7 @@ export const AdminEventWorkspacePage: React.FC = () => {
                             type="button"
                             title="Regenerate Parameters"
                             onClick={() => regenerateChallenge(ch.id)}
-                            className="rounded-md p-1.5 text-[#5D6B82] hover:bg-slate-100"
+                            className="rounded-md p-1.5 text-ink-muted hover:bg-surface-hover"
                           >
                             <RefreshCw className="h-4 w-4" />
                           </button>
@@ -421,7 +421,7 @@ export const AdminEventWorkspacePage: React.FC = () => {
                               type="button"
                               title="Approve"
                               onClick={() => approveChallenge(ch.id)}
-                              className="rounded-md p-1.5 text-blue-600 hover:bg-blue-50"
+                              className="rounded-md p-1.5 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-500/10"
                             >
                               <Check className="h-4 w-4" />
                             </button>
@@ -431,7 +431,7 @@ export const AdminEventWorkspacePage: React.FC = () => {
                               type="button"
                               title="Publish"
                               onClick={() => setChallengePublication(ch.id, 'published')}
-                              className="rounded-md p-1.5 text-emerald-600 hover:bg-emerald-50"
+                              className="rounded-md p-1.5 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-500/10"
                             >
                               <UploadCloud className="h-4 w-4" />
                             </button>
@@ -441,7 +441,7 @@ export const AdminEventWorkspacePage: React.FC = () => {
                               type="button"
                               title="Archive"
                               onClick={() => setChallengePublication(ch.id, 'archived')}
-                              className="rounded-md p-1.5 text-slate-500 hover:bg-slate-100"
+                              className="rounded-md p-1.5 text-slate-500 dark:text-slate-400 hover:bg-surface-hover"
                             >
                               <Archive className="h-4 w-4" />
                             </button>
@@ -461,7 +461,7 @@ export const AdminEventWorkspacePage: React.FC = () => {
       {activeTab === 'instances' && (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-sm text-[#5D6B82]">
+            <span className="text-sm text-ink-muted">
               Isolated challenge containers for <strong>{event.name}</strong>
             </span>
             {!isEnded && dockerChallenges.length > 0 && (
@@ -469,7 +469,7 @@ export const AdminEventWorkspacePage: React.FC = () => {
                 <select
                   value={effectiveLaunchChallengeId}
                   onChange={(e) => setLaunchChallengeId(e.target.value)}
-                  className="input-field w-52 bg-white py-2"
+                  className="input-field w-52 bg-surface py-2"
                 >
                   {dockerChallenges.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -490,7 +490,7 @@ export const AdminEventWorkspacePage: React.FC = () => {
 
           <div className="card-surface overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-[#E5E9F2] bg-[#F4F6FA] text-xs font-semibold uppercase text-[#5D6B82]">
+              <thead className="border-b border-line bg-canvas text-xs font-semibold uppercase text-ink-muted">
                 <tr>
                   <th className="px-4 py-3">Challenge</th>
                   <th className="px-4 py-3">Image</th>
@@ -502,10 +502,10 @@ export const AdminEventWorkspacePage: React.FC = () => {
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5E9F2]">
+              <tbody className="divide-y divide-line">
                 {eventInstances.length === 0 ? (
                   <tr>
-                    <td colSpan={8} className="px-4 py-10 text-center text-sm text-[#8A94A6]">
+                    <td colSpan={8} className="px-4 py-10 text-center text-sm text-ink-subtle">
                       No Docker instances launched for this event yet.
                     </td>
                   </tr>
@@ -516,23 +516,23 @@ export const AdminEventWorkspacePage: React.FC = () => {
                     const team = state.teams.find((t) => t.id === inst.team_id);
                     const user = state.users.find((u) => u.id === inst.user_id);
                     return (
-                      <tr key={inst.id} className="hover:bg-[#F4F6FA]/40">
-                        <td className="px-4 py-3 font-semibold text-[#25334A]">{ch?.title || 'Challenge'}</td>
-                        <td className="px-4 py-3 text-xs text-[#5D6B82] font-mono">
+                      <tr key={inst.id} className="hover:bg-canvas/40">
+                        <td className="px-4 py-3 font-semibold text-ink">{ch?.title || 'Challenge'}</td>
+                        <td className="px-4 py-3 text-xs text-ink-muted font-mono">
                           {img ? `${img.image_name}:${img.tag}` : 'autoctf/web-runner:1.0'}
                         </td>
-                        <td className="px-4 py-3 font-mono text-xs text-[#25334A]">{inst.container_id}</td>
-                        <td className="px-4 py-3 text-xs text-[#5D6B82]">
+                        <td className="px-4 py-3 font-mono text-xs text-ink">{inst.container_id}</td>
+                        <td className="px-4 py-3 text-xs text-ink-muted">
                           {team ? team.name : user?.full_name || 'Organizer Preview'}
                         </td>
                         <td className="px-4 py-3">
                           <StatusBadge status={inst.status} />
                         </td>
-                        <td className="px-4 py-3 text-xs text-[#5D6B82]">
+                        <td className="px-4 py-3 text-xs text-ink-muted">
                           <div>Start: {formatDateShort(inst.started_at)}</div>
                           <div>Exp: {formatDateShort(inst.expires_at)}</div>
                         </td>
-                        <td className="px-4 py-3 text-xs text-[#5D6B82]">
+                        <td className="px-4 py-3 text-xs text-ink-muted">
                           {inst.cpu_usage_pct}% CPU • {inst.memory_usage_mb} MB
                         </td>
                         <td className="px-4 py-3">
@@ -542,7 +542,7 @@ export const AdminEventWorkspacePage: React.FC = () => {
                                 type="button"
                                 title="Stop"
                                 onClick={() => stopChallengeInstance(inst.id)}
-                                className="rounded-md p-1.5 text-rose-600 hover:bg-rose-50"
+                                className="rounded-md p-1.5 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10"
                               >
                                 <Square className="h-4 w-4" />
                               </button>
@@ -552,7 +552,7 @@ export const AdminEventWorkspacePage: React.FC = () => {
                                   type="button"
                                   title="Start"
                                   onClick={() => restartChallengeInstance(inst.id)}
-                                  className="rounded-md p-1.5 text-emerald-600 hover:bg-emerald-50"
+                                  className="rounded-md p-1.5 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-500/10"
                                 >
                                   <Play className="h-4 w-4" />
                                 </button>
@@ -563,7 +563,7 @@ export const AdminEventWorkspacePage: React.FC = () => {
                                 type="button"
                                 title="Restart"
                                 onClick={() => restartChallengeInstance(inst.id)}
-                                className="rounded-md p-1.5 text-[#5D6B82] hover:bg-slate-100"
+                                className="rounded-md p-1.5 text-ink-muted hover:bg-surface-hover"
                               >
                                 <RotateCw className="h-4 w-4" />
                               </button>
@@ -572,7 +572,7 @@ export const AdminEventWorkspacePage: React.FC = () => {
                               type="button"
                               title="Inspect"
                               onClick={() => setInspectingInstance(inst)}
-                              className="rounded-md p-1.5 text-[#6554C0] hover:bg-[#F0EEFC]"
+                              className="rounded-md p-1.5 text-brand-ink hover:bg-brand-soft"
                             >
                               <Eye className="h-4 w-4" />
                             </button>
@@ -592,11 +592,11 @@ export const AdminEventWorkspacePage: React.FC = () => {
       {activeTab === 'participants' && (
         <div className="space-y-6">
           <div className="card-surface overflow-x-auto">
-            <div className="px-5 py-3.5 border-b border-[#E5E9F2] font-bold text-sm text-[#25334A]">
+            <div className="px-5 py-3.5 border-b border-line font-bold text-sm text-ink">
               Registered Participants ({eventRegs.length})
             </div>
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-[#E5E9F2] bg-[#F4F6FA] text-xs font-semibold uppercase text-[#5D6B82]">
+              <thead className="border-b border-line bg-canvas text-xs font-semibold uppercase text-ink-muted">
                 <tr>
                   <th className="px-4 py-3">Participant</th>
                   <th className="px-4 py-3">Organization</th>
@@ -605,10 +605,10 @@ export const AdminEventWorkspacePage: React.FC = () => {
                   <th className="px-4 py-3">Registered</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5E9F2]">
+              <tbody className="divide-y divide-line">
                 {eventRegs.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="px-4 py-8 text-center text-sm text-[#8A94A6]">
+                    <td colSpan={5} className="px-4 py-8 text-center text-sm text-ink-subtle">
                       No participants registered yet.
                     </td>
                   </tr>
@@ -617,19 +617,19 @@ export const AdminEventWorkspacePage: React.FC = () => {
                     const user = state.users.find((u) => u.id === reg.user_id);
                     const team = state.teams.find((t) => t.id === reg.team_id);
                     return (
-                      <tr key={reg.id} className="hover:bg-[#F4F6FA]/40">
+                      <tr key={reg.id} className="hover:bg-canvas/40">
                         <td className="px-4 py-3">
-                          <div className="font-semibold text-[#25334A]">{user?.full_name}</div>
-                          <div className="text-xs text-[#8A94A6]">{user?.email}</div>
+                          <div className="font-semibold text-ink">{user?.full_name}</div>
+                          <div className="text-xs text-ink-subtle">{user?.email}</div>
                         </td>
-                        <td className="px-4 py-3 text-xs text-[#5D6B82]">{user?.organization}</td>
-                        <td className="px-4 py-3 text-xs text-[#5D6B82]">
+                        <td className="px-4 py-3 text-xs text-ink-muted">{user?.organization}</td>
+                        <td className="px-4 py-3 text-xs text-ink-muted">
                           {team ? `Team: ${team.name}` : 'Individual'}
                         </td>
                         <td className="px-4 py-3">
                           <StatusBadge status={reg.status} />
                         </td>
-                        <td className="px-4 py-3 text-xs text-[#8A94A6]">{formatDateShort(reg.registered_at)}</td>
+                        <td className="px-4 py-3 text-xs text-ink-subtle">{formatDateShort(reg.registered_at)}</td>
                       </tr>
                     );
                   })
@@ -639,9 +639,9 @@ export const AdminEventWorkspacePage: React.FC = () => {
           </div>
 
           <div>
-            <h2 className="text-base font-bold text-[#25334A] mb-3">Event Teams ({eventTeams.length})</h2>
+            <h2 className="text-base font-bold text-ink mb-3">Event Teams ({eventTeams.length})</h2>
             {eventTeams.length === 0 ? (
-              <div className="card-surface p-6 text-sm text-[#8A94A6]">No teams created for this event yet.</div>
+              <div className="card-surface p-6 text-sm text-ink-subtle">No teams created for this event yet.</div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {eventTeams.map((team) => {
@@ -652,22 +652,22 @@ export const AdminEventWorkspacePage: React.FC = () => {
                   return (
                     <div key={team.id} className="card-surface p-5 space-y-3">
                       <div className="flex items-start justify-between">
-                        <h3 className="text-base font-bold text-[#25334A]">{team.name}</h3>
-                        <span className="rounded-md bg-[#F0EEFC] px-2 py-0.5 font-mono text-xs font-semibold text-[#6554C0]">
+                        <h3 className="text-base font-bold text-ink">{team.name}</h3>
+                        <span className="rounded-md bg-brand-soft px-2 py-0.5 font-mono text-xs font-semibold text-brand-ink">
                           {team.invite_code}
                         </span>
                       </div>
-                      <div className="text-xs text-[#5D6B82]">
-                        Leader: <strong className="text-[#25334A]">{leader?.full_name}</strong>
+                      <div className="text-xs text-ink-muted">
+                        Leader: <strong className="text-ink">{leader?.full_name}</strong>
                       </div>
-                      <div className="border-t border-[#E5E9F2] pt-2.5 space-y-1">
-                        <div className="text-[11px] font-semibold uppercase text-[#8A94A6]">
+                      <div className="border-t border-line pt-2.5 space-y-1">
+                        <div className="text-[11px] font-semibold uppercase text-ink-subtle">
                           Members ({members.length} / {event.max_team_size})
                         </div>
                         {members.map((m) => (
-                          <div key={m.id} className="flex items-center justify-between text-xs text-[#25334A]">
+                          <div key={m.id} className="flex items-center justify-between text-xs text-ink">
                             <span>{m.user?.full_name}</span>
-                            <span className="text-[#8A94A6] capitalize">{m.role}</span>
+                            <span className="text-ink-subtle capitalize">{m.role}</span>
                           </div>
                         ))}
                       </div>
@@ -685,9 +685,9 @@ export const AdminEventWorkspacePage: React.FC = () => {
         <div>
           {isBeforeStart ? (
             <div className="card-surface p-10 text-center max-w-xl mx-auto">
-              <Lock className="h-7 w-7 text-[#6554C0] mx-auto" />
-              <h2 className="mt-3 text-base font-bold text-[#25334A]">Submissions Not Active Yet</h2>
-              <p className="mt-1 text-sm text-[#5D6B82]">
+              <Lock className="h-7 w-7 text-brand-ink mx-auto" />
+              <h2 className="mt-3 text-base font-bold text-ink">Submissions Not Active Yet</h2>
+              <p className="mt-1 text-sm text-ink-muted">
                 Flag submissions for {event.name} start once you publish the event live on{' '}
                 {formatDateShort(event.start_at)}.
               </p>
@@ -695,7 +695,7 @@ export const AdminEventWorkspacePage: React.FC = () => {
           ) : (
             <div className="card-surface overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-[#E5E9F2] bg-[#F4F6FA] text-xs font-semibold uppercase text-[#5D6B82]">
+                <thead className="border-b border-line bg-canvas text-xs font-semibold uppercase text-ink-muted">
                   <tr>
                     <th className="px-4 py-3">Participant / Team</th>
                     <th className="px-4 py-3">Challenge</th>
@@ -705,10 +705,10 @@ export const AdminEventWorkspacePage: React.FC = () => {
                     <th className="px-4 py-3">Result</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5E9F2]">
+                <tbody className="divide-y divide-line">
                   {eventSubmissions.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="px-4 py-10 text-center text-sm text-[#8A94A6]">
+                      <td colSpan={6} className="px-4 py-10 text-center text-sm text-ink-subtle">
                         No flag submissions recorded for this event yet.
                       </td>
                     </tr>
@@ -718,14 +718,14 @@ export const AdminEventWorkspacePage: React.FC = () => {
                       const team = state.teams.find((t) => t.id === sub.team_id);
                       const ch = state.challenges.find((c) => c.id === sub.challenge_id);
                       return (
-                        <tr key={sub.id} className="hover:bg-[#F4F6FA]/40">
-                          <td className="px-4 py-3 font-medium text-[#25334A]">
+                        <tr key={sub.id} className="hover:bg-canvas/40">
+                          <td className="px-4 py-3 font-medium text-ink">
                             {team ? `${team.name} (${user?.full_name})` : user?.full_name}
                           </td>
-                          <td className="px-4 py-3 font-medium text-[#25334A]">{ch?.title}</td>
-                          <td className="px-4 py-3 font-mono text-xs text-[#5D6B82]">{sub.submitted_preview}</td>
+                          <td className="px-4 py-3 font-medium text-ink">{ch?.title}</td>
+                          <td className="px-4 py-3 font-mono text-xs text-ink-muted">{sub.submitted_preview}</td>
                           <td className="px-4 py-3 font-semibold">{sub.points_awarded}</td>
-                          <td className="px-4 py-3 text-xs text-[#8A94A6]">{formatDateShort(sub.submitted_at)}</td>
+                          <td className="px-4 py-3 text-xs text-ink-subtle">{formatDateShort(sub.submitted_at)}</td>
                           <td className="px-4 py-3">
                             <StatusBadge status={sub.is_correct ? 'Correct' : 'Incorrect'} />
                           </td>
@@ -745,23 +745,23 @@ export const AdminEventWorkspacePage: React.FC = () => {
         <div>
           {isBeforeStart ? (
             <div className="card-surface p-10 text-center max-w-xl mx-auto">
-              <Lock className="h-7 w-7 text-[#6554C0] mx-auto" />
-              <h2 className="mt-3 text-base font-bold text-[#25334A]">Results &amp; Leaderboard Locked Until Kickoff</h2>
-              <p className="mt-1 text-sm text-[#5D6B82]">
+              <Lock className="h-7 w-7 text-brand-ink mx-auto" />
+              <h2 className="mt-3 text-base font-bold text-ink">Results &amp; Leaderboard Locked Until Kickoff</h2>
+              <p className="mt-1 text-sm text-ink-muted">
                 Rankings and competition results become available once {event.name} begins on{' '}
                 {formatDateShort(event.start_at)}.
               </p>
             </div>
           ) : (
             <div className="card-surface overflow-x-auto">
-              <div className="px-5 py-3.5 border-b border-[#E5E9F2] flex items-center justify-between">
-                <span className="text-sm font-bold text-[#25334A]">
+              <div className="px-5 py-3.5 border-b border-line flex items-center justify-between">
+                <span className="text-sm font-bold text-ink">
                   {isEnded ? 'Final Event Results' : 'Live Event Standings'}
                 </span>
                 <StatusBadge status={event.status} />
               </div>
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-[#E5E9F2] bg-[#F4F6FA] text-xs font-semibold uppercase text-[#5D6B82]">
+                <thead className="border-b border-line bg-canvas text-xs font-semibold uppercase text-ink-muted">
                   <tr>
                     <th className="px-5 py-3.5 w-16">#</th>
                     <th className="px-5 py-3.5">Team / Player</th>
@@ -769,10 +769,10 @@ export const AdminEventWorkspacePage: React.FC = () => {
                     <th className="px-5 py-3.5 text-right">Points</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5E9F2]">
+                <tbody className="divide-y divide-line">
                   {eventRankings.length === 0 ? (
                     <tr>
-                      <td colSpan={4} className="px-5 py-10 text-center text-sm text-[#8A94A6]">
+                      <td colSpan={4} className="px-5 py-10 text-center text-sm text-ink-subtle">
                         No scores recorded for this event yet.
                       </td>
                     </tr>
@@ -780,17 +780,17 @@ export const AdminEventWorkspacePage: React.FC = () => {
                     eventRankings.map((row, index) => (
                       <tr
                         key={row.id}
-                        className={index === 0 ? 'bg-amber-50/40' : 'hover:bg-[#F4F6FA]/40'}
+                        className={index === 0 ? 'bg-amber-50/40 dark:bg-amber-500/10' : 'hover:bg-canvas/40'}
                       >
-                        <td className="px-5 py-3.5 font-bold text-[#25334A]">
+                        <td className="px-5 py-3.5 font-bold text-ink">
                           <span className="inline-flex items-center gap-1.5">
-                            {index === 0 && <Trophy className="h-4 w-4 text-amber-500" />}
+                            {index === 0 && <Trophy className="h-4 w-4 text-amber-500 dark:text-amber-400" />}
                             {index + 1}
                           </span>
                         </td>
-                        <td className="px-5 py-3.5 font-semibold text-[#25334A]">{row.display_name}</td>
-                        <td className="px-5 py-3.5 text-center text-[#5D6B82]">{row.solved_count}</td>
-                        <td className="px-5 py-3.5 text-right font-bold text-[#25334A]">
+                        <td className="px-5 py-3.5 font-semibold text-ink">{row.display_name}</td>
+                        <td className="px-5 py-3.5 text-center text-ink-muted">{row.solved_count}</td>
+                        <td className="px-5 py-3.5 text-right font-bold text-ink">
                           {row.total_points.toLocaleString()}
                         </td>
                       </tr>
@@ -824,9 +824,9 @@ export const AdminEventWorkspacePage: React.FC = () => {
               }}
               className="card-surface p-5 space-y-4"
             >
-              <h2 className="text-base font-bold text-[#25334A]">Certificate Template ({event.name})</h2>
+              <h2 className="text-base font-bold text-ink">Certificate Template ({event.name})</h2>
               <div>
-                <label className="block text-xs font-medium text-[#25334A] mb-1">Template Name *</label>
+                <label className="block text-xs font-medium text-ink mb-1">Template Name *</label>
                 <input
                   required
                   value={tplName}
@@ -837,11 +837,11 @@ export const AdminEventWorkspacePage: React.FC = () => {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-[#25334A] mb-1">Branding Org</label>
+                  <label className="block text-xs font-medium text-ink mb-1">Branding Org</label>
                   <input value={brandingOrg} onChange={(e) => setBrandingOrg(e.target.value)} className="input-field" />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#25334A] mb-1">Authorized Signatory</label>
+                  <label className="block text-xs font-medium text-ink mb-1">Authorized Signatory</label>
                   <input value={signatureName} onChange={(e) => setSignatureName(e.target.value)} className="input-field" />
                 </div>
               </div>
@@ -853,35 +853,35 @@ export const AdminEventWorkspacePage: React.FC = () => {
             {/* Automatic Result-Based Certificate Generation gated by timeline */}
             <div className="card-surface p-5 space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="text-base font-bold text-[#25334A]">Automatic Result-Based Certificates</h2>
-                <Sparkles className="h-4 w-4 text-[#6554C0]" />
+                <h2 className="text-base font-bold text-ink">Automatic Result-Based Certificates</h2>
+                <Sparkles className="h-4 w-4 text-brand-ink" />
               </div>
               {isBeforeStart ? (
-                <div className="rounded-xl bg-[#F4F6FA] border border-[#E5E9F2] p-5 text-center text-xs text-[#5D6B82]">
-                  <Lock className="h-5 w-5 text-[#6554C0] mx-auto mb-2" />
+                <div className="rounded-xl bg-canvas border border-line p-5 text-center text-xs text-ink-muted">
+                  <Lock className="h-5 w-5 text-brand-ink mx-auto mb-2" />
                   Certificates are generated automatically from final rankings once <strong>{event.name}</strong> starts or completes. You can configure branding on the left now.
                 </div>
               ) : (
                 <div className="space-y-4">
-                  <div className="rounded-xl bg-[#F4F6FA] border border-[#E5E9F2] p-3.5 text-xs text-[#5D6B82] space-y-1.5">
-                    <div className="font-semibold text-[#25334A]">Automatic Tier Assignment:</div>
+                  <div className="rounded-xl bg-canvas border border-line p-3.5 text-xs text-ink-muted space-y-1.5">
+                    <div className="font-semibold text-ink">Automatic Tier Assignment:</div>
                     <div>• Rank #1–#3 (with points): Excellence Winner / Runner-Up / Finisher</div>
                     <div>• Other scorers (1+ solves): Certificate of Merit + Rank &amp; Score</div>
                     <div>• Remaining finishers: Certificate of Participation</div>
                   </div>
 
-                  <label className="flex items-center gap-2 text-xs font-medium text-[#25334A] cursor-pointer">
+                  <label className="flex items-center gap-2 text-xs font-medium text-ink cursor-pointer">
                     <input
                       type="checkbox"
                       checked={onlyScorers}
                       onChange={(e) => setOnlyScorers(e.target.checked)}
-                      className="accent-[#6554C0]"
+                      className="accent-brand"
                     />
                     Issue only to participants with 1+ solved challenges
                   </label>
 
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                    <span className="text-xs text-[#5D6B82]">
+                    <span className="text-xs text-ink-muted">
                       {pendingCertCount} participant{pendingCertCount === 1 ? '' : 's'} pending certificate
                     </span>
                     <button
@@ -900,7 +900,7 @@ export const AdminEventWorkspacePage: React.FC = () => {
 
           <div className="card-surface overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-[#E5E9F2] bg-[#F4F6FA] text-xs font-semibold uppercase text-[#5D6B82]">
+              <thead className="border-b border-line bg-canvas text-xs font-semibold uppercase text-ink-muted">
                 <tr>
                   <th className="px-4 py-3">Certificate ID</th>
                   <th className="px-4 py-3">Participant</th>
@@ -910,10 +910,10 @@ export const AdminEventWorkspacePage: React.FC = () => {
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5E9F2]">
+              <tbody className="divide-y divide-line">
                 {eventCertificates.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-4 py-8 text-center text-sm text-[#8A94A6]">
+                    <td colSpan={6} className="px-4 py-8 text-center text-sm text-ink-subtle">
                       No certificates issued for this event yet.
                     </td>
                   </tr>
@@ -922,15 +922,15 @@ export const AdminEventWorkspacePage: React.FC = () => {
                     const user = state.users.find((u) => u.id === cert.user_id);
                     const tpl = state.certificate_templates.find((t) => t.id === cert.template_id);
                     return (
-                      <tr key={cert.id} className="hover:bg-[#F4F6FA]/40">
-                        <td className="px-4 py-3 font-mono text-xs font-semibold text-[#6554C0]">
+                      <tr key={cert.id} className="hover:bg-canvas/40">
+                        <td className="px-4 py-3 font-mono text-xs font-semibold text-brand-ink">
                           {cert.certificate_code}
                         </td>
-                        <td className="px-4 py-3 font-medium text-[#25334A]">{user?.full_name}</td>
-                        <td className="px-4 py-3 text-xs text-[#5D6B82]">
+                        <td className="px-4 py-3 font-medium text-ink">{user?.full_name}</td>
+                        <td className="px-4 py-3 text-xs text-ink-muted">
                           {cert.achievement} ({cert.rank_label})
                         </td>
-                        <td className="px-4 py-3 text-xs text-[#8A94A6]">{formatDateShort(cert.issued_at)}</td>
+                        <td className="px-4 py-3 text-xs text-ink-subtle">{formatDateShort(cert.issued_at)}</td>
                         <td className="px-4 py-3">
                           <StatusBadge status={cert.status} />
                         </td>
@@ -947,7 +947,7 @@ export const AdminEventWorkspacePage: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => revokeCertificate(cert.id)}
-                                className="rounded-md p-1.5 text-rose-600 hover:bg-rose-50"
+                                className="rounded-md p-1.5 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10"
                                 title="Revoke Certificate"
                               >
                                 <Ban className="h-4 w-4" />
@@ -982,13 +982,13 @@ export const AdminEventWorkspacePage: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
           <div className="card-surface w-full max-w-lg p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-[#25334A]">Edit Challenge</h2>
-              <button type="button" onClick={() => setEditingChallenge(null)} className="text-slate-400 hover:text-slate-600">
+              <h2 className="text-lg font-bold text-ink">Edit Challenge</h2>
+              <button type="button" onClick={() => setEditingChallenge(null)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300">
                 <X className="h-5 w-5" />
               </button>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#25334A] mb-1">Title</label>
+              <label className="block text-xs font-medium text-ink mb-1">Title</label>
               <input
                 className="input-field"
                 value={editingChallenge.title}
@@ -996,7 +996,7 @@ export const AdminEventWorkspacePage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#25334A] mb-1">Description</label>
+              <label className="block text-xs font-medium text-ink mb-1">Description</label>
               <textarea
                 rows={3}
                 className="input-field"
@@ -1006,7 +1006,7 @@ export const AdminEventWorkspacePage: React.FC = () => {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-[#25334A] mb-1">Difficulty</label>
+                <label className="block text-xs font-medium text-ink mb-1">Difficulty</label>
                 <select
                   className="input-field"
                   value={editingChallenge.difficulty}
@@ -1020,7 +1020,7 @@ export const AdminEventWorkspacePage: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#25334A] mb-1">Points</label>
+                <label className="block text-xs font-medium text-ink mb-1">Points</label>
                 <input
                   type="number"
                   className="input-field"
@@ -1053,14 +1053,14 @@ export const AdminEventWorkspacePage: React.FC = () => {
           <div className="card-surface w-full max-w-lg p-6 space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Container className="h-5 w-5 text-[#6554C0]" />
-                <h2 className="text-lg font-bold text-[#25334A]">Inspect {inspectingInstance.container_id}</h2>
+                <Container className="h-5 w-5 text-brand-ink" />
+                <h2 className="text-lg font-bold text-ink">Inspect {inspectingInstance.container_id}</h2>
               </div>
-              <button type="button" onClick={() => setInspectingInstance(null)} className="text-slate-400 hover:text-slate-600">
+              <button type="button" onClick={() => setInspectingInstance(null)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300">
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="rounded-xl bg-[#F4F6FA] p-4 text-xs space-y-2 font-mono text-[#25334A]">
+            <div className="rounded-xl bg-canvas p-4 text-xs space-y-2 font-mono text-ink">
               <div>URL: {inspectingInstance.access_url}</div>
               <div>Status: {inspectingInstance.status}</div>
               <div>CPU: {inspectingInstance.cpu_usage_pct}% (Limit: 0.5 vCPU)</div>
@@ -1068,7 +1068,7 @@ export const AdminEventWorkspacePage: React.FC = () => {
               <div>PID Limit: 64 • Privileged: false • User: 10001:10001</div>
               <div>Network: autoctf_challenge_isolated (No Main DB Access)</div>
             </div>
-            <div className="flex items-center gap-2 text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg p-3">
+            <div className="flex items-center gap-2 text-xs text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 rounded-lg p-3">
               <Shield className="h-4 w-4 shrink-0" />
               <span>Dynamic flag injected via restricted runner runtime environment.</span>
             </div>

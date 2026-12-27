@@ -43,33 +43,33 @@ export const ContactPage: React.FC = () => {
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="text-center max-w-xl mx-auto">
-        <h1 className="text-3xl font-bold text-[#25334A]">Contact Us</h1>
-        <p className="mt-2 text-sm text-[#5D6B82]">
+        <h1 className="text-3xl font-bold text-ink">Contact Us</h1>
+        <p className="mt-2 text-sm text-ink-muted">
           Have questions about hosting a college CTF, campus LAN deployment, or Pro/College plans? Reach out below.
         </p>
       </div>
 
       <div className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="card-surface p-6 space-y-5 h-fit">
-          <h2 className="text-base font-bold text-[#25334A]">Organizer Support</h2>
-          <div className="flex items-start gap-3 text-sm text-[#5D6B82]">
-            <Mail className="h-4 w-4 text-[#6554C0] mt-1 shrink-0" />
+          <h2 className="text-base font-bold text-ink">Organizer Support</h2>
+          <div className="flex items-start gap-3 text-sm text-ink-muted">
+            <Mail className="h-4 w-4 text-brand-ink mt-1 shrink-0" />
             <div>
-              <div className="font-medium text-[#25334A]">Email</div>
+              <div className="font-medium text-ink">Email</div>
               <div>support@autoctf.io</div>
             </div>
           </div>
-          <div className="flex items-start gap-3 text-sm text-[#5D6B82]">
-            <Phone className="h-4 w-4 text-[#6554C0] mt-1 shrink-0" />
+          <div className="flex items-start gap-3 text-sm text-ink-muted">
+            <Phone className="h-4 w-4 text-brand-ink mt-1 shrink-0" />
             <div>
-              <div className="font-medium text-[#25334A]">Campus Desk</div>
+              <div className="font-medium text-ink">Campus Desk</div>
               <div>+91 20 4852 1900</div>
             </div>
           </div>
-          <div className="flex items-start gap-3 text-sm text-[#5D6B82]">
-            <MapPin className="h-4 w-4 text-[#6554C0] mt-1 shrink-0" />
+          <div className="flex items-start gap-3 text-sm text-ink-muted">
+            <MapPin className="h-4 w-4 text-brand-ink mt-1 shrink-0" />
             <div>
-              <div className="font-medium text-[#25334A]">Deployment</div>
+              <div className="font-medium text-ink">Deployment</div>
               <div>Localhost &amp; Controlled College LAN</div>
             </div>
           </div>
@@ -77,7 +77,7 @@ export const ContactPage: React.FC = () => {
 
         <div className="card-surface lg:col-span-2 p-6 sm:p-8">
           {submitted && (
-            <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
+            <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 p-4 text-sm text-emerald-800 dark:text-emerald-300">
               <CheckCircle2 className="h-5 w-5 shrink-0 mt-0.5" />
               <div>
                 <div className="font-semibold">Enquiry submitted successfully</div>
@@ -89,7 +89,7 @@ export const ContactPage: React.FC = () => {
           )}
 
           {error && (
-            <div className="mb-5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-700">
+            <div className="mb-5 rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 p-3.5 text-sm text-rose-700 dark:text-rose-300">
               {error}
             </div>
           )}
@@ -97,7 +97,7 @@ export const ContactPage: React.FC = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-[#25334A] mb-1.5">Full Name *</label>
+                <label className="block text-sm font-medium text-ink mb-1.5">Full Name *</label>
                 <input
                   type="text"
                   required
@@ -108,7 +108,7 @@ export const ContactPage: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-[#25334A] mb-1.5">Email *</label>
+                <label className="block text-sm font-medium text-ink mb-1.5">Email *</label>
                 <input
                   type="email"
                   required
@@ -122,7 +122,7 @@ export const ContactPage: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-[#25334A] mb-1.5">
+                <label className="block text-sm font-medium text-ink mb-1.5">
                   College / Organization *
                 </label>
                 <input
@@ -135,7 +135,7 @@ export const ContactPage: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-[#25334A] mb-1.5">
+                <label className="block text-sm font-medium text-ink mb-1.5">
                   Phone Number (Optional)
                 </label>
                 <input
@@ -150,7 +150,7 @@ export const ContactPage: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-[#25334A] mb-1.5">Enquiry Type *</label>
+                <label className="block text-sm font-medium text-ink mb-1.5">Enquiry Type *</label>
                 <select
                   value={enquiryType}
                   onChange={(e) => setEnquiryType(e.target.value as EnquiryType)}
@@ -163,7 +163,7 @@ export const ContactPage: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-[#25334A] mb-1.5">Subject *</label>
+                <label className="block text-sm font-medium text-ink mb-1.5">Subject *</label>
                 <input
                   type="text"
                   required
@@ -176,7 +176,7 @@ export const ContactPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[#25334A] mb-1.5">Message *</label>
+              <label className="block text-sm font-medium text-ink mb-1.5">Message *</label>
               <textarea
                 rows={4}
                 required

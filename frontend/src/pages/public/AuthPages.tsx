@@ -39,12 +39,12 @@ export const LoginPage: React.FC = () => {
       <div className="card-surface w-full max-w-md p-8">
         <div className="text-center">
           <AutoCTFLogo size="lg" />
-          <h1 className="mt-5 text-2xl font-bold text-[#25334A]">Welcome back</h1>
-          <p className="mt-1.5 text-sm text-[#5D6B82]">Sign in to access your AutoCTF workspace</p>
+          <h1 className="mt-5 text-2xl font-bold text-ink">Welcome back</h1>
+          <p className="mt-1.5 text-sm text-ink-muted">Sign in to access your AutoCTF workspace</p>
         </div>
 
         {error && (
-          <div className="mt-5 flex items-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700">
+          <div className="mt-5 flex items-center gap-2 rounded-lg border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 px-3.5 py-2.5 text-sm text-rose-700 dark:text-rose-300">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>
@@ -52,7 +52,7 @@ export const LoginPage: React.FC = () => {
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label className="block text-sm font-medium text-[#25334A] mb-1.5">Email Address</label>
+            <label className="block text-sm font-medium text-ink mb-1.5">Email Address</label>
             <input
               type="email"
               required
@@ -63,7 +63,7 @@ export const LoginPage: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#25334A] mb-1.5">Password</label>
+            <label className="block text-sm font-medium text-ink mb-1.5">Password</label>
             <input
               type="password"
               required
@@ -78,9 +78,9 @@ export const LoginPage: React.FC = () => {
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-[#5D6B82]">
+        <p className="mt-6 text-center text-sm text-ink-muted">
           New to AutoCTF?{' '}
-          <Link to="/register" className="font-semibold text-[#6554C0] hover:underline">
+          <Link to="/register" className="font-semibold text-brand-ink hover:underline">
             Get Started
           </Link>
         </p>
@@ -121,12 +121,12 @@ export const RegisterPage: React.FC = () => {
       <div className="card-surface w-full max-w-md p-8">
         <div className="text-center">
           <AutoCTFLogo size="lg" />
-          <h1 className="mt-5 text-2xl font-bold text-[#25334A]">Create your account</h1>
-          <p className="mt-1.5 text-sm text-[#5D6B82]">Join competitions or host your campus CTF</p>
+          <h1 className="mt-5 text-2xl font-bold text-ink">Create your account</h1>
+          <p className="mt-1.5 text-sm text-ink-muted">Join competitions or host your campus CTF</p>
         </div>
 
         {error && (
-          <div className="mt-5 flex items-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700">
+          <div className="mt-5 flex items-center gap-2 rounded-lg border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 px-3.5 py-2.5 text-sm text-rose-700 dark:text-rose-300">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>
@@ -134,7 +134,7 @@ export const RegisterPage: React.FC = () => {
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label className="block text-sm font-medium text-[#25334A] mb-1.5">Account Role</label>
+            <label className="block text-sm font-medium text-ink mb-1.5">Account Role</label>
             <div className="grid grid-cols-2 gap-2.5">
               {(['player', 'organizer'] as const).map((r) => (
                 <button
@@ -143,8 +143,8 @@ export const RegisterPage: React.FC = () => {
                   onClick={() => setRole(r)}
                   className={`rounded-lg border px-3 py-2 text-sm font-medium capitalize transition-colors ${
                     role === r
-                      ? 'border-[#6554C0] bg-[#F0EEFC] text-[#6554C0]'
-                      : 'border-[#D8DFEB] bg-white text-[#5D6B82]'
+                      ? 'border-brand bg-brand-soft text-brand-ink'
+                      : 'border-line-strong bg-surface text-ink-muted'
                   }`}
                 >
                   {r}
@@ -154,7 +154,7 @@ export const RegisterPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#25334A] mb-1.5">Full Name</label>
+            <label className="block text-sm font-medium text-ink mb-1.5">Full Name</label>
             <input
               type="text"
               required
@@ -166,7 +166,7 @@ export const RegisterPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#25334A] mb-1.5">Email Address</label>
+            <label className="block text-sm font-medium text-ink mb-1.5">Email Address</label>
             <input
               type="email"
               required
@@ -178,7 +178,7 @@ export const RegisterPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#25334A] mb-1.5">College / Organization</label>
+            <label className="block text-sm font-medium text-ink mb-1.5">College / Organization</label>
             <input
               type="text"
               required
@@ -190,7 +190,7 @@ export const RegisterPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#25334A] mb-1.5">Password</label>
+            <label className="block text-sm font-medium text-ink mb-1.5">Password</label>
             <input
               type="password"
               required
@@ -202,7 +202,7 @@ export const RegisterPage: React.FC = () => {
             />
           </div>
           {role === 'organizer' && (
-            <p className="text-xs text-[#5D6B82]">
+            <p className="text-xs text-ink-muted">
               Organizer accounts are created as players. Admin privileges require approval by a
               platform administrator.
             </p>
@@ -212,9 +212,9 @@ export const RegisterPage: React.FC = () => {
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-[#5D6B82]">
+        <p className="mt-6 text-center text-sm text-ink-muted">
           Already registered?{' '}
-          <Link to="/login" className="font-semibold text-[#6554C0] hover:underline">
+          <Link to="/login" className="font-semibold text-brand-ink hover:underline">
             Log in
           </Link>
         </p>

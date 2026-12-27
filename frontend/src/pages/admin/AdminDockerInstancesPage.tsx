@@ -18,8 +18,8 @@ export const AdminDockerInstancesPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#25334A]">Docker Instances</h1>
-          <p className="mt-1 text-sm text-[#5D6B82]">
+          <h1 className="text-2xl font-bold text-ink">Docker Instances</h1>
+          <p className="mt-1 text-sm text-ink-muted">
             Manage isolated, non-root challenge containers controlled exclusively by authorized backend workers.
           </p>
         </div>
@@ -28,7 +28,7 @@ export const AdminDockerInstancesPage: React.FC = () => {
           <select
             value={launchEventId}
             onChange={(e) => setLaunchEventId(e.target.value)}
-            className="input-field w-44 bg-white py-2"
+            className="input-field w-44 bg-surface py-2"
           >
             {state.events.map((ev) => (
               <option key={ev.id} value={ev.id}>
@@ -39,7 +39,7 @@ export const AdminDockerInstancesPage: React.FC = () => {
           <select
             value={launchChallengeId}
             onChange={(e) => setLaunchChallengeId(e.target.value)}
-            className="input-field w-44 bg-white py-2"
+            className="input-field w-44 bg-surface py-2"
           >
             {dockerChallenges.map((c) => (
               <option key={c.id} value={c.id}>
@@ -59,7 +59,7 @@ export const AdminDockerInstancesPage: React.FC = () => {
 
       <div className="card-surface overflow-x-auto">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-[#E5E9F2] bg-[#F4F6FA] text-xs font-semibold uppercase text-[#5D6B82]">
+          <thead className="border-b border-line bg-canvas text-xs font-semibold uppercase text-ink-muted">
             <tr>
               <th className="px-4 py-3">Challenge</th>
               <th className="px-4 py-3">Image &amp; Version</th>
@@ -71,30 +71,30 @@ export const AdminDockerInstancesPage: React.FC = () => {
               <th className="px-4 py-3 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#E5E9F2]">
+          <tbody className="divide-y divide-line">
             {state.challenge_instances.map((inst) => {
               const ch = state.challenges.find((c) => c.id === inst.challenge_id);
               const img = state.docker_images.find((d) => d.id === inst.docker_image_id);
               const team = state.teams.find((t) => t.id === inst.team_id);
               const user = state.users.find((u) => u.id === inst.user_id);
               return (
-                <tr key={inst.id} className="hover:bg-[#F4F6FA]/40">
-                  <td className="px-4 py-3 font-semibold text-[#25334A]">{ch?.title || 'Challenge'}</td>
-                  <td className="px-4 py-3 text-xs text-[#5D6B82] font-mono">
+                <tr key={inst.id} className="hover:bg-canvas/40">
+                  <td className="px-4 py-3 font-semibold text-ink">{ch?.title || 'Challenge'}</td>
+                  <td className="px-4 py-3 text-xs text-ink-muted font-mono">
                     {img ? `${img.image_name}:${img.tag}` : 'autoctf/web-runner:1.0'}
                   </td>
-                  <td className="px-4 py-3 font-mono text-xs text-[#25334A]">{inst.container_id}</td>
-                  <td className="px-4 py-3 text-xs text-[#5D6B82]">
+                  <td className="px-4 py-3 font-mono text-xs text-ink">{inst.container_id}</td>
+                  <td className="px-4 py-3 text-xs text-ink-muted">
                     {team ? team.name : user?.full_name || 'Organizer Preview'}
                   </td>
                   <td className="px-4 py-3">
                     <StatusBadge status={inst.status} />
                   </td>
-                  <td className="px-4 py-3 text-xs text-[#5D6B82]">
+                  <td className="px-4 py-3 text-xs text-ink-muted">
                     <div>Start: {formatDateShort(inst.started_at)}</div>
                     <div>Exp: {formatDateShort(inst.expires_at)}</div>
                   </td>
-                  <td className="px-4 py-3 text-xs text-[#5D6B82]">
+                  <td className="px-4 py-3 text-xs text-ink-muted">
                     {inst.cpu_usage_pct}% CPU • {inst.memory_usage_mb} MB
                   </td>
                   <td className="px-4 py-3">
@@ -104,7 +104,7 @@ export const AdminDockerInstancesPage: React.FC = () => {
                           type="button"
                           title="Stop"
                           onClick={() => stopChallengeInstance(inst.id)}
-                          className="rounded-md p-1.5 text-rose-600 hover:bg-rose-50"
+                          className="rounded-md p-1.5 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10"
                         >
                           <Square className="h-4 w-4" />
                         </button>
@@ -113,7 +113,7 @@ export const AdminDockerInstancesPage: React.FC = () => {
                           type="button"
                           title="Start / Restart"
                           onClick={() => restartChallengeInstance(inst.id)}
-                          className="rounded-md p-1.5 text-emerald-600 hover:bg-emerald-50"
+                          className="rounded-md p-1.5 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-500/10"
                         >
                           <Play className="h-4 w-4" />
                         </button>
@@ -122,7 +122,7 @@ export const AdminDockerInstancesPage: React.FC = () => {
                         type="button"
                         title="Restart"
                         onClick={() => restartChallengeInstance(inst.id)}
-                        className="rounded-md p-1.5 text-[#5D6B82] hover:bg-slate-100"
+                        className="rounded-md p-1.5 text-ink-muted hover:bg-surface-hover"
                       >
                         <RotateCw className="h-4 w-4" />
                       </button>
@@ -130,7 +130,7 @@ export const AdminDockerInstancesPage: React.FC = () => {
                         type="button"
                         title="Inspect"
                         onClick={() => setInspecting(inst)}
-                        className="rounded-md p-1.5 text-[#6554C0] hover:bg-[#F0EEFC]"
+                        className="rounded-md p-1.5 text-brand-ink hover:bg-brand-soft"
                       >
                         <Eye className="h-4 w-4" />
                       </button>
@@ -148,14 +148,14 @@ export const AdminDockerInstancesPage: React.FC = () => {
           <div className="card-surface w-full max-w-lg p-6 space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Container className="h-5 w-5 text-[#6554C0]" />
-                <h2 className="text-lg font-bold text-[#25334A]">Inspect {inspecting.container_id}</h2>
+                <Container className="h-5 w-5 text-brand-ink" />
+                <h2 className="text-lg font-bold text-ink">Inspect {inspecting.container_id}</h2>
               </div>
-              <button type="button" onClick={() => setInspecting(null)} className="text-slate-400 hover:text-slate-600">
+              <button type="button" onClick={() => setInspecting(null)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300">
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="rounded-xl bg-[#F4F6FA] p-4 text-xs space-y-2 font-mono text-[#25334A]">
+            <div className="rounded-xl bg-canvas p-4 text-xs space-y-2 font-mono text-ink">
               <div>URL: {inspecting.access_url}</div>
               <div>Status: {inspecting.status}</div>
               <div>CPU: {inspecting.cpu_usage_pct}% (Limit: 0.5 vCPU)</div>
@@ -163,7 +163,7 @@ export const AdminDockerInstancesPage: React.FC = () => {
               <div>PID Limit: 64 • Privileged: false • User: 10001:10001</div>
               <div>Network: autoctf_challenge_isolated (No Main DB Access)</div>
             </div>
-            <div className="flex items-center gap-2 text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg p-3">
+            <div className="flex items-center gap-2 text-xs text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 rounded-lg p-3">
               <Shield className="h-4 w-4 shrink-0" />
               <span>Dynamic flag injected via restricted runner runtime environment.</span>
             </div>

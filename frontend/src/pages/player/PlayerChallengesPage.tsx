@@ -43,8 +43,8 @@ export const PlayerChallengesPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#25334A]">Challenges</h1>
-          <p className="mt-1 text-sm text-[#5D6B82]">
+          <h1 className="text-2xl font-bold text-ink">Challenges</h1>
+          <p className="mt-1 text-sm text-ink-muted">
             Select a challenge to inspect artifacts, launch isolated containers, and submit dynamic flags.
           </p>
         </div>
@@ -53,7 +53,7 @@ export const PlayerChallengesPage: React.FC = () => {
           <select
             value={selectedEventId}
             onChange={(e) => setSelectedEventId(e.target.value)}
-            className="input-field w-52 bg-white"
+            className="input-field w-52 bg-surface"
           >
             {state.events.map((ev) => (
               <option key={ev.id} value={ev.id}>
@@ -64,7 +64,7 @@ export const PlayerChallengesPage: React.FC = () => {
           <select
             value={catFilter}
             onChange={(e) => setCatFilter(e.target.value)}
-            className="input-field w-40 bg-white"
+            className="input-field w-40 bg-surface"
           >
             <option value="all">All Categories</option>
             {state.categories.map((c) => (
@@ -77,7 +77,7 @@ export const PlayerChallengesPage: React.FC = () => {
       </div>
 
       {!myReg && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 flex items-center justify-between gap-3">
+        <div className="rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-300 flex items-center justify-between gap-3">
           <span>You are previewing this event. Register in Explore Events to unlock flag submissions and Docker instances.</span>
           <Link to="/player/explore" className="btn-primary py-1.5 text-xs shrink-0">
             Register Now
@@ -99,13 +99,13 @@ export const PlayerChallengesPage: React.FC = () => {
             <Link
               key={ch.id}
               to={`/player/challenges/${selectedEventId}/${ch.id}`}
-              className="card-surface p-5 flex flex-col justify-between transition-all hover:border-[#6554C0]/50 hover:shadow-elevated"
+              className="card-surface p-5 flex flex-col justify-between transition-all hover:border-brand/50 hover:shadow-elevated"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <CategoryPill category={ch.category_slug} />
                   {isSolved ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
                       <CheckCircle2 className="h-3.5 w-3.5" /> Solved
                     </span>
                   ) : (
@@ -113,13 +113,13 @@ export const PlayerChallengesPage: React.FC = () => {
                   )}
                 </div>
 
-                <h2 className="mt-3 text-base font-bold text-[#25334A]">{ch.title}</h2>
-                <p className="mt-1.5 text-xs text-[#5D6B82] line-clamp-2">{ch.description}</p>
+                <h2 className="mt-3 text-base font-bold text-ink">{ch.title}</h2>
+                <p className="mt-1.5 text-xs text-ink-muted line-clamp-2">{ch.description}</p>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-[#E5E9F2] flex items-center justify-between text-xs">
-                <span className="font-bold text-[#6554C0]">{ch.points} pts</span>
-                <span className="text-[#8A94A6]">
+              <div className="mt-4 pt-3 border-t border-line flex items-center justify-between text-xs">
+                <span className="font-bold text-brand-ink">{ch.points} pts</span>
+                <span className="text-ink-subtle">
                   {ch.requires_docker ? 'Docker Instance' : 'Artifact Challenge'}
                 </span>
               </div>
@@ -172,7 +172,7 @@ export const PlayerChallengeSolvePage: React.FC = () => {
   if (!event || !challenge) {
     return (
       <div className="card-surface p-8 text-center">
-        <p className="text-base font-bold text-[#25334A]">Challenge not found</p>
+        <p className="text-base font-bold text-ink">Challenge not found</p>
         <Link to="/player/events" className="btn-primary mt-4">
           Back to My Events
         </Link>
@@ -269,31 +269,31 @@ export const PlayerChallengeSolvePage: React.FC = () => {
     <div className="space-y-5">
       <Link
         to={`/player/events/${eventId}?tab=challenges`}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#5D6B82] hover:text-[#25334A]"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-muted hover:text-ink"
       >
         <ArrowLeft className="h-4 w-4" /> Back to {event.name} Challenges
       </Link>
 
       {!isEventLive && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <div className="rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-300">
           This event is currently <strong className="capitalize">{event.status}</strong>. Challenge containers and flag submissions are only active while the event is live.
         </div>
       )}
 
       {/* Main Solve Card matching reference layout */}
       <div className="card-surface p-6 sm:p-7">
-        <div className="text-xs font-medium text-[#8A94A6] mb-1">{event.name}</div>
+        <div className="text-xs font-medium text-ink-subtle mb-1">{event.name}</div>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-bold text-[#25334A]">{challenge.title}</h1>
+            <h1 className="text-2xl font-bold text-ink">{challenge.title}</h1>
             <CategoryPill category={challenge.category_slug} />
             <DifficultyPill difficulty={challenge.difficulty} />
-            <span className="rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-[#25334A]">
+            <span className="rounded-md bg-surface-hover px-2.5 py-0.5 text-xs font-semibold text-ink">
               {challenge.points} pts
             </span>
           </div>
           {isSolved && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-semibold text-emerald-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
               <CheckCircle2 className="h-4 w-4" /> Solved
             </span>
           )}
@@ -302,14 +302,14 @@ export const PlayerChallengeSolvePage: React.FC = () => {
         <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Content Tabs */}
           <div className="lg:col-span-8">
-            <div className="border-b border-[#E5E9F2] flex gap-6">
+            <div className="border-b border-line flex gap-6">
               <button
                 type="button"
                 onClick={() => setTab('description')}
                 className={`pb-2.5 text-sm font-semibold ${
                   tab === 'description'
-                    ? 'border-b-2 border-[#6554C0] text-[#6554C0]'
-                    : 'text-[#5D6B82]'
+                    ? 'border-b-2 border-brand text-brand-ink'
+                    : 'text-ink-muted'
                 }`}
               >
                 Description
@@ -319,8 +319,8 @@ export const PlayerChallengeSolvePage: React.FC = () => {
                 onClick={() => setTab('hints')}
                 className={`pb-2.5 text-sm font-semibold ${
                   tab === 'hints'
-                    ? 'border-b-2 border-[#6554C0] text-[#6554C0]'
-                    : 'text-[#5D6B82]'
+                    ? 'border-b-2 border-brand text-brand-ink'
+                    : 'text-ink-muted'
                 }`}
               >
                 Hints ({hints.length})
@@ -330,8 +330,8 @@ export const PlayerChallengeSolvePage: React.FC = () => {
                 onClick={() => setTab('files')}
                 className={`pb-2.5 text-sm font-semibold ${
                   tab === 'files'
-                    ? 'border-b-2 border-[#6554C0] text-[#6554C0]'
-                    : 'text-[#5D6B82]'
+                    ? 'border-b-2 border-brand text-brand-ink'
+                    : 'text-ink-muted'
                 }`}
               >
                 Files ({challenge.artifacts.length})
@@ -341,23 +341,23 @@ export const PlayerChallengeSolvePage: React.FC = () => {
             <div className="mt-5">
               {tab === 'description' && (
                 <div className="space-y-5">
-                  <p className="text-sm text-[#25334A] leading-relaxed">{challenge.description}</p>
+                  <p className="text-sm text-ink leading-relaxed">{challenge.description}</p>
                   {challenge.story_context && (
-                    <div className="rounded-xl bg-[#F4F6FA] border border-[#E5E9F2] p-4 text-xs text-[#5D6B82]">
+                    <div className="rounded-xl bg-canvas border border-line p-4 text-xs text-ink-muted">
                       {challenge.story_context}
                     </div>
                   )}
 
                   {challenge.requires_docker ? (
-                    <div className="rounded-xl border border-[#E5E9F2] bg-[#F4F6FA]/60 p-4 space-y-3">
+                    <div className="rounded-xl border border-line bg-canvas/60 p-4 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-3">
-                        <div className="flex items-center gap-2 text-xs font-medium text-[#25334A]">
-                          <Container className="h-4 w-4 text-[#6554C0]" />
+                        <div className="flex items-center gap-2 text-xs font-medium text-ink">
+                          <Container className="h-4 w-4 text-brand-ink" />
                           <span>Isolated Docker Environment</span>
                           {activeInstance && <StatusBadge status={activeInstance.status} />}
                         </div>
                         {activeInstance && (
-                          <span className="inline-flex items-center gap-1 text-xs text-[#5D6B82]">
+                          <span className="inline-flex items-center gap-1 text-xs text-ink-muted">
                             <Clock className="h-3.5 w-3.5" /> {remainingMinutes}m remaining
                           </span>
                         )}
@@ -369,7 +369,7 @@ export const PlayerChallengeSolvePage: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => setLabOpen(true)}
-                              className="btn-secondary text-[#6554C0] border-[#D9D4F5]"
+                              className="btn-secondary text-brand-ink border-brand-outline"
                             >
                               Open Challenge <ExternalLink className="h-4 w-4" />
                             </button>
@@ -394,9 +394,9 @@ export const PlayerChallengeSolvePage: React.FC = () => {
                       </div>
                     </div>
                   ) : (
-                    <div className="rounded-xl border border-[#E5E9F2] bg-[#F4F6FA]/60 p-4 space-y-3">
+                    <div className="rounded-xl border border-line bg-canvas/60 p-4 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="text-xs font-semibold text-[#25334A]">
+                        <div className="text-xs font-semibold text-ink">
                           Artifact Preview ({challenge.artifacts[0]?.name || 'loading...'})
                         </div>
                         <button
@@ -411,10 +411,10 @@ export const PlayerChallengeSolvePage: React.FC = () => {
                         <img
                           src={challenge.artifacts[0].data_url}
                           alt={challenge.artifacts[0].name}
-                          className="max-h-64 rounded-lg border border-[#E5E9F2] bg-white"
+                          className="max-h-64 rounded-lg border border-line bg-surface"
                         />
                       ) : (
-                        <pre className="overflow-x-auto rounded-lg bg-white border border-[#E5E9F2] p-3 text-xs font-mono text-[#25334A] whitespace-pre-wrap">
+                        <pre className="overflow-x-auto rounded-lg bg-surface border border-line p-3 text-xs font-mono text-ink whitespace-pre-wrap">
                           {challenge.artifacts[0]?.content_preview || 'Click Files tab or Download ZIP to inspect challenge files.'}
                         </pre>
                       )}
@@ -426,12 +426,12 @@ export const PlayerChallengeSolvePage: React.FC = () => {
               {tab === 'hints' && (
                 <div className="space-y-3">
                   {hints.length === 0 ? (
-                    <p className="text-sm text-[#8A94A6]">No hints configured for this challenge.</p>
+                    <p className="text-sm text-ink-subtle">No hints configured for this challenge.</p>
                   ) : (
                     hints.map((h, idx) => (
-                      <div key={h.id} className="rounded-xl border border-[#E5E9F2] bg-[#F4F6FA]/60 p-4 flex items-start gap-3">
-                        <Lightbulb className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
-                        <div className="text-sm text-[#25334A]">
+                      <div key={h.id} className="rounded-xl border border-line bg-canvas/60 p-4 flex items-start gap-3">
+                        <Lightbulb className="h-4 w-4 text-amber-500 dark:text-amber-400 shrink-0 mt-0.5" />
+                        <div className="text-sm text-ink">
                           <span className="font-semibold">Hint {idx + 1}: </span>
                           {h.content}
                         </div>
@@ -455,12 +455,12 @@ export const PlayerChallengeSolvePage: React.FC = () => {
                   {challenge.artifacts.map((art) => (
                     <div
                       key={art.name}
-                      className="rounded-xl border border-[#E5E9F2] p-4 space-y-2.5"
+                      className="rounded-xl border border-line p-4 space-y-2.5"
                     >
                       <div className="flex items-center justify-between">
                         <div>
-                          <div className="text-sm font-semibold text-[#25334A]">{art.name}</div>
-                          <div className="text-xs text-[#8A94A6]">
+                          <div className="text-sm font-semibold text-ink">{art.name}</div>
+                          <div className="text-xs text-ink-subtle">
                             {art.mime_type} • {art.size}
                           </div>
                         </div>
@@ -476,10 +476,10 @@ export const PlayerChallengeSolvePage: React.FC = () => {
                         <img
                           src={art.data_url}
                           alt={art.name}
-                          className="max-h-56 rounded-lg border border-[#E5E9F2]"
+                          className="max-h-56 rounded-lg border border-line"
                         />
                       ) : (
-                        <pre className="max-h-52 overflow-auto rounded-lg bg-[#F4F6FA] border border-[#E5E9F2] p-2.5 text-xs font-mono text-[#25334A] whitespace-pre-wrap">
+                        <pre className="max-h-52 overflow-auto rounded-lg bg-canvas border border-line p-2.5 text-xs font-mono text-ink whitespace-pre-wrap">
                           {art.content_preview}
                         </pre>
                       )}
@@ -491,10 +491,10 @@ export const PlayerChallengeSolvePage: React.FC = () => {
           </div>
 
           {/* Right Submit Flag Box matching reference image */}
-          <div className="lg:col-span-4 rounded-xl border border-[#E5E9F2] bg-[#F4F6FA]/60 p-5">
+          <div className="lg:col-span-4 rounded-xl border border-line bg-canvas/60 p-5">
             <div className="flex items-center gap-2 mb-3">
-              <Flag className="h-4 w-4 text-[#6554C0]" />
-              <h2 className="text-sm font-bold text-[#25334A]">Submit Flag</h2>
+              <Flag className="h-4 w-4 text-brand-ink" />
+              <h2 className="text-sm font-bold text-ink">Submit Flag</h2>
             </div>
 
             <form onSubmit={handleSubmitFlag} className="space-y-3">
@@ -504,7 +504,7 @@ export const PlayerChallengeSolvePage: React.FC = () => {
                 value={flagInput}
                 onChange={(e) => setFlagInput(e.target.value)}
                 placeholder="CTF{...}"
-                className="input-field font-mono bg-white disabled:bg-slate-100"
+                className="input-field font-mono bg-surface disabled:bg-surface-hover"
               />
               <button type="submit" disabled={!isEventLive} className="btn-primary w-full">
                 {isEventLive ? 'Submit' : 'Submissions Closed'}
@@ -515,15 +515,15 @@ export const PlayerChallengeSolvePage: React.FC = () => {
               <div
                 className={`mt-3 rounded-lg border px-3 py-2.5 text-xs font-medium ${
                   submitResult.isCorrect
-                    ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                    : 'border-rose-200 bg-rose-50 text-rose-700'
+                    ? 'border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-300'
+                    : 'border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300'
                 }`}
               >
                 {submitResult.message}
               </div>
             )}
 
-            <p className="mt-3 text-[11px] text-[#8A94A6]">
+            <p className="mt-3 text-[11px] text-ink-subtle">
               Flags are unique to your registration and verified server-side via HMAC digests.
             </p>
           </div>
@@ -549,7 +549,7 @@ export const PlayerChallengeSolvePage: React.FC = () => {
                     href={activeInstance.access_url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 rounded-md bg-[#6554C0] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#5243AA]"
+                    className="inline-flex items-center gap-1 rounded-md bg-brand px-2.5 py-1 text-xs font-semibold text-white hover:bg-brand-hover"
                   >
                     Open in New Tab <ExternalLink className="h-3.5 w-3.5" />
                   </a>
@@ -561,37 +561,37 @@ export const PlayerChallengeSolvePage: React.FC = () => {
             </div>
 
             {activeInstance.access_url.startsWith('http://127.0.0.1:') ? (
-              <div className="p-4 space-y-3 bg-[#F4F6FA]">
-                <div className="flex items-center justify-between text-xs text-[#5D6B82]">
+              <div className="p-4 space-y-3 bg-canvas">
+                <div className="flex items-center justify-between text-xs text-ink-muted">
                   <span>
-                    Live compiled Flask target (<span className="font-mono font-semibold text-[#25334A]">{activeInstance.container_id}</span>) with your team&apos;s unique dynamic flag injected via <span className="font-mono">FLAG</span> env var.
+                    Live compiled Flask target (<span className="font-mono font-semibold text-ink">{activeInstance.container_id}</span>) with your team&apos;s unique dynamic flag injected via <span className="font-mono">FLAG</span> env var.
                   </span>
                 </div>
                 <iframe
                   title={challenge.title}
                   src={activeInstance.access_url}
-                  className="h-[460px] w-full rounded-xl border border-[#E5E9F2] bg-white"
+                  className="h-[460px] w-full rounded-xl border border-line bg-surface"
                 />
               </div>
             ) : (
               <div className="p-6 space-y-4">
-              <div className="text-xs text-[#5D6B82]">
+              <div className="text-xs text-ink-muted">
                 {isDemoTarget ? 'Safe simulated target' : 'Container'}{' '}
-                <span className="font-mono font-semibold text-[#25334A]">{activeInstance.container_id}</span> •{' '}
+                <span className="font-mono font-semibold text-ink">{activeInstance.container_id}</span> •{' '}
                 {isDemoTarget ? 'No Docker process is started' : 'Non-root isolated Web target'}
               </div>
 
               {isSqlLogin ? (
-                <div className="space-y-3 rounded-xl border border-[#E5E9F2] bg-[#F4F6FA] p-4">
-                  <div className="text-sm font-bold text-[#25334A]">Campus Portal Login</div>
+                <div className="space-y-3 rounded-xl border border-line bg-canvas p-4">
+                  <div className="text-sm font-bold text-ink">Campus Portal Login</div>
                   <input
-                    className="input-field bg-white"
+                    className="input-field bg-surface"
                     placeholder="Username (try SQLi payload)"
                     value={sqliUser}
                     onChange={(e) => setSqliUser(e.target.value)}
                   />
                   <input
-                    className="input-field bg-white"
+                    className="input-field bg-surface"
                     type="password"
                     placeholder="PIN"
                     value={sqliPin}
@@ -614,10 +614,10 @@ export const PlayerChallengeSolvePage: React.FC = () => {
                   </button>
                 </div>
               ) : isSqlUnion ? (
-                <div className="space-y-3 rounded-xl border border-[#E5E9F2] bg-[#F4F6FA] p-4">
-                  <div className="text-sm font-bold text-[#25334A]">Directory Search</div>
+                <div className="space-y-3 rounded-xl border border-line bg-canvas p-4">
+                  <div className="text-sm font-bold text-ink">Directory Search</div>
                   <input
-                    className="input-field bg-white"
+                    className="input-field bg-surface"
                     placeholder="Search query (try a UNION SELECT payload)"
                     value={unionQuery}
                     onChange={(e) => setUnionQuery(e.target.value)}
@@ -636,11 +636,11 @@ export const PlayerChallengeSolvePage: React.FC = () => {
                   </button>
                 </div>
               ) : isIdor ? (
-                <div className="space-y-3 rounded-xl border border-[#E5E9F2] bg-[#F4F6FA] p-4">
-                  <div className="text-sm font-bold text-[#25334A]">Receipt Viewer (/api/v1/receipt)</div>
+                <div className="space-y-3 rounded-xl border border-line bg-canvas p-4">
+                  <div className="text-sm font-bold text-ink">Receipt Viewer (/api/v1/receipt)</div>
                   <div className="flex gap-2">
                     <input
-                      className="input-field bg-white"
+                      className="input-field bg-surface"
                       value={idorId}
                       onChange={(e) => setIdorId(e.target.value)}
                       placeholder="invoice_id"
@@ -660,10 +660,10 @@ export const PlayerChallengeSolvePage: React.FC = () => {
                   </div>
                 </div>
               ) : isJwt ? (
-                <div className="space-y-3 rounded-xl border border-[#E5E9F2] bg-[#F4F6FA] p-4">
-                  <div className="text-sm font-bold text-[#25334A]">Session Token Verifier</div>
+                <div className="space-y-3 rounded-xl border border-line bg-canvas p-4">
+                  <div className="text-sm font-bold text-ink">Session Token Verifier</div>
                   <input
-                    className="input-field bg-white font-mono"
+                    className="input-field bg-surface font-mono"
                     placeholder="Token / claims (include role admin)"
                     value={jwtToken}
                     onChange={(e) => setJwtToken(e.target.value)}
@@ -682,8 +682,8 @@ export const PlayerChallengeSolvePage: React.FC = () => {
                   </button>
                 </div>
               ) : (
-                <div className="space-y-3 rounded-xl border border-[#E5E9F2] bg-[#F4F6FA] p-4">
-                  <div className="text-sm font-bold text-[#25334A]">{challenge.title} Endpoint</div>
+                <div className="space-y-3 rounded-xl border border-line bg-canvas p-4">
+                  <div className="text-sm font-bold text-ink">{challenge.title} Endpoint</div>
                   <button
                     type="button"
                     onClick={() =>
@@ -703,13 +703,13 @@ export const PlayerChallengeSolvePage: React.FC = () => {
                 <div
                   className={`rounded-xl border p-3.5 text-xs font-mono whitespace-pre-wrap ${
                     labOutput.success
-                      ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
-                      : 'border-slate-200 bg-white text-[#5D6B82]'
+                      ? 'border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-900 dark:text-emerald-200'
+                      : 'border-line bg-surface text-ink-muted'
                   }`}
                 >
                   <div>{labOutput.output}</div>
                   {labOutput.dynamicFlag && (
-                    <div className="mt-2 font-bold text-sm text-[#6554C0] select-all">
+                    <div className="mt-2 font-bold text-sm text-brand-ink select-all">
                       {labOutput.dynamicFlag}
                     </div>
                   )}

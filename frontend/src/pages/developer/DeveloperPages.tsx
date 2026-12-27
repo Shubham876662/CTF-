@@ -53,18 +53,18 @@ export const DeveloperLoginPage: React.FC = () => {
       <div className="card-surface w-full max-w-md p-8">
         <div className="text-center">
           <AutoCTFLogo size="lg" />
-          <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-[#25334A]">
-            <Terminal className="h-3.5 w-3.5 text-[#6554C0]" />
+          <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-surface-hover px-3 py-1 text-xs font-semibold text-ink">
+            <Terminal className="h-3.5 w-3.5 text-brand-ink" />
             Internal Developer Console
           </div>
-          <h1 className="mt-3 text-xl font-bold text-[#25334A]">Developer Sign In</h1>
-          <p className="mt-1 text-xs text-[#5D6B82]">
+          <h1 className="mt-3 text-xl font-bold text-ink">Developer Sign In</h1>
+          <p className="mt-1 text-xs text-ink-muted">
             Restricted access for pricing plan governance, schema/system configuration, and platform maintenance.
           </p>
         </div>
 
         {error && (
-          <div className="mt-4 flex items-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700">
+          <div className="mt-4 flex items-center gap-2 rounded-lg border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-700 dark:text-rose-300">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>
@@ -72,7 +72,7 @@ export const DeveloperLoginPage: React.FC = () => {
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div>
-            <label className="block text-xs font-medium text-[#25334A] mb-1">Developer Email</label>
+            <label className="block text-xs font-medium text-ink mb-1">Developer Email</label>
             <input
               type="email"
               required
@@ -83,7 +83,7 @@ export const DeveloperLoginPage: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#25334A] mb-1">Password</label>
+            <label className="block text-xs font-medium text-ink mb-1">Password</label>
             <input
               type="password"
               required
@@ -99,7 +99,7 @@ export const DeveloperLoginPage: React.FC = () => {
         </form>
 
         {PROTOTYPE_MODE && (
-          <div className="mt-5 border-t border-[#E5E9F2] pt-4">
+          <div className="mt-5 border-t border-line pt-4">
             <button
               type="button"
               onClick={() => {
@@ -125,8 +125,8 @@ export const DeveloperDashboardPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[#25334A]">Developer Overview</h1>
-        <p className="mt-1 text-sm text-[#5D6B82]">
+        <h1 className="text-2xl font-bold text-ink">Developer Overview</h1>
+        <p className="mt-1 text-sm text-ink-muted">
           Internal system telemetry, pricing plans, and PostgreSQL state governance. Not visible on the public site.
         </p>
       </div>
@@ -139,20 +139,20 @@ export const DeveloperDashboardPage: React.FC = () => {
       </div>
 
       <div className="card-surface p-6">
-        <h2 className="text-base font-bold text-[#25334A] mb-3">Recent Platform Audit Logs</h2>
+        <h2 className="text-base font-bold text-ink mb-3">Recent Platform Audit Logs</h2>
         <div className="space-y-2 max-h-80 overflow-y-auto">
           {state.audit_logs.slice(0, 10).map((log) => (
             <div
               key={log.id}
-              className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#F4F6FA] px-3.5 py-2.5 text-xs"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-canvas px-3.5 py-2.5 text-xs"
             >
               <div>
-                <span className="font-semibold text-[#25334A]">{log.action}</span>{' '}
-                <span className="text-[#5D6B82]">
+                <span className="font-semibold text-ink">{log.action}</span>{' '}
+                <span className="text-ink-muted">
                   by {log.actor_name} — {log.details}
                 </span>
               </div>
-              <span className="text-[#8A94A6]">{formatDateShort(log.created_at)}</span>
+              <span className="text-ink-subtle">{formatDateShort(log.created_at)}</span>
             </div>
           ))}
         </div>
@@ -174,8 +174,8 @@ export const DeveloperPricingPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[#25334A]">Developer Pricing &amp; Plan Editor</h1>
-        <p className="mt-1 text-sm text-[#5D6B82]">
+        <h1 className="text-2xl font-bold text-ink">Developer Pricing &amp; Plan Editor</h1>
+        <p className="mt-1 text-sm text-ink-muted">
           Manage plan pricing, billing cycles, resource quotas, features, and availability. Changes sync across Admin &amp; Public views.
         </p>
       </div>
@@ -185,19 +185,19 @@ export const DeveloperPricingPage: React.FC = () => {
           <div key={plan.id} className="card-surface p-6 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between">
-                <h2 className="text-lg font-bold text-[#25334A]">{plan.name}</h2>
+                <h2 className="text-lg font-bold text-ink">{plan.name}</h2>
                 <StatusBadge status={plan.is_available ? 'Published' : 'Archived'} />
               </div>
-              <div className="mt-2 text-2xl font-bold text-[#6554C0]">
+              <div className="mt-2 text-2xl font-bold text-brand-ink">
                 {plan.price_display}{' '}
-                <span className="text-xs font-normal text-[#5D6B82]">/ {plan.billing_type}</span>
+                <span className="text-xs font-normal text-ink-muted">/ {plan.billing_type}</span>
               </div>
-              <div className="mt-4 space-y-1 text-xs text-[#5D6B82]">
+              <div className="mt-4 space-y-1 text-xs text-ink-muted">
                 <div>Challenge Limit: <strong>{plan.challenge_limit}</strong></div>
                 <div>Participant Limit: <strong>{plan.participant_limit}</strong></div>
                 <div>Event Limit: <strong>{plan.event_limit}</strong></div>
               </div>
-              <ul className="mt-4 list-disc pl-4 space-y-1 text-xs text-[#5D6B82]">
+              <ul className="mt-4 list-disc pl-4 space-y-1 text-xs text-ink-muted">
                 {plan.features.map((f) => (
                   <li key={f}>{f}</li>
                 ))}
@@ -214,14 +214,14 @@ export const DeveloperPricingPage: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
           <div className="card-surface w-full max-w-md p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-bold text-[#25334A]">Edit {editing.code} Plan</h3>
-              <button type="button" onClick={() => setEditing(null)} className="text-slate-400 hover:text-slate-600">
+              <h3 className="text-lg font-bold text-ink">Edit {editing.code} Plan</h3>
+              <button type="button" onClick={() => setEditing(null)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300">
                 <X className="h-5 w-5" />
               </button>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-[#25334A] mb-1">Plan Name</label>
+                <label className="block text-xs font-medium text-ink mb-1">Plan Name</label>
                 <input
                   className="input-field"
                   value={editing.name}
@@ -229,7 +229,7 @@ export const DeveloperPricingPage: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#25334A] mb-1">Price Display</label>
+                <label className="block text-xs font-medium text-ink mb-1">Price Display</label>
                 <input
                   className="input-field"
                   value={editing.price_display}
@@ -238,7 +238,7 @@ export const DeveloperPricingPage: React.FC = () => {
               </div>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#25334A] mb-1">Billing Type</label>
+              <label className="block text-xs font-medium text-ink mb-1">Billing Type</label>
               <input
                 className="input-field"
                 value={editing.billing_type}
@@ -247,7 +247,7 @@ export const DeveloperPricingPage: React.FC = () => {
             </div>
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-medium text-[#25334A] mb-1">Challenges</label>
+                <label className="block text-xs font-medium text-ink mb-1">Challenges</label>
                 <input
                   type="number"
                   className="input-field"
@@ -256,7 +256,7 @@ export const DeveloperPricingPage: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#25334A] mb-1">Participants</label>
+                <label className="block text-xs font-medium text-ink mb-1">Participants</label>
                 <input
                   type="number"
                   className="input-field"
@@ -265,7 +265,7 @@ export const DeveloperPricingPage: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#25334A] mb-1">Events</label>
+                <label className="block text-xs font-medium text-ink mb-1">Events</label>
                 <input
                   type="number"
                   className="input-field"
@@ -275,7 +275,7 @@ export const DeveloperPricingPage: React.FC = () => {
               </div>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#25334A] mb-1">Features (one per line)</label>
+              <label className="block text-xs font-medium text-ink mb-1">Features (one per line)</label>
               <textarea
                 rows={4}
                 className="input-field"
@@ -283,12 +283,12 @@ export const DeveloperPricingPage: React.FC = () => {
                 onChange={(e) => setFeaturesText(e.target.value)}
               />
             </div>
-            <label className="flex items-center gap-2 text-sm text-[#25334A]">
+            <label className="flex items-center gap-2 text-sm text-ink">
               <input
                 type="checkbox"
                 checked={editing.is_available}
                 onChange={(e) => setEditing({ ...editing, is_available: e.target.checked })}
-                className="accent-[#6554C0]"
+                className="accent-brand"
               />
               Available on public pricing page
             </label>
@@ -332,8 +332,8 @@ export const DeveloperSettingsPage: React.FC = () => {
   return (
     <div className="max-w-4xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[#25334A]">System Configuration</h1>
-        <p className="mt-1 text-sm text-[#5D6B82]">
+        <h1 className="text-2xl font-bold text-ink">System Configuration</h1>
+        <p className="mt-1 text-sm text-ink-muted">
           Developer-level infrastructure flags, container TTLs, rate limits, and seed database controls.
         </p>
       </div>
@@ -341,7 +341,7 @@ export const DeveloperSettingsPage: React.FC = () => {
       <form onSubmit={handleSave} className="card-surface p-6 space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-[#25334A] mb-1">Platform Name</label>
+            <label className="block text-xs font-medium text-ink mb-1">Platform Name</label>
             <input
               className="input-field"
               value={form.platform_name}
@@ -349,7 +349,7 @@ export const DeveloperSettingsPage: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#25334A] mb-1">LAN Subnet</label>
+            <label className="block text-xs font-medium text-ink mb-1">LAN Subnet</label>
             <input
               className="input-field"
               value={form.lan_subnet}
@@ -357,7 +357,7 @@ export const DeveloperSettingsPage: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#25334A] mb-1">
+            <label className="block text-xs font-medium text-ink mb-1">
               Default Instance TTL (minutes)
             </label>
             <input
@@ -370,7 +370,7 @@ export const DeveloperSettingsPage: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#25334A] mb-1">
+            <label className="block text-xs font-medium text-ink mb-1">
               Submission Rate Limit (/ min)
             </label>
             <input
@@ -385,7 +385,7 @@ export const DeveloperSettingsPage: React.FC = () => {
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-[#25334A] mb-1">Ollama / LLM Endpoint</label>
+          <label className="block text-xs font-medium text-ink mb-1">Ollama / LLM Endpoint</label>
           <input
             className="input-field"
             value={form.ollama_endpoint}
@@ -393,7 +393,7 @@ export const DeveloperSettingsPage: React.FC = () => {
           />
         </div>
 
-        <div className="flex flex-wrap justify-between gap-3 pt-3 border-t border-[#E5E9F2]">
+        <div className="flex flex-wrap justify-between gap-3 pt-3 border-t border-line">
           <button type="button" onClick={resetDemoDatabase} className="btn-secondary">
             <RotateCcw className="h-4 w-4" /> Reset Prototype State
           </button>
@@ -403,7 +403,7 @@ export const DeveloperSettingsPage: React.FC = () => {
         </div>
       </form>
 
-      <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 flex items-center gap-3 text-xs text-amber-900">
+      <div className="rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50/70 dark:bg-amber-500/10 p-4 flex items-center gap-3 text-xs text-amber-900 dark:text-amber-200">
         <ShieldAlert className="h-4 w-4 shrink-0" />
         <span>
           Internal Developer Portal: This route is intentionally excluded from public website navigation and `robots.txt`.

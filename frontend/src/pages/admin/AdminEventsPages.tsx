@@ -13,8 +13,8 @@ export const AdminEventsPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#25334A]">My Events</h1>
-          <p className="mt-1 text-sm text-[#5D6B82]">
+          <h1 className="text-2xl font-bold text-ink">My Events</h1>
+          <p className="mt-1 text-sm text-ink-muted">
             Publish, pause, resume, end or edit your CTF competitions.
           </p>
         </div>
@@ -30,18 +30,18 @@ export const AdminEventsPage: React.FC = () => {
             <div key={ev.id} className="card-surface p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <h2 className="text-lg font-bold text-[#25334A]">{ev.name}</h2>
+                  <h2 className="text-lg font-bold text-ink">{ev.name}</h2>
                   <StatusBadge status={ev.status} />
-                  <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-[#5D6B82] capitalize">
+                  <span className="rounded-md bg-surface-hover px-2 py-0.5 text-xs font-medium text-ink-muted capitalize">
                     {ev.visibility}
                   </span>
                 </div>
-                <p className="text-sm text-[#5D6B82]">{ev.short_description}</p>
+                <p className="text-sm text-ink-muted">{ev.short_description}</p>
                 <div className="flex flex-wrap items-center gap-2">
                   {ev.categories.map((cat) => (
                     <CategoryPill key={cat} category={cat} />
                   ))}
-                  <span className="text-xs text-[#8A94A6] ml-1">
+                  <span className="text-xs text-ink-subtle ml-1">
                     {formatDateRange(ev.start_at, ev.end_at)} • {regs}/{ev.max_participants} registered
                   </span>
                 </div>
@@ -101,7 +101,7 @@ export const AdminEventsPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => transitionEventStatus(ev.id, 'cancelled')}
-                    className="btn-secondary px-3 py-1.5 text-xs text-rose-600 hover:bg-rose-50"
+                    className="btn-secondary px-3 py-1.5 text-xs text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10"
                   >
                     <XCircle className="h-3.5 w-3.5" /> Cancel
                   </button>
@@ -116,14 +116,14 @@ export const AdminEventsPage: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
           <div className="card-surface w-full max-w-lg p-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-bold text-[#25334A]">Edit Event</h3>
-              <button type="button" onClick={() => setEditing(null)} className="text-slate-400 hover:text-slate-600">
+              <h3 className="text-lg font-bold text-ink">Edit Event</h3>
+              <button type="button" onClick={() => setEditing(null)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300">
                 <X className="h-5 w-5" />
               </button>
             </div>
             <div className="space-y-3">
               <div>
-                <label className="block text-xs font-medium text-[#25334A] mb-1">Event Name</label>
+                <label className="block text-xs font-medium text-ink mb-1">Event Name</label>
                 <input
                   className="input-field"
                   value={editing.name}
@@ -131,7 +131,7 @@ export const AdminEventsPage: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#25334A] mb-1">Short Description</label>
+                <label className="block text-xs font-medium text-ink mb-1">Short Description</label>
                 <input
                   className="input-field"
                   value={editing.short_description}
@@ -140,7 +140,7 @@ export const AdminEventsPage: React.FC = () => {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-[#25334A] mb-1">Max Participants</label>
+                  <label className="block text-xs font-medium text-ink mb-1">Max Participants</label>
                   <input
                     type="number"
                     className="input-field"
@@ -149,7 +149,7 @@ export const AdminEventsPage: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#25334A] mb-1">Visibility</label>
+                  <label className="block text-xs font-medium text-ink mb-1">Visibility</label>
                   <select
                     className="input-field"
                     value={editing.visibility}
@@ -250,8 +250,8 @@ export const AdminCreateEventPage: React.FC = () => {
   return (
     <div className="max-w-4xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[#25334A]">Create Event</h1>
-        <p className="mt-1 text-sm text-[#5D6B82]">
+        <h1 className="text-2xl font-bold text-ink">Create Event</h1>
+        <p className="mt-1 text-sm text-ink-muted">
           Configure competition metadata, team rules, scoring tiers, and visibility.
         </p>
       </div>
@@ -259,7 +259,7 @@ export const AdminCreateEventPage: React.FC = () => {
       <form onSubmit={handleSubmit} className="card-surface p-6 sm:p-8 space-y-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-[#25334A] mb-1.5">Event Name *</label>
+            <label className="block text-sm font-medium text-ink mb-1.5">Event Name *</label>
             <input
               type="text"
               required
@@ -280,7 +280,7 @@ export const AdminCreateEventPage: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#25334A] mb-1.5">Event Slug *</label>
+            <label className="block text-sm font-medium text-ink mb-1.5">Event Slug *</label>
             <input
               type="text"
               required
@@ -293,7 +293,7 @@ export const AdminCreateEventPage: React.FC = () => {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-[#25334A] mb-1.5">Short Description *</label>
+          <label className="block text-sm font-medium text-ink mb-1.5">Short Description *</label>
           <input
             type="text"
             required
@@ -305,7 +305,7 @@ export const AdminCreateEventPage: React.FC = () => {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-[#25334A] mb-1.5">Full Description *</label>
+          <label className="block text-sm font-medium text-ink mb-1.5">Full Description *</label>
           <textarea
             rows={4}
             required
@@ -318,21 +318,21 @@ export const AdminCreateEventPage: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label className="block text-sm font-medium text-[#25334A] mb-1.5">Start Date &amp; Time *</label>
+            <label className="block text-sm font-medium text-ink mb-1.5">Start Date &amp; Time *</label>
             <input type="datetime-local" required value={startAt} onChange={(e) => setStartAt(e.target.value)} className="input-field" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#25334A] mb-1.5">End Date &amp; Time *</label>
+            <label className="block text-sm font-medium text-ink mb-1.5">End Date &amp; Time *</label>
             <input type="datetime-local" required value={endAt} onChange={(e) => setEndAt(e.target.value)} className="input-field" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#25334A] mb-1.5">Registration Deadline *</label>
+            <label className="block text-sm font-medium text-ink mb-1.5">Registration Deadline *</label>
             <input type="datetime-local" required value={regDeadline} onChange={(e) => setRegDeadline(e.target.value)} className="input-field" />
           </div>
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-[#25334A] mb-2">Categories</label>
+          <label className="block text-sm font-medium text-ink mb-2">Categories</label>
           <div className="flex flex-wrap gap-2.5">
             {state.categories.map((cat) => {
               const active = categories.includes(cat.slug);
@@ -343,8 +343,8 @@ export const AdminCreateEventPage: React.FC = () => {
                   onClick={() => toggleCat(cat.slug)}
                   className={`rounded-lg border px-3.5 py-2 text-sm font-medium transition-colors ${
                     active
-                      ? 'border-[#6554C0] bg-[#F0EEFC] text-[#6554C0]'
-                      : 'border-[#D8DFEB] bg-white text-[#5D6B82]'
+                      ? 'border-brand bg-brand-soft text-brand-ink'
+                      : 'border-line-strong bg-surface text-ink-muted'
                   }`}
                 >
                   {cat.name}
@@ -356,7 +356,7 @@ export const AdminCreateEventPage: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
           <div>
-            <label className="block text-sm font-medium text-[#25334A] mb-1.5">Participation</label>
+            <label className="block text-sm font-medium text-ink mb-1.5">Participation</label>
             <select
               value={participationType}
               onChange={(e) => setParticipationType(e.target.value as ParticipationType)}
@@ -368,37 +368,37 @@ export const AdminCreateEventPage: React.FC = () => {
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#25334A] mb-1.5">Min Team Size</label>
+            <label className="block text-sm font-medium text-ink mb-1.5">Min Team Size</label>
             <input type="number" min={1} value={minTeam} onChange={(e) => setMinTeam(Number(e.target.value))} className="input-field" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#25334A] mb-1.5">Max Team Size</label>
+            <label className="block text-sm font-medium text-ink mb-1.5">Max Team Size</label>
             <input type="number" min={1} value={maxTeam} onChange={(e) => setMaxTeam(Number(e.target.value))} className="input-field" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#25334A] mb-1.5">Max Participants</label>
+            <label className="block text-sm font-medium text-ink mb-1.5">Max Participants</label>
             <input type="number" min={10} value={maxParticipants} onChange={(e) => setMaxParticipants(Number(e.target.value))} className="input-field" />
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label className="block text-sm font-medium text-[#25334A] mb-1.5">Easy Points</label>
+            <label className="block text-sm font-medium text-ink mb-1.5">Easy Points</label>
             <input type="number" value={easyPts} onChange={(e) => setEasyPts(Number(e.target.value))} className="input-field" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#25334A] mb-1.5">Medium Points</label>
+            <label className="block text-sm font-medium text-ink mb-1.5">Medium Points</label>
             <input type="number" value={medPts} onChange={(e) => setMedPts(Number(e.target.value))} className="input-field" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#25334A] mb-1.5">Hard Points</label>
+            <label className="block text-sm font-medium text-ink mb-1.5">Hard Points</label>
             <input type="number" value={hardPts} onChange={(e) => setHardPts(Number(e.target.value))} className="input-field" />
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label className="block text-sm font-medium text-[#25334A] mb-1.5">Banner Theme</label>
+            <label className="block text-sm font-medium text-ink mb-1.5">Banner Theme</label>
             <select
               value={bannerTheme}
               onChange={(e) => setBannerTheme(e.target.value as 'cyber' | 'web' | 'forensics' | 'crypto')}
@@ -411,7 +411,7 @@ export const AdminCreateEventPage: React.FC = () => {
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#25334A] mb-1.5">Visibility</label>
+            <label className="block text-sm font-medium text-ink mb-1.5">Visibility</label>
             <select value={visibility} onChange={(e) => setVisibility(e.target.value as VisibilityType)} className="input-field">
               <option value="public">Public</option>
               <option value="private">Private</option>
@@ -419,7 +419,7 @@ export const AdminCreateEventPage: React.FC = () => {
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#25334A] mb-1.5">Initial Status</label>
+            <label className="block text-sm font-medium text-ink mb-1.5">Initial Status</label>
             <select value={status} onChange={(e) => setStatus(e.target.value as EventStatus)} className="input-field">
               <option value="draft">Draft</option>
               <option value="upcoming">Upcoming</option>
@@ -430,11 +430,11 @@ export const AdminCreateEventPage: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-[#25334A] mb-1.5">Event Rules</label>
+            <label className="block text-sm font-medium text-ink mb-1.5">Event Rules</label>
             <textarea rows={3} value={rules} onChange={(e) => setRules(e.target.value)} className="input-field" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#25334A] mb-1.5">Prizes (Optional)</label>
+            <label className="block text-sm font-medium text-ink mb-1.5">Prizes (Optional)</label>
             <textarea rows={3} value={prizes} onChange={(e) => setPrizes(e.target.value)} className="input-field" />
           </div>
         </div>

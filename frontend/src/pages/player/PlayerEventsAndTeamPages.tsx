@@ -29,15 +29,15 @@ export const PlayerExploreEventsPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#25334A]">Explore Events</h1>
-          <p className="mt-1 text-sm text-[#5D6B82]">Discover and register for active and upcoming CTFs.</p>
+          <h1 className="text-2xl font-bold text-ink">Explore Events</h1>
+          <p className="mt-1 text-sm text-ink-muted">Discover and register for active and upcoming CTFs.</p>
         </div>
         <input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search events..."
-          className="input-field w-full sm:w-64 bg-white"
+          className="input-field w-full sm:w-64 bg-surface"
         />
       </div>
 
@@ -51,26 +51,26 @@ export const PlayerExploreEventsPage: React.FC = () => {
             <div key={ev.id} className="card-surface p-5 flex flex-col justify-between space-y-4">
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-lg font-bold text-[#25334A]">{ev.name}</h2>
+                  <h2 className="text-lg font-bold text-ink">{ev.name}</h2>
                   <StatusBadge status={ev.status} />
                 </div>
-                <p className="mt-1 text-sm text-[#5D6B82]">{ev.short_description}</p>
+                <p className="mt-1 text-sm text-ink-muted">{ev.short_description}</p>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {ev.categories.map((c) => (
                     <CategoryPill key={c} category={c} />
                   ))}
                 </div>
-                <div className="mt-3 text-xs text-[#8A94A6]">
+                <div className="mt-3 text-xs text-ink-subtle">
                   {formatDateRange(ev.start_at, ev.end_at)} • {regCount}/{ev.max_participants} registered
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E5E9F2]">
-                <Link to={`/events/${ev.slug}`} className="text-xs font-semibold text-[#6554C0] hover:underline">
+              <div className="flex items-center justify-between gap-2 pt-2 border-t border-line">
+                <Link to={`/events/${ev.slug}`} className="text-xs font-semibold text-brand-ink hover:underline">
                   Event Details
                 </Link>
                 {isJoined ? (
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700">
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
                     <CheckCircle2 className="h-4 w-4" /> Joined
                   </span>
                 ) : (
@@ -99,13 +99,13 @@ export const PlayerMyEventsPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[#25334A]">My Events</h1>
-        <p className="mt-1 text-sm text-[#5D6B82]">Competitions you have registered for.</p>
+        <h1 className="text-2xl font-bold text-ink">My Events</h1>
+        <p className="mt-1 text-sm text-ink-muted">Competitions you have registered for.</p>
       </div>
 
       {myRegs.length === 0 ? (
         <div className="card-surface p-10 text-center">
-          <p className="text-base font-semibold text-[#25334A]">No joined events</p>
+          <p className="text-base font-semibold text-ink">No joined events</p>
           <Link to="/player/explore" className="btn-primary mt-4">
             Explore Events
           </Link>
@@ -120,10 +120,10 @@ export const PlayerMyEventsPage: React.FC = () => {
               <div key={reg.id} className="card-surface p-5 flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2.5">
-                    <h2 className="text-lg font-bold text-[#25334A]">{ev.name}</h2>
+                    <h2 className="text-lg font-bold text-ink">{ev.name}</h2>
                     <StatusBadge status={ev.status} />
                   </div>
-                  <p className="mt-1 text-xs text-[#5D6B82]">
+                  <p className="mt-1 text-xs text-ink-muted">
                     Mode: <strong className="capitalize">{reg.participation_mode}</strong>
                     {team ? ` (${team.name})` : ''} • {formatDateRange(ev.start_at, ev.end_at)}
                   </p>
@@ -193,14 +193,14 @@ export const PlayerMyTeamPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[#25334A]">My Team</h1>
-        <p className="mt-1 text-sm text-[#5D6B82]">
+        <h1 className="text-2xl font-bold text-ink">My Team</h1>
+        <p className="mt-1 text-sm text-ink-muted">
           Create a team, share invite codes with teammates, or join an existing squad.
         </p>
       </div>
 
       {error && (
-        <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+        <div className="rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 px-4 py-3 text-sm text-rose-700 dark:text-rose-300">
           {error}
         </div>
       )}
@@ -208,11 +208,11 @@ export const PlayerMyTeamPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <form onSubmit={handleCreate} className="card-surface p-5 space-y-4">
           <div className="flex items-center gap-2">
-            <PlusCircle className="h-4 w-4 text-[#6554C0]" />
-            <h2 className="text-base font-bold text-[#25334A]">Create a Team</h2>
+            <PlusCircle className="h-4 w-4 text-brand-ink" />
+            <h2 className="text-base font-bold text-ink">Create a Team</h2>
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#25334A] mb-1">Event</label>
+            <label className="block text-xs font-medium text-ink mb-1">Event</label>
             <select
               value={selectedEventId}
               onChange={(e) => setSelectedEventId(e.target.value)}
@@ -228,7 +228,7 @@ export const PlayerMyTeamPage: React.FC = () => {
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#25334A] mb-1">Team Name</label>
+            <label className="block text-xs font-medium text-ink mb-1">Team Name</label>
             <input
               required
               value={newTeamName}
@@ -244,11 +244,11 @@ export const PlayerMyTeamPage: React.FC = () => {
 
         <form onSubmit={handleJoin} className="card-surface p-5 space-y-4">
           <div className="flex items-center gap-2">
-            <KeyRound className="h-4 w-4 text-[#6554C0]" />
-            <h2 className="text-base font-bold text-[#25334A]">Join via Invite Code</h2>
+            <KeyRound className="h-4 w-4 text-brand-ink" />
+            <h2 className="text-base font-bold text-ink">Join via Invite Code</h2>
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#25334A] mb-1">Event</label>
+            <label className="block text-xs font-medium text-ink mb-1">Event</label>
             <select
               value={selectedEventId}
               onChange={(e) => setSelectedEventId(e.target.value)}
@@ -264,7 +264,7 @@ export const PlayerMyTeamPage: React.FC = () => {
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#25334A] mb-1">Team Invite Code</label>
+            <label className="block text-xs font-medium text-ink mb-1">Team Invite Code</label>
             <input
               required
               value={inviteCode}
@@ -281,9 +281,9 @@ export const PlayerMyTeamPage: React.FC = () => {
 
       {/* Existing Team Cards */}
       <div className="space-y-4">
-        <h2 className="text-base font-bold text-[#25334A]">Your Active Teams</h2>
+        <h2 className="text-base font-bold text-ink">Your Active Teams</h2>
         {myTeams.length === 0 ? (
-          <div className="card-surface p-6 text-sm text-[#8A94A6]">
+          <div className="card-surface p-6 text-sm text-ink-subtle">
             You are not part of any team yet.
           </div>
         ) : (
@@ -302,10 +302,10 @@ export const PlayerMyTeamPage: React.FC = () => {
                   <div className="flex items-start justify-between">
                     <div>
                       <div className="flex items-center gap-2">
-                        <Users className="h-4 w-4 text-[#6554C0]" />
-                        <h3 className="text-base font-bold text-[#25334A]">{team.name}</h3>
+                        <Users className="h-4 w-4 text-brand-ink" />
+                        <h3 className="text-base font-bold text-ink">{team.name}</h3>
                       </div>
-                      <p className="text-xs text-[#5D6B82] mt-0.5">{ev?.name}</p>
+                      <p className="text-xs text-ink-muted mt-0.5">{ev?.name}</p>
                     </div>
                     <button
                       type="button"
@@ -313,16 +313,16 @@ export const PlayerMyTeamPage: React.FC = () => {
                         navigator.clipboard?.writeText(team.invite_code);
                         notify('info', `Copied invite code ${team.invite_code}`);
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-md bg-[#F0EEFC] px-2.5 py-1 font-mono text-xs font-semibold text-[#6554C0]"
+                      className="inline-flex items-center gap-1.5 rounded-md bg-brand-soft px-2.5 py-1 font-mono text-xs font-semibold text-brand-ink"
                     >
                       {team.invite_code} <Copy className="h-3 w-3" />
                     </button>
                   </div>
-                  <div className="border-t border-[#E5E9F2] pt-3 space-y-1.5">
+                  <div className="border-t border-line pt-3 space-y-1.5">
                     {members.map((m) => (
                       <div key={m.id} className="flex items-center justify-between text-xs">
-                        <span className="font-medium text-[#25334A]">{m.user?.full_name}</span>
-                        <span className="text-[#8A94A6] capitalize">{m.role}</span>
+                        <span className="font-medium text-ink">{m.user?.full_name}</span>
+                        <span className="text-ink-subtle capitalize">{m.role}</span>
                       </div>
                     ))}
                   </div>

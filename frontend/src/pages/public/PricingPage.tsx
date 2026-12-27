@@ -12,8 +12,8 @@ export const PricingPage: React.FC = () => {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="text-center max-w-2xl mx-auto">
-        <h1 className="text-3xl font-bold text-[#25334A]">Pricing</h1>
-        <p className="mt-2 text-sm sm:text-base text-[#5D6B82]">
+        <h1 className="text-3xl font-bold text-ink">Pricing</h1>
+        <p className="mt-2 text-sm sm:text-base text-ink-muted">
           Simple plans for colleges, clubs and organizations. Managed directly from the Admin console.
         </p>
       </div>
@@ -22,38 +22,38 @@ export const PricingPage: React.FC = () => {
         {plans.map((plan) => (
           <div
             key={plan.id}
-            className={`rounded-2xl bg-white p-7 flex flex-col justify-between ${
+            className={`rounded-2xl bg-surface p-7 flex flex-col justify-between ${
               plan.is_highlighted
-                ? 'border-2 border-[#6554C0] shadow-elevated'
-                : 'border border-[#E5E9F2] shadow-card'
+                ? 'border-2 border-brand shadow-elevated'
+                : 'border border-line shadow-card'
             }`}
           >
             <div>
-              <h2 className="text-xl font-bold text-[#25334A]">{plan.name}</h2>
+              <h2 className="text-xl font-bold text-ink">{plan.name}</h2>
               <div className="mt-3 flex items-baseline gap-1.5">
-                <span className="text-4xl font-bold text-[#25334A]">{plan.price_display}</span>
-                <span className="text-sm text-[#5D6B82]">/ {plan.billing_type}</span>
+                <span className="text-4xl font-bold text-ink">{plan.price_display}</span>
+                <span className="text-sm text-ink-muted">/ {plan.billing_type}</span>
               </div>
 
-              <div className="mt-4 rounded-xl bg-[#F4F6FA] p-3 text-xs text-[#5D6B82] grid grid-cols-3 gap-2 text-center">
+              <div className="mt-4 rounded-xl bg-canvas p-3 text-xs text-ink-muted grid grid-cols-3 gap-2 text-center">
                 <div>
-                  <div className="font-bold text-[#25334A]">{plan.event_limit}</div>
+                  <div className="font-bold text-ink">{plan.event_limit}</div>
                   <div>Events</div>
                 </div>
                 <div>
-                  <div className="font-bold text-[#25334A]">{plan.challenge_limit}</div>
+                  <div className="font-bold text-ink">{plan.challenge_limit}</div>
                   <div>Challenges</div>
                 </div>
                 <div>
-                  <div className="font-bold text-[#25334A]">{plan.participant_limit}</div>
+                  <div className="font-bold text-ink">{plan.participant_limit}</div>
                   <div>Players</div>
                 </div>
               </div>
 
-              <ul className="mt-6 space-y-3 text-sm text-[#5D6B82]">
+              <ul className="mt-6 space-y-3 text-sm text-ink-muted">
                 {plan.features.map((feat) => (
                   <li key={feat} className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 shrink-0 text-[#6554C0] mt-0.5" />
+                    <Check className="h-4 w-4 shrink-0 text-brand-ink mt-0.5" />
                     <span>{feat}</span>
                   </li>
                 ))}
@@ -83,8 +83,8 @@ export const PricingPage: React.FC = () => {
         ))}
       </div>
 
-      <div className="mt-8 rounded-xl border border-[#E5E9F2] bg-white p-4 flex items-center gap-3 text-xs sm:text-sm text-[#5D6B82] max-w-3xl mx-auto">
-        <Info className="h-4 w-4 text-[#6554C0] shrink-0" />
+      <div className="mt-8 rounded-xl border border-line bg-surface p-4 flex items-center gap-3 text-xs sm:text-sm text-ink-muted max-w-3xl mx-auto">
+        <Info className="h-4 w-4 text-brand-ink shrink-0" />
         <span>
           Prototype Note: Informational pricing and simulated plan selection are enabled. All plan limits and features are dynamically stored and editable by Admins.
         </span>

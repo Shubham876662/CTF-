@@ -31,8 +31,8 @@ export const AdminDashboardPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#25334A]">Admin Dashboard</h1>
-          <p className="mt-1 text-sm text-[#5D6B82]">
+          <h1 className="text-2xl font-bold text-ink">Admin Dashboard</h1>
+          <p className="mt-1 text-sm text-ink-muted">
             Manage events, generate challenges and monitor competition activity.
           </p>
         </div>
@@ -81,8 +81,8 @@ export const AdminDashboardPage: React.FC = () => {
         {/* Recent Events */}
         <div className="card-surface p-5">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-bold text-[#25334A]">Recent Events</h2>
-            <Link to="/admin/events" className="text-xs font-semibold text-[#6554C0] hover:underline">
+            <h2 className="text-base font-bold text-ink">Recent Events</h2>
+            <Link to="/admin/events" className="text-xs font-semibold text-brand-ink hover:underline">
               Manage all
             </Link>
           </div>
@@ -91,11 +91,11 @@ export const AdminDashboardPage: React.FC = () => {
               <Link
                 key={ev.id}
                 to={`/admin/events/${ev.id}`}
-                className="flex items-center justify-between gap-3 rounded-xl border border-[#E5E9F2] bg-[#F4F6FA]/50 px-4 py-3 transition-colors hover:border-[#6554C0]/50"
+                className="flex items-center justify-between gap-3 rounded-xl border border-line bg-canvas/50 px-4 py-3 transition-colors hover:border-brand/50"
               >
                 <div className="min-w-0">
-                  <div className="font-semibold text-sm text-[#25334A] truncate">{ev.name}</div>
-                  <div className="text-xs text-[#8A94A6] mt-0.5">
+                  <div className="font-semibold text-sm text-ink truncate">{ev.name}</div>
+                  <div className="text-xs text-ink-subtle mt-0.5">
                     {ev.categories.length} categories • {formatDateShort(ev.start_at)}
                   </div>
                 </div>
@@ -108,10 +108,10 @@ export const AdminDashboardPage: React.FC = () => {
         {/* Recent Submissions */}
         <div className="card-surface p-5">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-bold text-[#25334A]">Recent Submissions</h2>
+            <h2 className="text-base font-bold text-ink">Recent Submissions</h2>
             <Link
               to={state.events[0] ? `/admin/events/${state.events[0].id}?tab=submissions` : '/admin/events'}
-              className="text-xs font-semibold text-[#6554C0] hover:underline"
+              className="text-xs font-semibold text-brand-ink hover:underline"
             >
               View log
             </Link>
@@ -124,13 +124,13 @@ export const AdminDashboardPage: React.FC = () => {
               return (
                 <div
                   key={sub.id}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-[#E5E9F2] bg-[#F4F6FA]/50 px-4 py-3"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-line bg-canvas/50 px-4 py-3"
                 >
                   <div className="min-w-0">
-                    <div className="font-semibold text-sm text-[#25334A] truncate">
+                    <div className="font-semibold text-sm text-ink truncate">
                       {team ? team.name : user?.full_name} – {challenge?.category_slug.toUpperCase()}
                     </div>
-                    <div className="text-xs text-[#8A94A6] mt-0.5 truncate">{challenge?.title}</div>
+                    <div className="text-xs text-ink-subtle mt-0.5 truncate">{challenge?.title}</div>
                   </div>
                   <StatusBadge status={sub.is_correct ? 'Correct' : 'Incorrect'} />
                 </div>
@@ -142,8 +142,8 @@ export const AdminDashboardPage: React.FC = () => {
         {/* Recent Generation Jobs */}
         <div className="card-surface p-5">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-bold text-[#25334A]">Recent Generation Jobs</h2>
-            <Link to="/admin/create-event?tab=generate" className="text-xs font-semibold text-[#6554C0] hover:underline">
+            <h2 className="text-base font-bold text-ink">Recent Generation Jobs</h2>
+            <Link to="/admin/create-event?tab=generate" className="text-xs font-semibold text-brand-ink hover:underline">
               New job
             </Link>
           </div>
@@ -153,14 +153,14 @@ export const AdminDashboardPage: React.FC = () => {
               return (
                 <div
                   key={job.id}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-[#E5E9F2] bg-[#F4F6FA]/50 px-4 py-3"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-line bg-canvas/50 px-4 py-3"
                 >
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2 text-sm font-semibold text-[#25334A]">
-                      <Cpu className="h-4 w-4 text-[#6554C0]" />
+                    <div className="flex items-center gap-2 text-sm font-semibold text-ink">
+                      <Cpu className="h-4 w-4 text-brand-ink" />
                       <span className="truncate">{ev?.name || 'Event'} ({job.total_count} challenges)</span>
                     </div>
-                    <div className="text-xs text-[#8A94A6] mt-0.5">
+                    <div className="text-xs text-ink-subtle mt-0.5">
                       Seed: {job.random_seed} • E:{job.easy_count} M:{job.medium_count} H:{job.hard_count}
                     </div>
                   </div>
@@ -174,22 +174,22 @@ export const AdminDashboardPage: React.FC = () => {
         {/* Instance Status Summary */}
         <div className="card-surface p-5">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-bold text-[#25334A]">Docker Instance Summary</h2>
+            <h2 className="text-base font-bold text-ink">Docker Instance Summary</h2>
             <Link
               to={state.events[0] ? `/admin/events/${state.events[0].id}?tab=instances` : '/admin/events'}
-              className="text-xs font-semibold text-[#6554C0] hover:underline"
+              className="text-xs font-semibold text-brand-ink hover:underline"
             >
               Inspect containers
             </Link>
           </div>
           <div className="grid grid-cols-2 gap-3 mb-4">
-            <div className="rounded-xl border border-[#E5E9F2] bg-emerald-50/50 p-3.5">
-              <div className="text-xl font-bold text-emerald-700">{runningInstances}</div>
-              <div className="text-xs text-emerald-700 font-medium">Running Containers</div>
+            <div className="rounded-xl border border-line bg-emerald-50/50 dark:bg-emerald-500/10 p-3.5">
+              <div className="text-xl font-bold text-emerald-700 dark:text-emerald-300">{runningInstances}</div>
+              <div className="text-xs text-emerald-700 dark:text-emerald-300 font-medium">Running Containers</div>
             </div>
-            <div className="rounded-xl border border-[#E5E9F2] bg-slate-50 p-3.5">
-              <div className="text-xl font-bold text-[#25334A]">{stoppedInstances}</div>
-              <div className="text-xs text-[#5D6B82] font-medium">Stopped / Expired</div>
+            <div className="rounded-xl border border-line bg-surface-hover p-3.5">
+              <div className="text-xl font-bold text-ink">{stoppedInstances}</div>
+              <div className="text-xs text-ink-muted font-medium">Stopped / Expired</div>
             </div>
           </div>
           <div className="space-y-2">
@@ -198,10 +198,10 @@ export const AdminDashboardPage: React.FC = () => {
               return (
                 <div
                   key={inst.id}
-                  className="flex items-center justify-between rounded-lg border border-[#E5E9F2] px-3 py-2 text-xs"
+                  className="flex items-center justify-between rounded-lg border border-line px-3 py-2 text-xs"
                 >
-                  <span className="inline-flex items-center gap-2 font-medium text-[#25334A]">
-                    <Container className="h-3.5 w-3.5 text-[#6554C0]" />
+                  <span className="inline-flex items-center gap-2 font-medium text-ink">
+                    <Container className="h-3.5 w-3.5 text-brand-ink" />
                     {inst.container_id} ({ch?.title})
                   </span>
                   <StatusBadge status={inst.status} />
